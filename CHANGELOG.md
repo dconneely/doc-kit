@@ -6,6 +6,13 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+### Changed
+
+- `ADOPTING.md` has a section on updating an earlier adoption, which the `doc-kit-adopt` skill now
+  points to rather than restating. It adds that a pinned hook's `rev` moves to the release the
+  update reaches, with the release the adoption record names, and that the record, being accepted,
+  changes only with the owner's permission.
+
 ## [0.13.1] - 2026-11-28
 
 ### Fixed

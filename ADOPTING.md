@@ -185,9 +185,7 @@ supported path and running anything is optional (ADR-0005).
 migration tooling, no obligation to follow this repository (ADR-0010). Most of it diverges within
 the hour anyway - your specification describes your system. If you ever want to know what has
 changed here since, the kit's `CHANGELOG.md` is the whole mechanism, and applying any of it is your
-choice by hand. Before replacing a copied tool or template with a newer one, compare your copy with
-the version you took: anything changed since is yours, and a replacement discards it unless you
-carry it over or offer it to the kit.
+choice by hand; "Updating an earlier adoption", after Step 5, says how.
 
 A map that names a file which does not exist is worse than no map, because it is believed. For each
 artefact you kept:
@@ -414,6 +412,20 @@ If you copied `tools/doc-kit-check.sh`, run it from the repository root; if you 
 first three mechanically. The rest are for review.
 
 Re-run the first two checks whenever an artefact is added or removed. They are the ones that rot.
+
+## Updating an earlier adoption
+
+A repository with a `DOC-MAP.md` has adopted an earlier release. **Do not copy templates over its
+map, plan or specification:** they describe that repository now. Read the kit's `CHANGELOG.md` from
+the release its adoption record names to the current one, list in the worksheet what the changes
+touch, and get the owner to review the list before changing anything, as in Step 4.
+
+For each copied tool or template a change touches, compare the repository's copy with the kit's at
+the release it adopted: a difference is a local change, to keep or offer to the kit, never to
+overwrite unremarked. Fix links to moved files as Step 4b says. When the changes are applied, set a
+pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
+The record is accepted, so **ask the owner before changing it**, as for any accepted record. Then
+verify as in Step 5, and delete the worksheet once it is empty.
 
 ---
 

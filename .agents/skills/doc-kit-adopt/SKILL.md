@@ -31,9 +31,10 @@ including them.
 
 ## The procedure
 
-`ADOPTING.md` is the procedure - read it and follow Steps 0-5 in order. Don't work from memory of
-it, and don't restate it to the user instead of doing it. `ADOPTING-NOTES.md` has the judgement
-calls for cases that won't settle.
+`ADOPTING.md` is the procedure - read it and follow Steps 0-5 in order, or its "Updating an earlier
+adoption". Don't work from memory of it, and don't restate it to the user instead of doing it.
+`ADOPTING-NOTES.md` is the background to the procedure and to this skill: why each rule exists, and
+the judgement calls for cases that won't settle.
 
 Template content comes from `templates/`, which maps onto the target's root at the same relative
 path; Step 3 says what to take and when.
@@ -41,32 +42,17 @@ path; Step 3 says what to take and when.
 The README's "Driving it with an agent" section has a short entry prompt. If a user gives it to you,
 treat it as a pointer to this procedure and `ADOPTING.md`, not as a separate specification.
 
-### Two parts when the target has its own instructions
-
-1. **Part 1, in doc-kit.** Steps 0-4a. Read the target's instruction files first and follow them for
-   every write. Produce the plan, the customised map, the documents it promises, and the migration
-   inventory with proposed dispositions. The plan and worksheet are the handoff, so write them into
-   the target. Present the inventory and stop.
-2. **Part 2, in the target.** Start a session rooted in the target, so its `AGENTS.md`/`CLAUDE.md`
-   load automatically. Read the kit's `ADOPTING.md` and this skill from the kit path. Execute the
-   approved dispositions, finish Step 4 and run Step 5. A session rooted in the target may be unable
-   to read outside it: start it with read access to the kit (in Claude Code, `--add-dir <kit>`). If
-   that also grants writing, the rule above still holds - nothing in the kit changes.
-
-If the target has no instruction files of its own, one session may do both. The rule is the same:
-read what exists, and follow it. If the session is already rooted in the target, its instruction
-files are already loaded; it may do both parts in one session, with the same gate.
+When the target has instruction files of its own, split the work into two sessions as Step 4 says,
+with the worksheet as the handoff. Start the second in the target with read access to the kit (in
+Claude Code, `--add-dir <kit>`); if that also grants writing, the rule above holds: nothing in the
+kit changes. A session already rooted in the target has its instructions loaded, and may do both
+parts, with the same gate.
 
 ## The gate
 
-**Step 4a produces an inventory. Present it and stop.**
-
-Don't move, split, absorb, archive, or delete anything until the owner has reviewed the
-dispositions. On a mature repository this is the only point where a mistake is cheap - after this,
-it's a commit to undo and the reasoning behind it is gone.
-
-A hard stop, not a checkpoint to mention in passing. It is also the handoff between Part 1 and Part
-2 when the target has its own instructions.
+**Step 4a produces an inventory. Present it and stop.** A hard stop, not a checkpoint to mention in
+passing: move, split, absorb, archive or delete nothing until the owner has reviewed the
+dispositions (Step 4b). An update stops at its inventory the same way.
 
 ## Resuming
 
@@ -75,18 +61,13 @@ Real adoptions span weeks and get interrupted. Before starting, check whether
 
 - **It exists** - under way. Read it, work the unfinished rows, keep it current. Don't restart from
   Step 0.
-- **It doesn't, and you were asked to continue an adoption** - the Part 1 handoff failed. Stop and
-  say so; do not start over.
+- **It doesn't, and you were asked to continue an adoption** - the first session's handoff failed.
+  Stop and say so; do not start over.
 - **It doesn't, and you were asked to adopt** - a fresh adoption starts at Step 0, unless the target
   already has a `DOC-MAP.md`.
 
-**A target with a `DOC-MAP.md` adopted an earlier version. Do not copy templates over its map, plan
-or specification.** Read the kit's `CHANGELOG.md` from the version its adoption record names through
-the current one, inventory what the changes touch, write the worksheet, and stop at the inventory.
-For each copied tool or template the changes touch, compare the target's copy with the kit's at the
-version it adopted: a difference is a local change, to keep or offer to the kit, never to overwrite
-unremarked. When fixing links to moved files, change pointers, never a statement of what was true
-then, and ask before changing an accepted record (`ADOPTING.md` Step 4b).
+**A target with a `DOC-MAP.md` adopted an earlier release. Do not copy templates over its map, plan
+or specification;** follow "Updating an earlier adoption" in `ADOPTING.md`.
 
 The worksheet _is_ the state. Keeping it accurate matters more than speed - the next session has
 nothing else to go on.
