@@ -6,6 +6,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+## [0.13.1] - 2026-11-28
+
 ### Fixed
 
 - The template map's lifecycle table says a `CHANGELOG.md` entry is created with each user-visible
