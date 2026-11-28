@@ -6,6 +6,18 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
+## Test a stanza line asking for a changelog entry
+
+**Type:** docs - **Importance:** medium - **Effort:** medium
+
+Raising the upload limit, Gemini 3.8 Flash left the changelog alone in every session, even when it
+had read the whole map and the changelog, and the `AGENTS.md` stanza never mentions the changelog
+(research note 0010). Draft a line asking for a changelog entry with each user-visible change, find
+the words it replaces, since the stanza is at its budget, and compare the two stanzas on
+`work-limit`, its control `work-refactor` and the filing scenarios over fifteen sessions an arm with
+`tests/doc-kit-eval-variant.sh`, on Flash and on a model that already passes, so that neither the
+line nor the cut is shown to cost anything.
+
 ## Build a worked example
 
 **Type:** docs - **Importance:** medium - **Effort:** high
