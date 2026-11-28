@@ -24,6 +24,8 @@ if [ -z "$token" ]; then
 	esac
 fi
 T=$token
+# A line of its own, which tests/doc-kit-eval.test.sh filters out as an agent's noise; it names no scenario, so no check can match it
+echo "doc-kit-eval-stub: $mode"
 
 # record TITLE TEXT - a proposed decision record at the next free number, indexed
 record() {

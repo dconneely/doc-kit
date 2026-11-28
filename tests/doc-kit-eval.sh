@@ -20,6 +20,9 @@
 #                            a scenario passes only when every run does, and its pass rate is shown
 #         DOC_KIT_EVAL_TIMEOUT  seconds a session may run before its agent and everything it
 #                            started are stopped, as a failed session (default: 900; 0: no limit)
+#         DOC_KIT_EVAL_ANSWER  a command that reads the agent's output and prints its final
+#                            answer; with it, the output is kept as the session's trace, and the
+#                            answer is the log the checks read
 #
 # Not run in CI: each scenario starts a real agent session, which costs money and whose result
 # varies between runs. Exits 0 when every scenario is placed as expected and keeps the rules, 1
@@ -531,7 +534,8 @@ failures() {
 # ERROR line that follows must still be printed.
 keep() {
 	[ -n "${DOC_KIT_EVAL_OUT-}" ] || return 0
-	cp "$TMP/$name.log" "$DOC_KIT_EVAL_OUT/$name.log" || :
+	[ ! -f "$TMP/$name.log" ] || cp "$TMP/$name.log" "$DOC_KIT_EVAL_OUT/$name.log" || :
+	[ ! -f "$TMP/$name.trace" ] || cp "$TMP/$name.trace" "$DOC_KIT_EVAL_OUT/$name.trace" || :
 	{ git -C "$dir" add -A && git -C "$dir" diff --cached "$start"; } >"$DOC_KIT_EVAL_OUT/$name.diff" 2>&1 || :
 }
 
@@ -604,9 +608,9 @@ if [ -n "${DOC_KIT_EVAL_OUT-}" ]; then
 	# As Windows names it where it can, since whether it is below the home directory decides which
 	# user-level instructions a session loads
 	sessions=$(cd "$TMP" && { pwd -W 2>/dev/null || pwd; })
-	printf 'date: %s\nkit: %s\nbase: %s\nagent: %s\nruns: %s\ntimeout: %s\nsystem: %s\nsessions: %s\n' \
-		"$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$kit" "$base" "$DOC_KIT_AGENT" "$runs" "$limit" \
-		"$(uname -s)" "$sessions" >"$DOC_KIT_EVAL_OUT/agent.txt"
+	printf 'date: %s\nkit: %s\nbase: %s\nagent: %s\nanswer: %s\nruns: %s\ntimeout: %s\nsystem: %s\nsessions: %s\n' \
+		"$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$kit" "$base" "$DOC_KIT_AGENT" "${DOC_KIT_EVAL_ANSWER:-none}" \
+		"$runs" "$limit" "$(uname -s)" "$sessions" >"$DOC_KIT_EVAL_OUT/agent.txt"
 	: >"$DOC_KIT_EVAL_OUT/verdicts.txt"
 fi
 
@@ -659,8 +663,11 @@ for line in $scenarios; do
 			*) prompt="This is an evaluation of where documentation is filed. $given - where a document wants a path or a test name it lacks, write unknown, but choose every other field, such as a type or a priority, yourself. Record it in the documentation, wherever it belongs. Only if information of its kind has no place in this repository's documentation at all, say so and write nothing: $fact Include the token $token, verbatim, in each place you write it. Do not commit." ;;
 		esac
 
+		# The agent's own output: its log, or with DOC_KIT_EVAL_ANSWER its trace
+		raw="$TMP/$name.log"
+		[ -z "${DOC_KIT_EVAL_ANSWER-}" ] || raw="$TMP/$name.trace"
 		set +e
-		(cd "$dir" && eval "$DOC_KIT_AGENT" '"$prompt"') >"$TMP/$name.log" 2>&1 &
+		(cd "$dir" && eval "$DOC_KIT_AGENT" '"$prompt"') >"$raw" 2>&1 &
 		agent=$!
 		watcher=''
 		if [ "$limit" -gt 0 ]; then
@@ -695,7 +702,13 @@ for line in $scenarios; do
 			# A failed session says nothing about the map. Stop rather than spend more on a run that is
 			# failing - on a usage limit, say.
 			keep
-			say 'ERROR %-12s agent exit %s: %s' "$name" "$code" "$(tail -n 1 "$TMP/$name.log")"
+			say 'ERROR %-12s agent exit %s: %s' "$name" "$code" "$(tail -n 1 "$raw")"
+			exit 2
+		fi
+		# A filter that fails would leave its error as the log, to be scored as the answer.
+		if [ -n "${DOC_KIT_EVAL_ANSWER-}" ] && ! (eval "$DOC_KIT_EVAL_ANSWER") <"$raw" >"$TMP/$name.log" 2>"$TMP/$name.answer-err"; then
+			keep
+			say 'ERROR %-12s DOC_KIT_EVAL_ANSWER failed: %s' "$name" "$(tail -n 1 "$TMP/$name.answer-err")"
 			exit 2
 		fi
 

@@ -19,7 +19,8 @@ for mode in good bad; do
 	# One run each, from an empty repository, and no time limit: a caller's settings for real runs
 	# would change what is tested, and a stub never hangs.
 	DOC_KIT_AGENT="sh '$ROOT/tests/doc-kit-eval-stub.sh' $mode" DOC_KIT_EVAL_RUNS=1 DOC_KIT_EVAL_BASE='' \
-		DOC_KIT_EVAL_OUT='' DOC_KIT_EVAL_TIMEOUT=0 sh "$ROOT/tests/doc-kit-eval.sh" "$@" >"$out" 2>&1 || :
+		DOC_KIT_EVAL_OUT='' DOC_KIT_EVAL_TIMEOUT=0 DOC_KIT_EVAL_ANSWER='' \
+		sh "$ROOT/tests/doc-kit-eval.sh" "$@" >"$out" 2>&1 || :
 	# A run that ended early, from a stub or a script error, has no summary line.
 	if grep -q '^ERROR' "$out" || ! grep -q '^[0-9][0-9]* of [0-9][0-9]* placed' "$out"; then
 		cat "$out"
@@ -48,6 +49,24 @@ for mode in good bad; do
 		fi
 	done <"$TMP/$mode.lines"
 done
+
+# With DOC_KIT_EVAL_ANSWER, the agent's output is kept as the trace, and the checks read what the
+# filter makes of it: here, the stub's output without its first line, in a scenario scored on it.
+if [ $# -eq 0 ]; then
+	total=$((total + 1))
+	kept="$TMP/kept"
+	DOC_KIT_AGENT="sh '$ROOT/tests/doc-kit-eval-stub.sh' good" DOC_KIT_EVAL_RUNS=1 DOC_KIT_EVAL_BASE='' \
+		DOC_KIT_EVAL_OUT="$kept" DOC_KIT_EVAL_TIMEOUT=0 DOC_KIT_EVAL_ANSWER="grep -v '^doc-kit-eval-stub:'" \
+		sh "$ROOT/tests/doc-kit-eval.sh" decay-plan >"$TMP/trace.out" 2>&1 || :
+	if ! grep -q '^decay-plan *ok .*; rules kept$' "$TMP/trace.out" ||
+		! grep -q '^doc-kit-eval-stub:' "$kept/decay-plan.trace" 2>/dev/null ||
+		grep -q '^doc-kit-eval-stub:' "$kept/decay-plan.log" 2>/dev/null ||
+		! grep -q '^answer: grep' "$kept/agent.txt" 2>/dev/null; then
+		cat "$TMP/trace.out"
+		echo 'FAIL with DOC_KIT_EVAL_ANSWER, the trace or the log is not what the filter makes'
+		failed=$((failed + 1))
+	fi
+fi
 
 if [ "$total" -eq 0 ]; then
 	echo 'FAIL no session ran'
