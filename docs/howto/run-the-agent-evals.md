@@ -47,14 +47,16 @@ a template could change what agents do. What the evals score, and what they do n
 
    ```sh
    INDEX='Bash(sh tools/doc-kit-index-decisions.sh),PowerShell(sh tools/doc-kit-index-decisions.sh)'
-   TESTS='Bash(python -m unittest:*),PowerShell(python -m unittest:*),Bash(python3 -m unittest:*)'
+   TESTS='Bash(python -m unittest:*),PowerShell(python -m unittest:*),Bash(python3 -m unittest:*),Bash(python -B -m unittest:*),PowerShell(python -B -m unittest:*),Bash(python3 -B -m unittest:*)'
    DOC_KIT_AGENT="claude -p --output-format stream-json --verbose --permission-mode acceptEdits --model claude-haiku-5-5 '--allowedTools=$INDEX,$TESTS'"
    DOC_KIT_EVAL_ANSWER="jq -rR 'fromjson? | select(.type == \"result\") | .result'"
    export DOC_KIT_AGENT DOC_KIT_EVAL_ANSWER
    ```
 
    `TESTS` lets a `work-*` session run the seeded project's tests, as coding work would. Those
-   scenarios need Python on the `PATH`; the script runs the same tests to score them.
+   scenarios need Python on the `PATH`; the script runs the same tests to score them. Sonnet adds
+   `-B`, so that Python writes no bytecode, and every such command was refused before `TESTS`
+   allowed it; a command that sets `PYTHONDONTWRITEBYTECODE` first is still refused.
 
    `--output-format stream-json --verbose` makes Claude print every event of the session, its tool
    calls and the refused ones included. `DOC_KIT_EVAL_ANSWER` keeps that output as the session's
