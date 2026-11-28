@@ -6,17 +6,17 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
-## Test a stanza line asking for a changelog entry
+## Add a changelog line to the stanza
 
-**Type:** docs - **Importance:** medium - **Effort:** medium
+**Type:** docs - **Importance:** high - **Effort:** medium
 
-Raising the upload limit, Gemini 3.8 Flash left the changelog alone in every session, even when it
-had read the whole map and the changelog, and the `AGENTS.md` stanza never mentions the changelog
-(research note 0010). Draft a line asking for a changelog entry with each user-visible change, find
-the words it replaces, since the stanza is at its budget, and compare the two stanzas on
-`work-limit`, its control `work-refactor` and the filing scenarios over fifteen sessions an arm with
-`tests/doc-kit-eval-variant.sh`, on Flash and on a model that already passes, so that neither the
-line nor the cut is shown to cost anything.
+Without a stanza line asking for one, Gemini 3.8 Flash and Gemini 4 Hydrogen wrote no changelog
+entry when raising the upload limit; with "Log each user-visible change in `CHANGELOG.md`, under
+`## Unreleased`, as you make it.", they wrote one in every session of a three-session screen, and no
+other model lost anything (research note 0010). The line takes the stanza 13 words over its budget.
+Choose the words it replaces, then compare the final stanza with the shipped one on `work-limit`,
+its control `work-refactor` and the scenarios that use the cut words, over fifteen sessions an arm
+on cheap models, before a couple of full-price sessions confirm it.
 
 ## Build a worked example
 

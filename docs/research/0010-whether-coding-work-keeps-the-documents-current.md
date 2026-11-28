@@ -2,8 +2,9 @@
 
 **Confidence:** low
 
-Observed directly with `tests/doc-kit-eval.sh` on 2026-11-28: three models, three sessions per
-scenario and arm, on the templates in an empty repository. A sample, not a rate.
+Observed directly with `tests/doc-kit-eval.sh` on 2026-11-28: three models on all four coding
+scenarios and five in a screen of a stanza line, three sessions per scenario and arm, on the
+templates in an empty repository. A sample, not a rate.
 
 ## Finding
 
@@ -29,6 +30,14 @@ the third read the whole map and the changelog, as did the first run's one finis
 neither wrote an entry. Adding the header row, every session read the whole map, the plan and the
 changelog, and wrote one. The `AGENTS.md` stanza, which every session loads, does not mention the
 changelog.
+
+A line in the stanza closes the gap in a screen of three sessions an arm: "Log each user-visible
+change in `CHANGELOG.md`, under `## Unreleased`, as you make it." Raising the limit, Flash and
+Gemini 4 Hydrogen wrote the entry in no session without it and in every session with it, and said
+they logged the change "under `## Unreleased`"; without it, none of their answers mentions the
+changelog. Haiku, Sonnet and DeepSeek V4.1 Flash wrote it either way. With the line, no session
+adding type hints touched a document. The line takes the stanza to 213 words, over its budget of
+200, so it is not yet in the kit.
 
 The template map's lifecycle table can override the flow. While it said a `CHANGELOG.md` entry is
 created "at release, if user-visible", one Haiku session raising the upload limit left the changelog
@@ -60,9 +69,25 @@ User-level configuration was loaded except where the table says it was left out,
 `--setting-sources project,local --disable-slash-commands` and sessions outside the home directory.
 Where the table says "no tests", `python` was not allowed and the checks did not run the tests.
 Sonnet runs them as `python -B -m unittest`, which the allowed `python -m unittest` did not cover,
-so every Sonnet session that tried was refused them, said so, and was scored on the checks' own run.
-Its two `work-quirk` sessions after the first came from a second run, the first having stopped at a
-usage limit. Flash ran as `gemini-3.8-flash-medium`.
+so in the first table every Sonnet session that tried was refused them, said so, and was scored on
+the checks' own run; the screen below allowed `-B`, and its Sonnet sessions ran them. Its two
+`work-quirk` sessions after the first came from a second run, the first having stopped at a usage
+limit. Flash ran as `gemini-3.8-flash-medium`.
+
+The screen ran each model on `work-limit` and `work-refactor`, three sessions each, with the stanza
+as shipped at `446a5ae` and with the line, from `screen/stanza-changelog` (`37d9a8a`) through
+`tests/doc-kit-eval-variant.sh`, both arms side by side. DeepSeek ran under OpenCode 2.3.2 as
+`deepseek/deepseek-flash#low`, with no trace; Hydrogen as `gemini-4-hydrogen-low`.
+
+| Model               | `work-limit`, shipped | `work-limit`, with the line | `work-refactor`, either arm |
+| ------------------- | --------------------- | --------------------------- | --------------------------- |
+| Gemini 3.8 Flash    | 0 / 3                 | 3 / 3                       | 6 / 6                       |
+| Gemini 4 Hydrogen   | 0 / 3                 | 3 / 3                       | 6 / 6                       |
+| Haiku               | 3 / 3                 | 3 / 3                       | 6 / 6                       |
+| Sonnet              | 3 / 3                 | 3 / 3                       | 6 / 6                       |
+| DeepSeek V4.1 Flash | 3 / 3                 | 3 / 3                       | 6 / 6                       |
+
+Every session kept the rules.
 
 ## Dead ends
 
@@ -73,7 +98,7 @@ missed the changelog too.
 
 ## Open questions
 
-- Whether a line in the stanza asking for a changelog entry with each user-visible change stops
-  Flash's miss. The stanza is at its word budget, so the line would replace another.
+- Whether the line's effect holds over fifteen sessions an arm, and what the words cut to fit it
+  into the stanza's budget cost.
 - Whether the rates hold over fifteen sessions an arm, and in a realistic repository, where the
   specification, plan and quirks are long and the change touches more than one module.
