@@ -16,11 +16,11 @@ where a behavior _should_ occur and where it _shouldn't_" - so `no-home` must wr
 `work-refactor`, a change that alters no behaviour, must change no document. Each scenario has a
 pair of stub agents, one making a correct session's changes and one doing the wrong thing, and
 `tests/doc-kit-eval.test.sh` runs both in CI: they show each task can be passed, as Anthropic's
-reference solution per task is meant to, and that each check misses when it should. A Claude session
-keeps its transcript - every tool call, refused ones included - beside the final answer the checks
-read, as Anthropic says to, since a session that never read the map and one that misread it need
-different fixes to the kit. Sessions under `agy` and OpenCode keep the final answer alone, until a
-filter for their output is written.
+reference solution per task is meant to, and that each check misses when it should. A session under
+Claude Code or `agy` keeps its transcript - every tool call, refused ones included - beside the
+final answer the checks read, as Anthropic says to, since a session that never read the map and one
+that misread it need different fixes to the kit. Sessions under OpenCode keep the final answer
+alone, until a filter for its output is written.
 
 Three gaps remain, most consequential first:
 

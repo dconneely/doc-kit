@@ -59,8 +59,8 @@ a template could change what agents do. What the evals score, and what they do n
    `--output-format stream-json --verbose` makes Claude print every event of the session, its tool
    calls and the refused ones included. `DOC_KIT_EVAL_ANSWER` keeps that output as the session's
    trace, and gives the checks its final answer, which they read as lines of text; the filter needs
-   `jq`. For an agent with no filter written yet, such as `agy` or OpenCode, leave both out: the log
-   is then its final answer alone.
+   `jq`. For an agent with no filter written yet, such as OpenCode, leave both out: the log is then
+   its final answer alone.
 
    Claude Code also loads your user-level instructions, skills and settings, as `agy` and OpenCode
    may load theirs; note any that could change where a session files a fact, since they can differ
@@ -81,8 +81,9 @@ a template could change what agents do. What the evals score, and what they do n
    - **`agy`**, in single quotes so that `$PWD` is left for each session to expand, with `-p` last:
 
      ```sh
-     DOC_KIT_AGENT='agy --model MODEL --dangerously-skip-permissions --add-dir "$PWD" --settings FILE -p'
-     export DOC_KIT_AGENT
+     DOC_KIT_AGENT='agy --model MODEL --dangerously-skip-permissions --add-dir "$PWD" --settings FILE --output-format stream-json -p'
+     DOC_KIT_EVAL_ANSWER="jq -rR 'fromjson? | select(.event == \"result\") | .result.response'"
+     export DOC_KIT_AGENT DOC_KIT_EVAL_ANSWER
      ```
 
      Double quotes would expand `$PWD` once, to where you ran the eval. `agy models` lists the model
@@ -173,13 +174,22 @@ a template could change what agents do. What the evals score, and what they do n
    do it by reading or with a script of your own.
 
    Where a session has a trace, read what it did as well as what it said: a session that never
-   opened `DOC-MAP.md` needs a different fix to the kit from one that read it and misfiled. For a
-   Claude trace, these list the tool calls, and the calls refused:
+   opened `DOC-MAP.md` needs a different fix to the kit from one that read it and misfiled. These
+   list a trace's tool calls, and the calls refused or failed - for Claude:
 
    ```sh
    jq -rR 'fromjson? | select(.type == "assistant") | .message.content[] | select(.type == "tool_use") | "\(.name) \(.input | tostring)"' NAME.trace
    jq -rR 'fromjson? | select(.type == "user") | .message.content[]? | select(.type == "tool_result" and .is_error == true) | .content | tostring' NAME.trace
    ```
+
+   and for `agy`:
+
+   ```sh
+   jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ACTIVE") | "\(.tool_name) \(.tool_info.parameters | tostring)"' NAME.trace
+   jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ERROR") | .tool_info.error.message // tostring' NAME.trace
+   ```
+
+   `agy` reports each call as it starts, so the first lists a call that hung, which never finished.
 
    Without a trace, a log holds the final answer alone, and neither is in it.
 
