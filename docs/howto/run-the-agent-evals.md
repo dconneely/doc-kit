@@ -48,12 +48,19 @@ a template could change what agents do. What the evals score, and what they do n
    ```sh
    INDEX='Bash(sh tools/doc-kit-index-decisions.sh),PowerShell(sh tools/doc-kit-index-decisions.sh)'
    TESTS='Bash(python -m unittest:*),PowerShell(python -m unittest:*),Bash(python3 -m unittest:*)'
-   DOC_KIT_AGENT="claude -p --permission-mode acceptEdits --model claude-haiku-5-5 '--allowedTools=$INDEX,$TESTS'"
-   export DOC_KIT_AGENT
+   DOC_KIT_AGENT="claude -p --output-format stream-json --verbose --permission-mode acceptEdits --model claude-haiku-5-5 '--allowedTools=$INDEX,$TESTS'"
+   DOC_KIT_EVAL_ANSWER="jq -rR 'fromjson? | select(.type == \"result\") | .result'"
+   export DOC_KIT_AGENT DOC_KIT_EVAL_ANSWER
    ```
 
    `TESTS` lets a `work-*` session run the seeded project's tests, as coding work would. Those
    scenarios need Python on the `PATH`; the script runs the same tests to score them.
+
+   `--output-format stream-json --verbose` makes Claude print every event of the session, its tool
+   calls and the refused ones included. `DOC_KIT_EVAL_ANSWER` keeps that output as the session's
+   trace, and gives the checks its final answer, which they read as lines of text; the filter needs
+   `jq`. For an agent with no filter written yet, such as `agy` or OpenCode, leave both out: the log
+   is then its final answer alone.
 
    Claude Code also loads your user-level instructions, skills and settings, as `agy` and OpenCode
    may load theirs; note any that could change where a session files a fact, since they can differ
@@ -125,16 +132,16 @@ a template could change what agents do. What the evals score, and what they do n
    DOC_KIT_EVAL_RUNS=15 DOC_KIT_EVAL_OUT="$HOME/evals/haiku-shipped" sh tests/doc-kit-eval.sh decay-plan
    ```
 
-   `DOC_KIT_EVAL_OUT` keeps each session's log and diff; in `agent.txt`, the date, kit commit, base,
-   agent command, time limit, system and the directory the sessions ran in; and, in `verdicts.txt`,
-   the verdicts printed. A variant run's `variant.txt` names the commit it copied. Without it they
-   are deleted with the run. Record the agent's version yourself, from its `--version`. Runs for
-   different models or kits can go side by side, each in its own shell and output directory, but not
-   too many: with six at once on Windows, Claude's PowerShell tool timed out, and sessions that
-   could not run the index generator broke a rule; four ran cleanly. Look for timeouts in the logs,
-   and compare arms only when they ran under the same load. Do not edit a script while a run uses
-   it, the eval scripts or a wrapper of your own: `sh` reads a script as it runs, so the run fails
-   or runs the edited text.
+   `DOC_KIT_EVAL_OUT` keeps each session's log and diff, and its trace with `DOC_KIT_EVAL_ANSWER`;
+   in `agent.txt`, the date, kit commit, base, agent command, answer filter, time limit, system and
+   the directory the sessions ran in; and, in `verdicts.txt`, the verdicts printed. A variant run's
+   `variant.txt` names the commit it copied. Without it they are deleted with the run. Record the
+   agent's version yourself, from its `--version`. Runs for different models or kits can go side by
+   side, each in its own shell and output directory, but not too many: with six at once on Windows,
+   Claude's PowerShell tool timed out, and sessions that could not run the index generator broke a
+   rule; four ran cleanly. Look for timeouts in the logs, and compare arms only when they ran under
+   the same load. Do not edit a script while a run uses it, the eval scripts or a wrapper of your
+   own: `sh` reads a script as it runs, so the run fails or runs the edited text.
 
    A session whose agent runs longer than `DOC_KIT_EVAL_TIMEOUT` seconds, 900 unless set, is stopped
    with everything it started, and its run ends with an `ERROR ... agent stopped` line. For a model
@@ -165,11 +172,16 @@ a template could change what agents do. What the evals score, and what they do n
    fixed rule before relying on it. The script cannot rescore, and keeps no session's repository, so
    do it by reading or with a script of your own.
 
-   A log holds the agent's final answer, not its tool calls: whether a session read the map, or ran
-   a command and was refused, is not in it. `agy --output-format stream-json` records each call,
-   refused ones included, but leave it out of the command: the checks read the log as lines of text,
-   and in its JSON a whole answer, or a file a tool read, is one line, so a check needing two facts
-   on one line passes when it should not.
+   Where a session has a trace, read what it did as well as what it said: a session that never
+   opened `DOC-MAP.md` needs a different fix to the kit from one that read it and misfiled. For a
+   Claude trace, these list the tool calls, and the calls refused:
+
+   ```sh
+   jq -rR 'fromjson? | select(.type == "assistant") | .message.content[] | select(.type == "tool_use") | "\(.name) \(.input | tostring)"' NAME.trace
+   jq -rR 'fromjson? | select(.type == "user") | .message.content[]? | select(.type == "tool_result" and .is_error == true) | .content | tostring' NAME.trace
+   ```
+
+   Without a trace, a log holds the final answer alone, and neither is in it.
 
 7. **Record the result.**
 

@@ -6,16 +6,6 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
-## Keep each eval session's tool calls
-
-**Type:** debt - **Importance:** medium - **Effort:** medium
-
-A session's log holds its final answer only, so whether it opened the map, the quirks or the code
-cannot be seen, and a session that never read the map needs a different fix to the kit from one that
-misread it (research note 0009). Save the agent's full event stream beside the log, such as Claude's
-`--output-format stream-json --verbose`, and keep the log as the final answer alone, since the
-checks read it as lines of text and a JSON stream puts a whole answer on one line.
-
 ## Build a worked example
 
 **Type:** docs - **Importance:** medium - **Effort:** high

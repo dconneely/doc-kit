@@ -16,13 +16,14 @@ where a behavior _should_ occur and where it _shouldn't_" - so `no-home` must wr
 `work-refactor`, a change that alters no behaviour, must change no document. Each scenario has a
 pair of stub agents, one making a correct session's changes and one doing the wrong thing, and
 `tests/doc-kit-eval.test.sh` runs both in CI: they show each task can be passed, as Anthropic's
-reference solution per task is meant to, and that each check misses when it should.
+reference solution per task is meant to, and that each check misses when it should. A Claude session
+keeps its transcript - every tool call, refused ones included - beside the final answer the checks
+read, as Anthropic says to, since a session that never read the map and one that misread it need
+different fixes to the kit. Sessions under `agy` and OpenCode keep the final answer alone, until a
+filter for their output is written.
 
-Four gaps remain, most consequential first:
+Three gaps remain, most consequential first:
 
-- **No transcripts.** A log keeps the agent's final answer, not its tool calls, so whether a session
-  opened the map, the quirks or the code cannot be seen. A session that never read the map and one
-  that misread it need different fixes to the kit, and Anthropic says to read transcripts.
 - **A narrow task set.** There are 23 scenarios, one wording each, in a repository holding little
   but the templates. Anthropic's course recommends at least 100 test cases, and OpenAI warns against
   cases that do not reproduce real use. Repeating a scenario measures the spread of one wording, not
@@ -107,4 +108,4 @@ orchestrator.dev's figures for business impact, such as "up to 60%", cite no sou
 - Whether a model grader would agree with hand scores of the saved logs closely enough to pick out
   the logs worth reading. The plan has an entry for it.
 
-[course]: https://github.com/anthropics/courses/blob/master/prompt_evaluations/README.md
+[course]: https://github.com/anthropics/courses/tree/master/prompt_evaluations
