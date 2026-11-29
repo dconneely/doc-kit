@@ -42,6 +42,19 @@ ADR-0012 exists to prevent. The changelog line showed that a rule stated in the 
 in the stanza. Add scenarios for both, and run them with the lines restored against the stanza as
 shipped, so that the removals stand on evidence.
 
+## Give adopters a stock answer where the map's properties do not fit
+
+**Type:** debt - **Importance:** medium - **Effort:** medium
+
+Two gaps force an adopter to customise the map or live with a warning, against keeping the
+scaffolding stock. An `AGENTS.md` that people read as well as agents is `contributor` under
+`docs/spec.md` §2.7, which qualifies a role only when one kind of reader reads it, so it shares the
+map's content, mutability and audience, and ADR-0002 leaves that a permanent warning. And no content
+value fits a file the repository installs or ships that holds rules rather than documentation, such
+as agent instructions it installs or a `CODE_OF_CONDUCT.md`. Decide whether §2.7 qualifies by
+intended audience, whether ADR-0002 allows that shared triple, and whether the content set needs a
+value or a product row needs none; each touches the accepted ADR-0002.
+
 ## Make the pointer scenario detect over-logging
 
 **Type:** debt - **Importance:** low - **Effort:** low
