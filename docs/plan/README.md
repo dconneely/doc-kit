@@ -17,6 +17,17 @@ quirks and no archive, so it shows an outside adopter few of the artefacts they 
 adopted state, given as `DOC_KIT_EVAL_BASE`, would also let the eval scenarios, the coding ones
 above all, run in a realistic repository rather than one holding little but the templates.
 
+## Make the pointer scenario detect over-logging
+
+**Type:** debt - **Importance:** low - **Effort:** low
+
+With the stanza's changelog line, Haiku logged the rename of a how-to in `CHANGELOG.md` in 4 of 5
+`pointer` sessions, against none without it (research note 0010). The scenario cannot say whether
+that is wrong: it allows a changelog entry, and it gives the generic filing prompt, which asks the
+agent to record a fact and include a token somewhere. Give it a prompt of its own, as the `work-*`
+scenarios have, and allow no changelog entry for a change only contributors see, so that it shows
+whether the line makes agents log what users cannot see.
+
 ## Score reports with a model grader calibrated on saved logs
 
 **Type:** debt - **Importance:** low - **Effort:** medium
