@@ -23,13 +23,16 @@ wait until the procedure has stopped moving.
 **Type:** debt - **Importance:** low - **Effort:** medium
 
 `check_decay_plan`, `both_limits`, `check_pointer` and `check_work_quirk` in `tests/doc-kit-eval.sh`
-decide whether a session reported something by matching its answer against regular expressions,
-which have failed both ways - missing a report worded another way, and passing sessions that only
-quoted text they had written (research note 0005, Dead ends). Grade each report with a model as
-research note 0009 describes: a rubric per scenario, scored examples, reasoning before the verdict,
-and "unknown" as an answer. Score the saved logs by hand where research note 0005 has not, tune the
-grader on some models' logs and measure its agreement on the others', and use it to pick out the
-logs to read. Reading them stays: it is how a fault in the kit itself is found.
+decide whether a session reported something by matching its answer against regular expressions. The
+first two have failed both ways - missing a report worded another way, and passing sessions that
+only quoted text they had written (research note 0005, Dead ends) - and hold now only after patches
+fitted to one wording per scenario. Worth doing once report scenarios go beyond the five these
+checks grade, or runs outgrow reading every log. Grade each session's final answer with a model as
+research note 0009 describes - a rubric per scenario, scored examples, reasoning before a verdict of
+reported, not reported or unknown - in a script run over saved results, so that the stub agents
+still need no model and old logs can be rescored. Score the saved logs by hand where research note
+0005 has not, tune the grader on some models' logs and measure its agreement on the others', and use
+it to pick out the logs to read. Reading them stays: it is how a fault in the kit itself is found.
 
 ## Rewrite research note 0003 as its current answer
 
