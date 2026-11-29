@@ -27,6 +27,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING.md` Step 4c splits a file by the map's content kinds, sending a finding with its
   evidence to a research note. It split by tense, which the map no longer routes by, and sent every
   past-tense entry to the changelog.
+- `ADOPTING.md` Step 1 says a specification's machine-readable members are files kept in the
+  repository, and that a schema generated at run time is described in the specification instead.
 
 ## [0.14.1] - 2026-11-29
 
