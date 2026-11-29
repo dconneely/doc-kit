@@ -52,7 +52,8 @@ parts, with the same gate.
 
 **Step 4a produces an inventory. Present it and stop.** A hard stop, not a checkpoint to mention in
 passing: move, split, absorb, archive or delete nothing until the owner has reviewed the
-dispositions (Step 4b). An update stops at its inventory the same way.
+dispositions (Step 4b), except the renames Steps 0 and 3 make room with. An update stops at its
+inventory the same way.
 
 ## Resuming
 
