@@ -17,6 +17,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   users see a change.
 - `ADOPTING.md` shows both ways to pin the hooks: the release's tag, or its commit with a
   `# frozen: vX.Y.Z` comment.
+- The worksheet template says how an update uses it: one table of changes, with the status
+  `pending`, `done` or `n/a`, deleted when every row is done. 0.14.2 asked for the table in
+  `ADOPTING.md` but left the template a migration inventory.
 
 ## [0.14.2] - 2026-11-29
 

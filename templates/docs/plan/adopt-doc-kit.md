@@ -3,6 +3,11 @@
 Worksheet for Step 4 of `ADOPTING.md`. **Disposable** - delete it, and its `docs/plan/README.md`
 entry, when the migration lands.
 
+For an update ("Updating an earlier adoption" in `ADOPTING.md`), replace everything below this
+paragraph with one table - Release, Change, Touches here, Action, Status, the status `pending`,
+`done` or `n/a` - and delete the file once every row is `done` or `n/a`. An update has no plan
+entry.
+
 Fill the inventory completely before moving any file. Deciding everything first is what keeps the
 repository consistent at every point rather than only at the end, which matters because this work
 gets interrupted.
