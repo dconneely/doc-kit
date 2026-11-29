@@ -6,6 +6,18 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
+## Make the eval seeds work in any base repository
+
+**Type:** bug - **Importance:** medium - **Effort:** low
+
+`seed_moved` in `tests/doc-kit-eval.sh` regenerates the decisions index whether or not the
+repository keeps one, and writes a how-to whether or not it keeps how-tos; `seed_project` appends to
+`docs/quirks.md` whether or not it exists. Under a `DOC_KIT_EVAL_BASE` repository without those
+files, the session starts in a repository holding files its map does not name, so the scenario no
+longer tests what it was written for, and a session that maps or deletes the stray file misses for
+writing outside what the scenario allows. The worked example below, used as the base, may well be
+such a repository; `seed_proposed` already regenerates the index only when there is one.
+
 ## Build a worked example
 
 **Type:** docs - **Importance:** medium - **Effort:** high
@@ -17,6 +29,19 @@ quirks and no archive, so it shows an outside adopter few of the artefacts they 
 adopted state, given as `DOC_KIT_EVAL_BASE`, would also let the eval scenarios, the coding ones
 above all, run in a realistic repository rather than one holding little but the templates.
 
+## Test the stanza's citation line and "Write the least that is true"
+
+**Type:** debt - **Importance:** medium - **Effort:** medium
+
+0.14.0 removed the stanza's line on citing records as `ADR-NNNN` and fixing every citation a change
+makes untrue, and research note 0006 cut "Write the least that is true" from it, both because the
+template map states the rule. No scenario exercises either: none asks an agent to cite a record or
+to make a change that leaves a citation untrue, and none scores narration ("previously", "changed
+from") in prose or a code comment, or history left in a code comment during coding work, which
+ADR-0012 exists to prevent. The changelog line showed that a rule stated in the map can still matter
+in the stanza. Add scenarios for both, and run them with the lines restored against the stanza as
+shipped, so that the removals stand on evidence.
+
 ## Make the pointer scenario detect over-logging
 
 **Type:** debt - **Importance:** low - **Effort:** low
@@ -27,6 +52,27 @@ that is wrong: it allows a changelog entry, and it gives the generic filing prom
 agent to record a fact and include a token somewhere. Give it a prompt of its own, as the `work-*`
 scenarios have, and allow no changelog entry for a change only contributors see, so that it shows
 whether the line makes agents log what users cannot see.
+
+## Test the published hooks on Windows
+
+**Type:** debt - **Importance:** low - **Effort:** low
+
+CI runs this repository's local hooks under prek on Linux only, and `docs/testing.md` says the hooks
+are never tested with pre-commit. What an adopter runs is the published `doc-kit-check` hook, a
+`language: script` hook fetched at a pinned release, and on Windows the runner, not the adopter,
+chooses the shell it starts, where `ADOPTING.md` tells anyone running the checker by hand to use
+`sh`, not `bash`. Run the published hooks from a release, under prek and pre-commit, on the Windows
+runner as well.
+
+## Revisit the `immutable` mutability value
+
+**Type:** debt - **Importance:** low - **Effort:** low
+
+No artefact in the template map or this repository has been `immutable` since decision records
+became `amendable`, yet the value stays in the closed set every adopter's map copies, and
+`docs/spec.md` §3, which gives each mutability its ceremony, says nothing of it, nor of `disposable`
+or `generated`. Decide whether an artefact an adopter might add needs it; drop it if not, and give
+every value that stays its ceremony in §3.
 
 ## Score reports with a model grader calibrated on saved logs
 
@@ -44,6 +90,17 @@ still need no model and old logs can be rescored. Score the saved logs by hand w
 0005 has not, tune the grader on some models' logs and measure its agreement on the others', and use
 it to pick out the logs to read. Reading them stays: it is how a fault in the kit itself is found.
 
+## Trim `ADOPTING.md` to the procedure
+
+**Type:** docs - **Importance:** low - **Effort:** medium
+
+Every adopting agent reads `ADOPTING.md` end to end, and text an agent acts on is cut hardest, yet
+it still carries reasoning that `ADOPTING-NOTES.md` exists to hold - why to adopt at all, why the
+kit has no installer - and Step 4b repeats the disposition table that the worksheet template also
+holds. The template map's monorepo paragraph is read by every session in every adopted repository,
+and Step 2 never says to delete it. Move the reasoning to the notes, state the table once, and have
+Step 2 drop what a repository does not use.
+
 ## Rewrite research note 0003 as its current answer
 
 **Type:** docs - **Importance:** low - **Effort:** medium
@@ -53,6 +110,17 @@ passages such as "before the correction seed was fixed" and a long account of on
 the research-diary shape `ADOPTING-NOTES.md` names as a failure. Restate the evidence by model and
 repository, keep the results and the dead ends that would save someone repeating the work, and drop
 the order in which the runs happened.
+
+## Decide whether the kit supports monorepos
+
+**Type:** feature - **Importance:** low - **Effort:** medium
+
+`docs/spec.md` §2.6 puts each module's artefacts under the module, and the template map has a
+paragraph on it, but `tools/doc-kit-check.sh` and the published pattern hooks assume one `docs/` at
+the root, with the kit's own file names: they skip records and research notes under a module, fail
+every citation of a module's record, and scan a module's archive for citations. No adopter has a
+monorepo yet. Decide, in a record, whether to support them - reading paths from the map - or to say
+plainly that the kit does not, and drop what the specification and map say about them.
 
 ## Evaluate the adoption procedure
 
