@@ -21,6 +21,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - The template map describes how-to guides as procedures that recur, as the specification does. It
   said procedures that "recur across several places", which left out one that recurs over time, such
   as a release. Change an adopted map to match.
+- The template map's "Deliberately not here" says a release procedure or runbook is a how-to. It
+  left out `RELEASING.md` only until there were releases, without saying where release steps go
+  meanwhile, as every other entry there does. Change an adopted map to match.
 
 ## [0.14.0] - 2026-11-29
 

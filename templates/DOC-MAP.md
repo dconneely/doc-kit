@@ -153,7 +153,7 @@ says where its facts go meanwhile, so that an agent holding one does not invent 
 - **An issue tracker**, until the backlog outgrows a file - roughly 20-30 open items.
 - **Community health files** - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` - until people
   other than the owner contribute regularly.
-- **`RELEASING.md`**, until there are releases, and **runbooks**, unless this is a deployed service.
+- **`RELEASING.md`** and a **runbook file** - a release procedure or runbook is a how-to.
 - **Tutorials and an FAQ** - both go stale fast. Write a how-to instead, and file each answer where
   the table above says.
 
