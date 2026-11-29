@@ -6,18 +6,6 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
-## Add a changelog line to the stanza
-
-**Type:** docs - **Importance:** high - **Effort:** medium
-
-Without a stanza line asking for one, Gemini 3.8 Flash and Gemini 4 Hydrogen wrote no changelog
-entry when raising the upload limit; with "Log each user-visible change in `CHANGELOG.md`, under
-`## Unreleased`, as you make it.", they wrote one in every session of a three-session screen, and no
-other model lost anything (research note 0010). The line takes the stanza 13 words over its budget.
-Choose the words it replaces, then compare the final stanza with the shipped one on `work-limit`,
-its control `work-refactor` and the scenarios that use the cut words, over fifteen sessions an arm
-on cheap models, before a couple of full-price sessions confirm it.
-
 ## Build a worked example
 
 **Type:** docs - **Importance:** medium - **Effort:** high
