@@ -414,16 +414,21 @@ Re-run the first two checks whenever an artefact is added or removed. They are t
 ## Updating an earlier adoption
 
 A repository with a `DOC-MAP.md` has adopted an earlier release. **Do not copy templates over its
-map, plan or specification:** they describe that repository now. Read the kit's `CHANGELOG.md` from
-the release its adoption record names to the current one, list in the worksheet what the changes
-touch, and get the owner to review the list before changing anything, as in Step 4.
+map, plan or specification:** they describe that repository now. First confirm the release: compare
+a copied template, and a pinned hook's `rev` if there is one, with the kit at the release its
+adoption record names, and check the other tags only if they disagree. Read the kit's `CHANGELOG.md`
+from that release to the current one; it leaves out rewording that changes no rule, so also compare
+the kit with itself between the two tags - the template map, the templates and the stanza. List the
+changes in the worksheet as a table (release, change, what it touches here, action, status) in place
+of Step 4's inventory, and get the owner to review the list before changing anything, as in Step 4.
 
 For each copied tool or template a change touches, compare the repository's copy with the kit's at
 the release it adopted: a difference is a local change, to keep or offer to the kit, never to
-overwrite unremarked. Fix links to moved files as Step 4b says. When the changes are applied, set a
-pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
-The record is accepted, so **ask the owner before changing it**, as for any accepted record. Then
-delete the worksheet once it is empty, and verify as in Step 5.
+overwrite unremarked. Fix links to moved files as Step 4b's "A move changes pointers, not history"
+says. When the changes are applied, set a pinned hook's `rev` to the release the update reached, and
+name that release in the adoption record. The record is accepted, so **ask the owner before changing
+it**, as for any accepted record. Then delete the worksheet once it is empty, and verify as in
+Step 5.
 
 ---
 

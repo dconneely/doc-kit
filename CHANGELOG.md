@@ -6,6 +6,14 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+### Fixed
+
+- `ADOPTING.md`'s update section has the updater confirm the adopted release against the copied
+  files before trusting the adoption record, and compare the kit with itself between the two tags,
+  since the changelog leaves out rewording that changes no rule. It gives the worksheet a table of
+  changes in place of the file inventory, which had no place for them, and names the paragraph of
+  Step 4b it means.
+
 ## [0.14.1] - 2026-11-29
 
 ### Fixed
