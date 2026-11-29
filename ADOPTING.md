@@ -425,7 +425,7 @@ the release it adopted: a difference is a local change, to keep or offer to the 
 overwrite unremarked. Fix links to moved files as Step 4b says. When the changes are applied, set a
 pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
 The record is accepted, so **ask the owner before changing it**, as for any accepted record. Then
-verify as in Step 5, and delete the worksheet once it is empty.
+delete the worksheet once it is empty, and verify as in Step 5.
 
 ---
 

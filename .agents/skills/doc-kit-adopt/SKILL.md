@@ -74,7 +74,9 @@ nothing else to go on.
 
 ## Finishing
 
-Run the checker against the target:
+Delete `docs/plan/adopt-doc-kit.md` from the target once its contents are emptied into their proper
+homes - check first that nothing in it is the last surviving record of a decision or a finding. Then
+run the checker against the target:
 
 ```sh
 cd <target> && sh <path-to-doc-kit>/tools/doc-kit-check.sh
@@ -85,6 +87,3 @@ It resolves the map relative to the working directory, so run it from the target
 Tell the user the adoption is complete, and that **further work belongs in the target repository**,
 not here. The `AGENTS.md` stanza installed in Step 3 carries the ongoing rules; this skill doesn't,
 and is now finished.
-
-Delete `docs/plan/adopt-doc-kit.md` from the target once its contents are emptied into their proper
-homes - check first that nothing in it is the last surviving record of a decision or a finding.

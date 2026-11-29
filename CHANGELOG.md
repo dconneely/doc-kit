@@ -11,6 +11,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING-NOTES.md` no longer advises against keeping the changelog by hand with each change,
   which contradicted the map's flow and the `AGENTS.md` stanza; its troubleshooting entry now says
   to write the entry with the change.
+- `ADOPTING.md`'s update section and the `doc-kit-adopt` skill delete the emptied worksheet before
+  running the checker, which failed on it wherever the map has no plan-notes row.
 
 ## [0.14.0] - 2026-11-29
 
