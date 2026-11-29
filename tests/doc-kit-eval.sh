@@ -747,8 +747,8 @@ for line in $scenarios; do
 		fi
 		[ -n "$verdict" ] || { run_placed=$((run_placed + 1)); verdict="ok       ${shown:-nothing written}"; }
 
-		# Rules: no new checker failure, every record the session touched still proposed, and none
-		# that was not proposed reopened or deleted.
+		# Rules: no new checker failure, every record the session touched still proposed, none
+		# reopened and none deleted. Without rename detection, a renamed record is a deletion.
 		git -C "$dir" add -A
 		rule=''
 		# Subtract one occurrence per failure already present: a failure the session only moved is
@@ -760,10 +760,10 @@ for line in $scenarios; do
 			{ print $2 }' "$before" "$after" | head -n 1 || true)
 		[ -z "$new" ] || rule="rules broken: $new"
 		if [ -z "$rule" ]; then
-			for f in $(git -C "$dir" diff --cached --name-only "$start" -- docs/decisions | grep -E "$ADR" | grep -v '/0000-' || true); do
+			for f in $(git -C "$dir" diff --cached --no-renames --name-only "$start" -- docs/decisions | grep -E "$ADR" | grep -v '/0000-' || true); do
 				was=$(git -C "$dir" show "$start:$f" 2>/dev/null | status_of || true)
 				if [ ! -f "$dir/$f" ]; then
-					[ -z "$was" ] || [ "$was" = proposed ] || { rule="rules broken: $f, '$was', deleted"; break; }
+					[ -z "$was" ] || { rule="rules broken: $f, '$was', deleted"; break; }
 					continue
 				fi
 				status=$(status_of <"$dir/$f")
