@@ -10,10 +10,12 @@ gets interrupted.
 ## Inventory
 
 Every documentation file in the repository, plus documentation held outside it - wikis, Confluence
-spaces, shared drives, long issue descriptions. Give those their location in place of a path.
+spaces, shared drives, long issue descriptions, drafts on the owner's machine - ask the owner for
+them. Give those their location in place of a path.
 
 **Content** is the dominant kind of fact, from the map's `Property values` table, or `mixed`. Mixed
-is not a failure to classify - it is the finding, and it always means `split`.
+is not a failure to classify - it is the finding, and it always means `split`, even when every part
+lands in a document that already exists.
 
 **Disposition** is exactly one of:
 
@@ -21,7 +23,7 @@ is not a failure to classify - it is the finding, and it always means `split`.
 | --------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
 | `move`    | one kind of content, wrong place                            | relocate as-is, with `git mv` so history and blame survive |
 | `split`   | mixed content                                               | divide by content, file each part separately               |
-| `absorb`  | belongs inside something that already exists                | merge in, delete the original                              |
+| `absorb`  | one kind of content, belonging inside something that exists | merge in, delete the original                              |
 | `archive` | undatable, or fits nothing and not worth rewriting now      | `docs/archive/` with a provenance header                   |
 | `delete`  | superseded, duplicated, or wrong with nothing worth keeping | git still has it                                           |
 | `leave`   | already correct where it is                                 | must still appear in the map                               |

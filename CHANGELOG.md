@@ -20,10 +20,11 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING.md` Step 3 seeds a new document only with an entry no existing document holds. It
   pointed to Step 4's findings, so content left existing documents before the owner had reviewed
   their dispositions.
-- `ADOPTING.md` Step 4a says a mixed file is split even when every part lands in an existing
-  document, and that `absorb` is for a file of one kind; the two read as alternatives.
-- `ADOPTING.md` Step 4a's search beyond the repository includes drafts on the owner's machine, and
-  says to ask the owner for them.
+- `ADOPTING.md` Step 4a and the worksheet template say a mixed file is split even when every part
+  lands in an existing document, and that `absorb` is for a file of one kind; the two read as
+  alternatives.
+- `ADOPTING.md` Step 4a's search beyond the repository, and the worksheet template's, include drafts
+  on the owner's machine, and say to ask the owner for them.
 - `ADOPTING.md` Step 4c splits a file by the map's content kinds, sending a finding with its
   evidence to a research note. It split by tense, which the map no longer routes by, and sent every
   past-tense entry to the changelog.

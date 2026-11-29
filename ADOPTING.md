@@ -188,14 +188,13 @@ or clone-and-copy all work. The kit ships no installer, because it ships text: h
 supported path and running anything is optional (ADR-0005).
 
 **What you copy is yours.** No copied file carries a version stamp, and there is no migration
-tooling and no obligation to follow this repository (ADR-0010). The content diverges within the hour
-
-- your specification describes your system - but keep the scaffolding stock: the map's wording and
-  rules, the `AGENTS.md` stanza and the templates, unless a fact about this repository needs
-  otherwise, with its own agent instructions in a section of `AGENTS.md` outside the stanza. An
-  update is then a copy rather than a merge. The adoption record names the release you took, and the
-  kit's `CHANGELOG.md` from that release on is the whole upgrade mechanism; applying any of it is
-  your choice, by hand, as "Updating an earlier adoption", after Step 5, says.
+tooling and no obligation to follow this repository (ADR-0010). The content diverges within the
+hour, since your specification describes your system, but keep the scaffolding stock: the map's
+wording and rules, the `AGENTS.md` stanza and the templates, unless a fact about this repository
+needs otherwise, with its own agent instructions in a section of `AGENTS.md` outside the stanza. An
+update is then a copy rather than a merge. The adoption record names the release you took, and the
+kit's `CHANGELOG.md` from that release on is the whole upgrade mechanism; applying any of it is your
+choice, by hand, as "Updating an earlier adoption", after Step 5, says.
 
 A map that names a file which does not exist is worse than no map, because it is believed. For each
 artefact you kept:
@@ -341,7 +340,7 @@ Six, and every file gets exactly one:
 | ----------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | **move**    | one kind of content, wrong place                            | relocate as-is. Use `git mv` so history and blame survive                                |
 | **split**   | mixed content                                               | divide by content and file each part. The most common outcome, and the highest-value one |
-| **absorb**  | belongs inside something that already exists                | merge the content in, delete the original                                                |
+| **absorb**  | one kind of content, belonging inside something that exists | merge the content in, delete the original                                                |
 | **archive** | undatable, or fits nothing and not worth rewriting now      | to `docs/archive/` with a provenance header, never into the specification                |
 | **delete**  | superseded, duplicated, or wrong with nothing worth keeping | git still has it                                                                         |
 | **leave**   | already correct where it is                                 | still has to appear in the map                                                           |
