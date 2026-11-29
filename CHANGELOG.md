@@ -15,6 +15,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   repository is kept and one that only rewords is reverted, which "keep the scaffolding stock" and
   "a difference is a local change" left open, and that an update needs no changelog entry unless its
   users see a change.
+- `ADOPTING.md` shows both ways to pin the hooks: the release's tag, or its commit with a
+  `# frozen: vX.Y.Z` comment.
 
 ## [0.14.2] - 2026-11-29
 

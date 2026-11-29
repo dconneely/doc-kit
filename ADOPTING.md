@@ -170,8 +170,10 @@ not `bash`.
 
 If the repository already runs prek or pre-commit, you can take the checker as a hook instead of
 copying it, with three pattern checks on decision records and banners. Pin `rev` to the release your
-adoption record names: an unpinned hook would change, and could start failing, without the
-repository changing. The index generator writes a file, so it is not a hook; copy it if you want it.
+adoption record names - its tag, or the tag's commit with a `# frozen: vX.Y.Z` comment, as
+`pre-commit autoupdate --freeze` writes it: an unpinned hook would change, and could start failing,
+without the repository changing. The index generator writes a file, so it is not a hook; copy it if
+you want it.
 
 ```yaml
 - repo: https://github.com/dconneely/doc-kit
