@@ -316,11 +316,12 @@ threshold, because migration is exactly the work that spans weeks and gets inter
 | `docs/old-api.md`      | behaviour | -                | archive     | done   |
 
 **Content** is the dominant kind of fact, from the map's `Property values` table, or **mixed**.
-Mixed is not a failure to classify; it is the finding, and it always means _split_.
+Mixed is not a failure to classify; it is the finding, and it always means _split_, even when every
+part lands in a document that already exists. **Absorb** is for a file of one kind.
 
-Cast wider than the repository. Wikis, Confluence spaces, shared drives and issue-tracker
-descriptions hold documentation too, and they are where the undatable material concentrates. List
-them with their location in place of a path.
+Cast wider than the repository. Wikis, Confluence spaces, shared drives, issue-tracker descriptions
+and drafts on the owner's machine hold documentation too, and they are where the undatable material
+concentrates. Ask the owner for them, and list them with their location in place of a path.
 
 The worksheet mixes content itself - a survey of what is, plus what you intend to do about it -
 which is precisely why it is a plan note and disposable. It is a worksheet, not a record, and it

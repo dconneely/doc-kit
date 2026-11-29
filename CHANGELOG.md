@@ -20,6 +20,10 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING.md` Step 3 seeds a new document only with an entry no existing document holds. It
   pointed to Step 4's findings, so content left existing documents before the owner had reviewed
   their dispositions.
+- `ADOPTING.md` Step 4a says a mixed file is split even when every part lands in an existing
+  document, and that `absorb` is for a file of one kind; the two read as alternatives.
+- `ADOPTING.md` Step 4a's search beyond the repository includes drafts on the owner's machine, and
+  says to ask the owner for them.
 
 ## [0.14.1] - 2026-11-29
 
