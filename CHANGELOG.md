@@ -13,6 +13,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   to write the entry with the change.
 - `ADOPTING.md`'s update section and the `doc-kit-adopt` skill delete the emptied worksheet before
   running the checker, which failed on it wherever the map has no plan-notes row.
+- `ADOPTING.md` Step 4b no longer asks for a pointer file left behind where a document moved out of
+  a directory people navigate. The file was a documentation file missing from the map, so the
+  checker failed it, and ADR-0014 accepts that links from outside the repository break at a move.
 
 ## [0.14.0] - 2026-11-29
 

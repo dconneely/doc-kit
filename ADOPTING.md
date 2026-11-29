@@ -334,11 +334,9 @@ Six, and every file gets exactly one:
 | **delete**  | superseded, duplicated, or wrong with nothing worth keeping | git still has it                                                                         |
 | **leave**   | already correct where it is                                 | still has to appear in the map                                                           |
 
-Two rules stop this going wrong. **Archive is not a synonym for "not sure yet"** - it is a positive
-decision not to migrate, for a stated reason, and promoting an undatable claim into the
-specification is worse than leaving it in the archive. And **anything moving out of a directory
-people navigate leaves a one-line pointer behind**, because links from issues, wikis and bookmarks
-do not follow renames.
+**Archive is not a synonym for "not sure yet"** - it is a positive decision not to migrate, for a
+stated reason, and promoting an undatable claim into the specification is worse than leaving it in
+the archive.
 
 **A file never keeps a name the kit gives a meaning to.** A `README.md` archived into the top of
 `docs/archive/` is renamed (`old-readme.md`, say), because that name is the archive's own page
