@@ -16,6 +16,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING.md` Step 4b no longer asks for a pointer file left behind where a document moved out of
   a directory people navigate. The file was a documentation file missing from the map, so the
   checker failed it, and ADR-0014 accepts that links from outside the repository break at a move.
+- `ADOPTING.md` no longer says there is no upgrade path and nothing to track: the adoption record
+  names the release taken, and the kit's changelog from that release on is how to update.
 
 ## [0.14.0] - 2026-11-29
 
