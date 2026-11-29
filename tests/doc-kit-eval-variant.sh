@@ -75,7 +75,8 @@ for restore in $restores; do
 	case $restore in ?*:?*) ;; *) echo "bad restore $restore" >&2; exit 2 ;; esac
 	mkdir -p "$(dirname "$KIT/$file")"
 	git -C "$ROOT" show "$rev:$file" >"$KIT/$file" || { echo "no $file at $rev" >&2; exit 2; }
-	printf '%s  restored from %s\n' "$file" "$rev" >>"$removed"
+	# The commit, not only the name given: a branch moves or is deleted.
+	printf '%s  restored from %s (%s)\n' "$file" "$rev" "$(git -C "$ROOT" rev-parse --short "$rev^{commit}")" >>"$removed"
 	IFS='
 '
 done
