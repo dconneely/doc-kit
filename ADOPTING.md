@@ -446,9 +446,10 @@ own artefacts - is a local change, to keep or offer to the kit, never to overwri
 that only rewords or renames is reverted, so that the scaffolding stays stock. Fix links to moved
 files as Step 4b's "A move changes pointers, not history" says. When the changes are applied, set a
 pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
-The record is accepted, so **ask the owner before changing it**, as for any accepted record. An
-update changes the documentation, not what the repository's users see, so it needs no changelog
-entry unless it does. Then delete the worksheet once every row is done, and verify as in Step 5.
+**Ask the owner before changing any accepted record**, the adoption record included - reverting a
+rename can reach one. An update changes the documentation, not what the repository's users see, so
+it needs no changelog entry unless it does. Then delete the worksheet once every row is done, and
+verify as in Step 5.
 
 ---
 
