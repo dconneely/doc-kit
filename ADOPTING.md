@@ -129,6 +129,10 @@ If the repository has house conventions the template does not mention - a naming
 gitignored prefix for working documents, a docs directory that is generated - add a row for each
 rather than leaving them undocumented.
 
+A file `docs/spec.md` §1 leaves out of the map, such as one below a dot-directory, needs no row. One
+the repository ships to others, such as an agent skill, may still have one: start its purpose with
+`**Product**.`, and the duplicate-property test passes over it (§2.8).
+
 ## Step 3 - Create the documents the map now promises
 
 Everything in `templates/` maps onto your repository root at the same relative path, so copying is a

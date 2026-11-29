@@ -29,6 +29,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   past-tense entry to the changelog.
 - `ADOPTING.md` Step 1 says a specification's machine-readable members are files kept in the
   repository, and that a schema generated at run time is described in the specification instead.
+- `ADOPTING.md` Step 2 says a file the map need not name, such as one below a dot-directory, needs
+  no row, and that one the repository ships may have a row whose purpose starts `**Product**.`.
 
 ## [0.14.1] - 2026-11-29
 
