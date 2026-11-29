@@ -15,8 +15,7 @@ on judgement, one worked migration teaches more than another page of troubleshoo
 offers this repository as the example, but it is a documentation kit with almost no product code, no
 quirks and no archive, so it shows an outside adopter few of the artefacts they would keep. Its
 adopted state, given as `DOC_KIT_EVAL_BASE`, would also let the eval scenarios, the coding ones
-above all, run in a realistic repository rather than one holding little but the templates. It can
-wait until the procedure has stopped moving.
+above all, run in a realistic repository rather than one holding little but the templates.
 
 ## Score reports with a model grader calibrated on saved logs
 
