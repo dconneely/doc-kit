@@ -6,6 +6,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+## [0.14.3] - 2026-11-29
+
 ### Fixed
 
 - `ADOPTING.md`'s update section confirms the release by comparing every copied file - tools,
