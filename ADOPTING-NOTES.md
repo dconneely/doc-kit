@@ -261,9 +261,10 @@ leaves it where it belongs. Version control (`git log`) natively preserves the c
 history of what was done and why. Annotating a plan with "DONE" or maintaining an internal changelog
 just creates a redundant prose log that competes with git and eventually rots.
 
-**"Nobody updates the changelog."** Do not hand-maintain it per commit - that is the version that
-always decays. Generate it from Conventional Commits, or write it once per release from the commit
-range. If there are no releases yet, you do not need one yet.
+**"Nobody updates the changelog."** Make the entry part of the change it describes: the map's flow
+and the `AGENTS.md` stanza ask for a line under `## Unreleased` with each user-visible change, and
+in the kit's evals some models left the changelog out until the stanza asked. If you would rather
+generate it from Conventional Commits, change the flow and the stanza to say so.
 
 **"The map has drifted from reality."** Only two checks actually rot: every artefact named in the
 map exists, and every documentation file appears in the map. Wire those into review, or into a CI

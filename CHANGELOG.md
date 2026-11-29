@@ -6,6 +6,12 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+### Fixed
+
+- `ADOPTING-NOTES.md` no longer advises against keeping the changelog by hand with each change,
+  which contradicted the map's flow and the `AGENTS.md` stanza; its troubleshooting entry now says
+  to write the entry with the change.
+
 ## [0.14.0] - 2026-11-29
 
 ### Changed
