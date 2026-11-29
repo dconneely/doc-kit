@@ -27,6 +27,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - `ADOPTING-NOTES.md` says the members of a specification tree may share content, mutability and
   audience, as `docs/spec.md` §2.6 allows. It said differing properties were the reason they were
   separate files, and keyed the index's routing table on audience.
+- `tools/doc-kit-check.sh` no longer fails a reference-style link to another repository's record,
+  such as `[ADR-0099][other]` with `[other]: https://...`, as a citation of a missing local record,
+  and fails an accepted record whose `decision-makers` is `""` or `[]`.
 
 ## [0.14.0] - 2026-11-29
 

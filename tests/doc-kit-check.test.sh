@@ -434,6 +434,14 @@ adr 0002 accepted 'decision-makers: {the owner}'
 expect "placeholder decision-makers fails" 1 "names no decision-makers" adr
 
 fixture
+adr 0002 accepted 'decision-makers: ""'
+expect "empty quoted decision-makers fails" 1 "names no decision-makers" adr
+
+fixture
+adr 0002 accepted 'decision-makers: []'
+expect "empty list of decision-makers fails" 1 "names no decision-makers" adr
+
+fixture
 adr 0002 proposed
 sed -i.bak 's/^date: .*/date: {YYYY-MM-DD, of the latest change of status}/' docs/decisions/0002-a-record.md
 rm docs/decisions/0002-a-record.md.bak
@@ -491,6 +499,24 @@ printf '
 See ADR-0001, or `ADR-0099`, or [ADR-0099](https://example.com/0099).
 ' >>docs/plan.md
 expect "citations in code and in links to other sites pass" 0 "checks passed" adr
+
+fixture
+printf '
+See [ADR-0099][other], [ADR-0098][] and [ADR-0097].
+
+[other]: https://example.com/0099
+[adr-0098]: https://example.com/0098
+[ADR-0097]: <https://example.com/0097>
+' >>docs/plan.md
+expect "reference-style links to other sites pass" 0 "checks passed" adr
+
+fixture
+printf '
+See [ADR-0099][local].
+
+[local]: decisions/0099-x.md
+' >>docs/plan.md
+expect "a reference-style link to a local path is still a citation" 1 "cites ADR-0099, which does not exist" adr
 
 fixture
 printf '

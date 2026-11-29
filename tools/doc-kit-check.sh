@@ -463,7 +463,7 @@ check_adr() {
 			sub(/"?[ \t]*$/, "", d)
 			if (d != "" && d !~ /^\{/) date = 1
 		}
-		in_yaml && /^decision-makers: *[^ {]/ { dm = 1 }
+		in_yaml && /^decision-makers: *[^ {]/ && !/^decision-makers: *("" *|'' *|\[ *\] *)$/ { dm = 1 }
 		!in_yaml && !hnum && /^# [0-9]+\.[ \t]+[^ \t]/ {
 			n = $0
 			sub(/^# /, "", n)
@@ -522,6 +522,15 @@ check_citations() {
 	hits=$(printf '%s' "$scan" | awk '
 		{
 			name = $0
+			# Labels of reference definitions that point to other sites: a reference-style
+			# link to one is not a citation, as an inline link to one is not.
+			split("", ext)
+			while ((getline raw < name) > 0) {
+				sub(/\r$/, "", raw)
+				if (raw ~ /^\[[^]]*\]: *<?https?:/)
+					ext[tolower(substr(raw, 2, index(raw, "]") - 2))] = 1
+			}
+			close(name)
 			fence = 0
 			no = 0
 			while ((getline raw < name) > 0) {
@@ -532,7 +541,18 @@ check_citations() {
 				line = raw
 				gsub(/`[^`]*`/, "", line)
 				gsub(/\[[^]]*\]\(https?:[^)]*\)/, "", line)
-				gsub(/\]\[[^]]*\]/, "]", line)
+				# [text][label], [text][] and [text]: drop the link when its label is
+				# external, else keep [text].
+				out = ""
+				while (match(line, /\[[^]]*\](\[[^]]*\])?/)) {
+					seg = substr(line, RSTART, RLENGTH)
+					txt = substr(seg, 2, index(seg, "]") - 2)
+					lab = substr(seg, index(seg, "]") + 1)
+					lab = (lab == "" || lab == "[]") ? txt : substr(lab, 2, length(lab) - 2)
+					out = out substr(line, 1, RSTART - 1) ((tolower(lab) in ext) ? "" : "[" txt "]")
+					line = substr(line, RSTART + RLENGTH)
+				}
+				line = out line
 				while (match(line, /(^|[^A-Za-z0-9])[Aa][Dd][Rr][- ]?[0-9]+/)) {
 					tok = substr(line, RSTART, RLENGTH)
 					if (tok !~ /^[Aa]/) tok = substr(tok, 2)
