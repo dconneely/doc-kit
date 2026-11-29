@@ -48,9 +48,10 @@ a template could change what agents do. What the evals score, and what they do n
    ```sh
    INDEX='Bash(sh tools/doc-kit-index-decisions.sh),PowerShell(sh tools/doc-kit-index-decisions.sh)'
    TESTS='Bash(python -m unittest:*),PowerShell(python -m unittest:*),Bash(python3 -m unittest:*),Bash(python -B -m unittest:*),PowerShell(python -B -m unittest:*),Bash(python3 -B -m unittest:*)'
-   DOC_KIT_AGENT="claude -p --output-format stream-json --verbose --permission-mode acceptEdits --model claude-haiku-5-5 '--allowedTools=$INDEX,$TESTS'"
+   DOC_KIT_AGENT="claude -p --output-format stream-json --verbose --permission-mode acceptEdits --setting-sources project,local --disable-slash-commands --model claude-haiku-5-5 '--allowedTools=$INDEX,$TESTS'"
    DOC_KIT_EVAL_ANSWER="jq -rR 'fromjson? | select(.type == \"result\") | .result'"
    export DOC_KIT_AGENT DOC_KIT_EVAL_ANSWER
+   export TMPDIR=/d/tmp   # Windows only: an existing directory outside your home directory
    ```
 
    `TESTS` lets a `work-*` session run the seeded project's tests, as coding work would. Those
@@ -64,18 +65,17 @@ a template could change what agents do. What the evals score, and what they do n
    `jq`. For an agent with no filter written yet, such as OpenCode, leave both out: the log is then
    its final answer alone.
 
-   Claude Code also loads your user-level instructions, skills and settings, as `agy` and OpenCode
-   may load theirs; note any that could change where a session files a fact, since they can differ
-   between the days or machines of runs you compare. Claude's `--setting-sources project,local`
-   leaves out `~/.claude/CLAUDE.md`, `~/.claude/rules/` and the user's settings, and still loads the
-   repository's `CLAUDE.md`, but only for sessions outside your home directory: below it, Claude
-   still loads the first two, without their imports. Sessions run in `mktemp -d`, which on Windows
-   is below it, so set `TMPDIR` to an existing directory outside it, such as `export TMPDIR=/d/tmp`.
-   `--disable-slash-commands` leaves Claude's skills out. `agy` loads `~/.gemini/GEMINI.md` and its
-   skills wherever the session runs, with or without `--disable-slash-commands`, and has no flag to
-   stop either. Not `--bare`: it skips the `CLAUDE.md` that brings in the stanza, and needs an API
-   key. Give every arm the same flags, and compare an isolated arm only with a baseline rerun the
-   same way: results so far ran with the user-level configuration loaded.
+   The command leaves out your user-level configuration, which can differ between the days or
+   machines of runs you compare. `--setting-sources project,local` leaves out `~/.claude/CLAUDE.md`,
+   `~/.claude/rules/` and the user's settings, and still loads the repository's `CLAUDE.md`, but
+   only for sessions outside your home directory: below it, Claude still loads the first two,
+   without their imports. Sessions run in `mktemp -d`, which on Windows is below it, hence `TMPDIR`.
+   `--disable-slash-commands` leaves Claude's skills out. Not `--bare`: it skips the `CLAUDE.md`
+   that brings in the stanza, and needs an API key. `agy` loads `~/.gemini/GEMINI.md` and its skills
+   wherever the session runs, with or without `--disable-slash-commands`, and has no flag to stop
+   either, and OpenCode may load its own; note any that could change where a session files a fact.
+   Most results in the research notes ran with Claude's user-level configuration loaded, so compare
+   an isolated arm only with a baseline rerun the same way.
 
    - **Another model under Claude Code**, such as DeepSeek through its Anthropic-compatible
      endpoint: set the endpoint, key and model name its provider documents for Claude Code, and keep

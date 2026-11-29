@@ -28,9 +28,9 @@ Three gaps remain, most consequential first:
   but the templates. Anthropic's course recommends at least 100 test cases, and OpenAI warns against
   cases that do not reproduce real use. Repeating a scenario measures the spread of one wording, not
   what the set leaves untested.
-- **Sessions are not isolated from user-level configuration** unless the command says so, and the
-  how-to's default command does not. User-level instructions can bear on what a session refuses, and
-  they change between runs.
+- **Sessions are not fully isolated from user-level configuration.** The how-to's Claude command
+  leaves it out, but `agy` has no way to, and most results so far ran with it loaded. User-level
+  instructions can bear on what a session refuses, and they change between runs.
 - **Reports are graded by regular expressions.** Whether a session reported decay, a stale link or a
   quirk is a pattern match over its answer, which research note 0005 records failing both ways, so
   every log is read. Anthropic's course calls a regular expression for refusal phrases "a very
