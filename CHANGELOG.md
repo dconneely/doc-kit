@@ -6,6 +6,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+## [0.14.0] - 2026-11-29
+
 ### Changed
 
 - The `AGENTS.md` stanza asks for a `CHANGELOG.md` entry under `## Unreleased` with each
