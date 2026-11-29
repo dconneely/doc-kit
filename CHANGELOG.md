@@ -6,6 +6,16 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+### Fixed
+
+- `ADOPTING.md`'s update section confirms the release by comparing every copied file - tools,
+  templates and the stanza - and the hook's `rev`, since a file unchanged across releases settles
+  nothing; reads the changelog at the release the update targets; and compares the kit's tools as
+  well as its templates between the two releases. It says a difference recording a fact about the
+  repository is kept and one that only rewords is reverted, which "keep the scaffolding stock" and
+  "a difference is a local change" left open, and that an update needs no changelog entry unless its
+  users see a change.
+
 ## [0.14.2] - 2026-11-29
 
 ### Fixed

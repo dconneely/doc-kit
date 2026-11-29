@@ -427,21 +427,26 @@ Re-run the first two checks whenever an artefact is added or removed. They are t
 ## Updating an earlier adoption
 
 A repository with a `DOC-MAP.md` has adopted an earlier release. **Do not copy templates over its
-map, plan or specification:** they describe that repository now. First confirm the release: compare
-a copied template, and a pinned hook's `rev` if there is one, with the kit at the release its
-adoption record names, and check the other tags only if they disagree. Read the kit's `CHANGELOG.md`
-from that release to the current one; it leaves out rewording that changes no rule, so also compare
-the kit with itself between the two tags - the template map, the templates and the stanza. List the
-changes in the worksheet as a table (release, change, what it touches here, action, status) in place
-of Step 4's inventory, and get the owner to review the list before changing anything, as in Step 4.
+map, plan or specification:** they describe that repository now.
 
-For each copied tool or template a change touches, compare the repository's copy with the kit's at
-the release it adopted: a difference is a local change, to keep or offer to the kit, never to
-overwrite unremarked. Fix links to moved files as Step 4b's "A move changes pointers, not history"
-says. When the changes are applied, set a pinned hook's `rev` to the release the update reached, and
-name that release in the adoption record. The record is accepted, so **ask the owner before changing
-it**, as for any accepted record. Then delete the worksheet once it is empty, and verify as in
-Step 5.
+First confirm the release. Compare the copied files - tools, templates and the stanza - and a pinned
+hook's `rev` with the kit at the release the adoption record names, reading the kit's files at the
+tag (`git show vX.Y.Z:path`). A file unchanged across several releases settles nothing; the release
+is the one at which every difference is a local change. Read the kit's `CHANGELOG.md` at the release
+the update targets, from the adopted release to that one. It leaves out rewording that changes no
+rule, so also compare the kit's files at the two releases - the template map, the templates, the
+tools and the stanza. List the changes in the worksheet as its template says, and get the owner to
+review the list before changing anything, as in Step 4.
+
+For each copied file a change touches, compare the repository's copy with the kit's at the adopted
+release. A difference that records a fact about this repository - a real path, a row for one of its
+own artefacts - is a local change, to keep or offer to the kit, never to overwrite unremarked; one
+that only rewords or renames is reverted, so that the scaffolding stays stock. Fix links to moved
+files as Step 4b's "A move changes pointers, not history" says. When the changes are applied, set a
+pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
+The record is accepted, so **ask the owner before changing it**, as for any accepted record. An
+update changes the documentation, not what the repository's users see, so it needs no changelog
+entry unless it does. Then delete the worksheet once every row is done, and verify as in Step 5.
 
 ---
 
