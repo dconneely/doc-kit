@@ -17,6 +17,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   stanza and the templates - unless a fact about the repository needs otherwise, with the
   repository's own agent instructions outside the stanza, so that an update stays a copy. It said
   most of what is copied diverges within the hour, which is true only of the content.
+- `ADOPTING.md` Step 3 seeds a new document only with an entry no existing document holds. It
+  pointed to Step 4's findings, so content left existing documents before the owner had reviewed
+  their dispositions.
 
 ## [0.14.1] - 2026-11-29
 

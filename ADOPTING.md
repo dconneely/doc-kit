@@ -198,7 +198,8 @@ artefact you kept:
   and honest; a missing one is a broken promise.
 - **Do not backfill history.** A changelog that starts today is fine. ADRs written years after the
   fact are usually reconstruction, and they dilute the ones written contemporaneously.
-- **Seed each with its first real entry** if one is to hand - see Step 4, which will find several.
+- **Seed each with its first real entry** if one is to hand that no existing document holds. What
+  existing documents hold waits for Step 4, and moves only after the owner has reviewed it.
 - **Replace the placeholder content or delete it.** The templates carry an example entry rather than
   instructions; a `README.md` with unfilled headings is worse than a short one.
 
