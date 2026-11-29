@@ -262,6 +262,7 @@ Before you edit:
 
 - Change the specification only to match behaviour, and tell the owner. Purpose and scope aren't
   yours to revise.
+- Log each user-visible change in `CHANGELOG.md`, under `## Unreleased`, as you make it.
 - You may create a decision record as `proposed`, copying `docs/decisions/0000-template.md` rather
   than an existing record, and change a `proposed` one. **Accepting, rejecting, reopening
   (`accepted` to `proposed`), deprecating and deleting a record each need the owner's explicit
@@ -270,7 +271,6 @@ Before you edit:
   absolute.
 - On accepting, set `decision-makers` and `date`, then commit. Undo a rejected change to a reopened
   record by restoring its accepted version.
-- Cite records as `ADR-NNNN`, and fix every citation a change makes untrue in the same commit.
 - After creating or changing a record, run `sh tools/doc-kit-index-decisions.sh` to regenerate
   the decisions index, if kept.
 - Delete finished plan entries; don't mark them done.

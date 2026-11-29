@@ -8,6 +8,12 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ### Changed
 
+- The `AGENTS.md` stanza asks for a `CHANGELOG.md` entry under `## Unreleased` with each
+  user-visible change, and no longer has its line on citing decision records, which the template
+  map's rule 6 and the record template state. In an agent eval raising a limit, Gemini 3.8 Flash
+  made the change with its changelog entry in 1 of 15 sessions without the line, and Gemini 4
+  Hydrogen in 3 of 15; with it, both in 15 of 15. Add the line to an adopted stanza; the citation
+  line may go.
 - `ADOPTING.md` has a section on updating an earlier adoption, which the `doc-kit-adopt` skill now
   points to rather than restating. It adds that a pinned hook's `rev` moves to the release the
   update reaches, with the release the adoption record names, and that the record, being accepted,
