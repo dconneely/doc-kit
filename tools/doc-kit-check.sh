@@ -463,7 +463,7 @@ check_adr() {
 			sub(/"?[ \t]*$/, "", d)
 			if (d != "" && d !~ /^\{/) date = 1
 		}
-		in_yaml && /^decision-makers: *[^ {]/ && !/^decision-makers: *("" *|'' *|\[ *\] *)$/ { dm = 1 }
+		in_yaml && /^decision-makers: *[^ {]/ && !/^decision-makers: *("[ \t]*"|\047[ \t]*\047|\[[ \t]*\])[ \t]*$/ { dm = 1 }
 		!in_yaml && !hnum && /^# [0-9]+\.[ \t]+[^ \t]/ {
 			n = $0
 			sub(/^# /, "", n)
@@ -525,9 +525,11 @@ check_citations() {
 			# Labels of reference definitions that point to other sites: a reference-style
 			# link to one is not a citation, as an inline link to one is not.
 			split("", ext)
+			fence = 0
 			while ((getline raw < name) > 0) {
 				sub(/\r$/, "", raw)
-				if (raw ~ /^\[[^]]*\]: *<?https?:/)
+				if (raw ~ /^[ \t]*(```|~~~)/) { fence = !fence; continue }
+				if (!fence && raw ~ /^\[[^]]*\]: *<?https?:/)
 					ext[tolower(substr(raw, 2, index(raw, "]") - 2))] = 1
 			}
 			close(name)

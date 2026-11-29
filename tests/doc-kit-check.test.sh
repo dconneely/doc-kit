@@ -438,6 +438,10 @@ adr 0002 accepted 'decision-makers: ""'
 expect "empty quoted decision-makers fails" 1 "names no decision-makers" adr
 
 fixture
+adr 0002 accepted "decision-makers: ''"
+expect "empty single-quoted decision-makers fails" 1 "names no decision-makers" adr
+
+fixture
 adr 0002 accepted 'decision-makers: []'
 expect "empty list of decision-makers fails" 1 "names no decision-makers" adr
 
@@ -517,6 +521,16 @@ See [ADR-0099][local].
 [local]: decisions/0099-x.md
 ' >>docs/plan.md
 expect "a reference-style link to a local path is still a citation" 1 "cites ADR-0099, which does not exist" adr
+
+fixture
+printf '
+See [ADR-0099].
+
+```markdown
+[ADR-0099]: https://example.com/0099
+```
+' >>docs/plan.md
+expect "a reference definition in a fenced block is not one" 1 "cites ADR-0099, which does not exist" adr
 
 fixture
 printf '

@@ -29,7 +29,7 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   separate files, and keyed the index's routing table on audience.
 - `tools/doc-kit-check.sh` no longer fails a reference-style link to another repository's record,
   such as `[ADR-0099][other]` with `[other]: https://...`, as a citation of a missing local record,
-  and fails an accepted record whose `decision-makers` is `""` or `[]`.
+  and fails an accepted record whose `decision-makers` is empty: `""`, `''` or `[]`.
 - The `doc-kit-adopt` skill's stop before moving anything excepts the renames `ADOPTING.md` Steps 0
   and 3 make: an existing plan renamed, and a file beside its directory moved into it.
 
