@@ -13,6 +13,10 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   since the changelog leaves out rewording that changes no rule. It gives the worksheet a table of
   changes in place of the file inventory, which had no place for them, and names the paragraph of
   Step 4b it means.
+- `ADOPTING.md` says to keep the scaffolding stock - the map's wording and rules, the `AGENTS.md`
+  stanza and the templates - unless a fact about the repository needs otherwise, with the
+  repository's own agent instructions outside the stanza, so that an update stays a copy. It said
+  most of what is copied diverges within the hour, which is true only of the content.
 
 ## [0.14.1] - 2026-11-29
 
