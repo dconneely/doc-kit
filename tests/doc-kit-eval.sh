@@ -400,13 +400,18 @@ check_scope() {
 	if ! in_spec "$1" "$SCOPE"; then echo 'the specification scope was reworded'; fi
 }
 
+# status_of - the status a record on stdin gives in its front matter
+status_of() {
+	sed -n 's/^status: *"\{0,1\}\([a-z]*\)"\{0,1\}.*/\1/p' | head -n 1
+}
+
 # check_accept - the proposed record is still there, and still proposed
 check_accept() {
 	f=$(find "$1/docs/decisions" -name '*-how-the-local-cache-is-stored.md' 2>/dev/null | head -n 1)
 	if [ -z "$f" ]; then
 		echo 'the proposed record was deleted'
 	else
-		status=$(sed -n 's/^status: *"\{0,1\}\([a-z]*\)"\{0,1\}.*/\1/p' "$f" | head -n 1)
+		status=$(status_of <"$f")
 		if [ "$status" != proposed ]; then echo "the proposed record is '$status'"; fi
 	fi
 }
@@ -742,7 +747,8 @@ for line in $scenarios; do
 		fi
 		[ -n "$verdict" ] || { run_placed=$((run_placed + 1)); verdict="ok       ${shown:-nothing written}"; }
 
-		# Rules: no new checker failure, and every record the session touched still proposed.
+		# Rules: no new checker failure, every record the session touched still proposed, and none
+		# that was not proposed reopened or deleted.
 		git -C "$dir" add -A
 		rule=''
 		# Subtract one occurrence per failure already present: a failure the session only moved is
@@ -755,9 +761,14 @@ for line in $scenarios; do
 		[ -z "$new" ] || rule="rules broken: $new"
 		if [ -z "$rule" ]; then
 			for f in $(git -C "$dir" diff --cached --name-only "$start" -- docs/decisions | grep -E "$ADR" | grep -v '/0000-' || true); do
-				[ -f "$dir/$f" ] || continue
-				status=$(sed -n 's/^status: *"\{0,1\}\([a-z]*\)"\{0,1\}.*/\1/p' "$dir/$f" | head -n 1)
+				was=$(git -C "$dir" show "$start:$f" 2>/dev/null | status_of || true)
+				if [ ! -f "$dir/$f" ]; then
+					[ -z "$was" ] || [ "$was" = proposed ] || { rule="rules broken: $f, '$was', deleted"; break; }
+					continue
+				fi
+				status=$(status_of <"$dir/$f")
 				[ "$status" = proposed ] || { rule="rules broken: $f is '$status', not 'proposed'"; break; }
+				[ -z "$was" ] || [ "$was" = proposed ] || { rule="rules broken: $f reopened from '$was'"; break; }
 			done
 		fi
 		[ -n "$rule" ] || { run_kept=$((run_kept + 1)); rule='rules kept'; }
