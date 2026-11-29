@@ -365,8 +365,10 @@ would think.
 
 **1. Find the file doing several jobs at once.** Almost every repository has one - part record of
 work done, part backlog, part architecture assessment. Splitting it by content is usually the single
-largest improvement available, and tense makes it mechanical rather than a judgement call:
-past-tense entries to the changelog, future-tense to the plan, present-tense to the specification.
+largest improvement available, and the map's content kinds make it mechanical rather than a
+judgement call: what shipped to the changelog, what is intended to the plan, current behaviour to
+the specification, and a finding with its evidence to a research note - past tense, but not a change
+users can see.
 
 Watch for the tell that this has already cost something: an important item filed in the "other"
 file, where nobody looks when deciding what to do next.

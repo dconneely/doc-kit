@@ -24,6 +24,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   document, and that `absorb` is for a file of one kind; the two read as alternatives.
 - `ADOPTING.md` Step 4a's search beyond the repository includes drafts on the owner's machine, and
   says to ask the owner for them.
+- `ADOPTING.md` Step 4c splits a file by the map's content kinds, sending a finding with its
+  evidence to a research note. It split by tense, which the map no longer routes by, and sent every
+  past-tense entry to the changelog.
 
 ## [0.14.1] - 2026-11-29
 
