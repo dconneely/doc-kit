@@ -25,7 +25,7 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   left out `RELEASING.md` only until there were releases, without saying where release steps go
   meanwhile, as every other entry there does. Change an adopted map to match.
 - `ADOPTING-NOTES.md` says the members of a specification tree may share content, mutability and
-  audience, as `docs/spec.md` §2.6 allows. It said differing properties were the reason they were
+  audience, as `docs/spec.md` §2.7 allows. It said differing properties were the reason they were
   separate files, and keyed the index's routing table on audience.
 - `tools/doc-kit-check.sh` no longer fails a reference-style link to another repository's record,
   such as `[ADR-0099][other]` with `[other]: https://...`, as a citation of a missing local record,

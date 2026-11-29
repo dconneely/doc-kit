@@ -125,7 +125,7 @@ specification pre-emptively, there is nothing to group yet. `docs/spec.md` then 
 `docs/spec/README.md` and becomes the index; fix every link to it, the `AGENTS.md` stanza and the
 map included, in the same commit. Each member still keeps its own row in the artefacts table.
 Members split by topic or size, so they may share content, mutability and audience, as the parts of
-one container may (`docs/spec.md` §2.6).
+one container may (`docs/spec.md` §2.7).
 
 Once there's more than one member, give the index a routing table of its own - the same kind of
 thing `DOC-MAP.md`'s "Where does it go?" is, scoped to the members and keyed on what each covers.
