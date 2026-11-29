@@ -20,6 +20,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - The worksheet template says how an update uses it: one table of changes, with the status
   `pending`, `done` or `n/a`, deleted when every row is done. 0.14.2 asked for the table in
   `ADOPTING.md` but left the template a migration inventory.
+- `ADOPTING.md` says to keep a stanza line or Flow step that says "if kept", such as regenerating
+  the decisions index, even where the repository lacks the artefact: it is true either way, and
+  keeps the stanza stock. Deleting lines for missing artefacts seemed to cover it.
 
 ## [0.14.2] - 2026-11-29
 

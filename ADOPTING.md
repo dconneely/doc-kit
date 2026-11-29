@@ -121,7 +121,7 @@ Work top to bottom. Every edit is a deletion or a substitution; nothing needs to
 | Artefacts table                        | Delete unused rows                                                                                                                                                                                                                                                                                                                                                           |
 | Property values table                  | **Keep verbatim.** The closed sets used in the artefacts table and Step 4a                                                                                                                                                                                                                                                                                                   |
 | Lifecycle table                        | Delete the same rows, so the two tables stay aligned                                                                                                                                                                                                                                                                                                                         |
-| Flow                                   | Keep, deleting any step that names an artefact you removed - most projects drop the optional plan-note step                                                                                                                                                                                                                                                                  |
+| Flow                                   | Keep, deleting any step that names an artefact you removed, unless it says "if kept" - most projects drop the optional plan-note step                                                                                                                                                                                                                                        |
 | Rules, "Adding a new kind of document" | **Keep verbatim.** These are the parts that do the work, and they are the same in every repository                                                                                                                                                                                                                                                                           |
 | "Deliberately not here"                | Keep, and add each template artefact you left out and anything else you consciously rejected, each saying where its facts go instead                                                                                                                                                                                                                                         |
 
@@ -259,8 +259,8 @@ folded into `AGENTS.md`, or stay exactly as it is. The intent is to improve the 
 to replace instructions the user already wrote for a tool of their choosing. The two Copilot files
 named here, if kept, each need a row in the map - an alias if they only point at `AGENTS.md`.
 
-Paste the stanza below into `AGENTS.md`, deleting lines for artefacts you did not create and giving
-the rest their real paths:
+Paste the stanza below into `AGENTS.md`, deleting lines for artefacts you did not create - but keep
+a line that says "if kept", which is true either way - and giving the rest their real paths:
 
 ```markdown
 ## Documentation
