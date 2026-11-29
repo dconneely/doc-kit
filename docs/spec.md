@@ -90,8 +90,9 @@ pattern the map names. This is the check that rots second.
 
 2.5 The map, and each document copied from a template, MUST NOT retain the template's placeholder
 content - an example entry, an unreplaced heading. A `0000-template.md` kept to copy from is the
-exception. Templates carry an example rather than instructions (ADR-0006), so a surviving example is
-the signal that customisation was never finished.
+exception, as is a record's `decision-makers` placeholder until the record leaves `proposed` (§3.1).
+Templates carry an example rather than instructions (ADR-0006), so a surviving example is the signal
+that customisation was never finished.
 
 2.6 Paths in the map MUST be the repository's real paths. Only files a tool or a convention looks
 for at the root - the map, `README.md`, `AGENTS.md` and its aliases, `CHANGELOG.md` - SHOULD sit

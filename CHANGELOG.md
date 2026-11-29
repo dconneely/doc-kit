@@ -31,6 +31,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   repository, and that a schema generated at run time is described in the specification instead.
 - `ADOPTING.md` Step 2 says a file the map need not name, such as one below a dot-directory, needs
   no row, and that one the repository ships may have a row whose purpose starts `**Product**.`.
+- `docs/spec.md` §2.5 lets a record keep its `decision-makers` placeholder until it leaves
+  `proposed`, as the record template and the `AGENTS.md` stanza intend. It forbade every surviving
+  placeholder, so a proposed adoption record seemed to break it.
 
 ## [0.14.1] - 2026-11-29
 
