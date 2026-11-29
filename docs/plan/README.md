@@ -53,7 +53,9 @@ map's content, mutability and audience, and ADR-0002 leaves that a permanent war
 value fits a file the repository installs or ships that holds rules rather than documentation, such
 as agent instructions it installs or a `CODE_OF_CONDUCT.md`. Decide whether §2.7 qualifies by
 intended audience, whether ADR-0002 allows that shared triple, and whether the content set needs a
-value or a product row needs none; each touches the accepted ADR-0002.
+value or a product row needs none; each touches the accepted ADR-0002. The same question arises for
+a repository's own artefacts that share a triple but hold different facts, such as two `README.md`
+files describing different directories: nothing tells an updater whether to leave the warning.
 
 ## Make the pointer scenario detect over-logging
 
