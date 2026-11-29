@@ -123,15 +123,14 @@ entries. See [ADR-0002](docs/decisions/0002-how-documentation-is-divided-into-ar
 `docs/spec/`, once there are **two or more members** - don't force the subdirectory on a single-file
 specification pre-emptively, there is nothing to group yet. `docs/spec.md` then moves to
 `docs/spec/README.md` and becomes the index; fix every link to it, the `AGENTS.md` stanza and the
-map included, in the same commit. Each member still keeps its own row in the artefacts table
-(content/mutability/audience can genuinely differ between them - that is the whole reason they are
-separate files, and grouping them by directory is a convenience on top of that, not a replacement
-for it).
+map included, in the same commit. Each member still keeps its own row in the artefacts table.
+Members split by topic or size, so they may share content, mutability and audience, as the parts of
+one container may (`docs/spec.md` §2.6).
 
 Once there's more than one member, give the index a routing table of its own - the same kind of
-thing `DOC-MAP.md`'s "Where does it go?" is, scoped to the members and keyed on audience. "Which
-member does this fact go in" is the same problem one level down; the top-level map existing doesn't
-answer it for you.
+thing `DOC-MAP.md`'s "Where does it go?" is, scoped to the members and keyed on what each covers.
+"Which member does this fact go in" is the same problem one level down; the top-level map existing
+doesn't answer it for you.
 
 Nest it normally in the layout diagram:
 

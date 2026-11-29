@@ -24,6 +24,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 - The template map's "Deliberately not here" says a release procedure or runbook is a how-to. It
   left out `RELEASING.md` only until there were releases, without saying where release steps go
   meanwhile, as every other entry there does. Change an adopted map to match.
+- `ADOPTING-NOTES.md` says the members of a specification tree may share content, mutability and
+  audience, as `docs/spec.md` §2.6 allows. It said differing properties were the reason they were
+  separate files, and keyed the index's routing table on audience.
 
 ## [0.14.0] - 2026-11-29
 
