@@ -18,6 +18,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   checker failed it, and ADR-0014 accepts that links from outside the repository break at a move.
 - `ADOPTING.md` no longer says there is no upgrade path and nothing to track: the adoption record
   names the release taken, and the kit's changelog from that release on is how to update.
+- The template map describes how-to guides as procedures that recur, as the specification does. It
+  said procedures that "recur across several places", which left out one that recurs over time, such
+  as a release. Change an adopted map to match.
 
 ## [0.14.0] - 2026-11-29
 

@@ -45,7 +45,7 @@ docs/
   research/*.md          sourced findings with confidence levels
   glossary.md            domain vocabulary
   testing.md             test strategy, and what is deliberately not covered
-  howto/*.md             optional: step-by-step procedures that recur across several places
+  howto/*.md             optional: step-by-step procedures that recur
   sources/README.md      optional: external material manifest: URLs, retrieval dates, checksums
   sources/               optional: external material: fetch script and cached originals
   archive/README.md      optional: what the archive holds, and the header each file in it carries
@@ -78,7 +78,7 @@ members can be machine-readable - schemas, interface definitions - and each gets
 | `docs/testing.md`            | Test strategy, and what is deliberately _not_ covered                                                                    | coverage    | rewritten in place | contributor                  |
 | `docs/plan/*.md`             | Plan notes for one entry. Optional                                                                                       | intent      | disposable         | contributor                  |
 | `docs/plan/0000-template.md` | **Template.** Plan-note template. Optional                                                                               | template    | rewritten in place | contributor                  |
-| `docs/howto/*.md`            | Step-by-step procedures that recur across several places. How-to in [Diátaxis](https://diataxis.fr) terms. Optional      | procedure   | rewritten in place | contributor, operator        |
+| `docs/howto/*.md`            | Step-by-step procedures that recur. How-to in [Diátaxis](https://diataxis.fr) terms. Optional                            | procedure   | rewritten in place | contributor, operator        |
 | `docs/sources/README.md`     | External reference manifest: URLs, retrieval dates, licences, checksums. Optional                                        | index       | append-only        | contributor, consumer        |
 | `docs/sources/`              | External reference material beside the manifest: fetch script and cached originals. Optional                             | source      | append-only        | contributor                  |
 | `docs/archive/README.md`     | What the archive of documents kept but not migrated holds, and the header each file in it carries. Optional              | index       | rewritten in place | owner, contributor           |
@@ -111,7 +111,7 @@ The closed sets used in the artefacts table:
 | `docs/testing.md`            | the second test approach appears                   | never                                                            |
 | `docs/plan/*.md`             | work begins on an entry                            | work completes                                                   |
 | `docs/plan/0000-template.md` | plan notes are first kept                          | when plan notes are no longer kept                               |
-| `docs/howto/*.md`            | a procedure recurs across several places           | when automated away or obsolete                                  |
+| `docs/howto/*.md`            | a procedure recurs                                 | when automated away or obsolete                                  |
 | `docs/sources/README.md`     | an external standard is cited                      | when no artefact cites it                                        |
 | `docs/sources/`              | the fetch script is adopted, or a source is cached | when no artefact cites it                                        |
 | `docs/archive/README.md`     | migration keeps a document it does not migrate     | when nothing in it is worth keeping                              |
