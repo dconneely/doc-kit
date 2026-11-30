@@ -2,9 +2,9 @@
 
 ## Goal
 
-Give the changes under `## Unreleased` in `CHANGELOG.md` a version and a date, tag the commit that
+Give the changes under `## [Unreleased]` in `CHANGELOG.md` a version and a date, tag the commit that
 does so, and publish it as a GitHub release, so that adopters can read what changed since the
-release their adoption record names and pin the hooks to it. Follow it when `## Unreleased` holds
+release their adoption record names and pin the hooks to it. Follow it when `## [Unreleased]` holds
 changes adopters should take.
 
 ## Prerequisites
@@ -22,8 +22,9 @@ changes adopters should take.
    git log --oneline "$(git describe --tags --abbrev=0)..HEAD"
    ```
 
-   Every change an adopter can see needs an entry under `## Unreleased`, and no entry may describe a
-   change only this repository sees (`docs/spec.md` §3.2). Fix the entries in a commit of their own.
+   Every change an adopter can see needs an entry under `## [Unreleased]`, and no entry may describe
+   a change only this repository sees (`docs/spec.md` §3.2). Fix the entries in a commit of their
+   own.
 
 2. **Choose the version.**
 
@@ -32,8 +33,8 @@ changes adopters should take.
 
 3. **Date the entries.**
 
-   Insert `## [X.Y.Z] - YYYY-MM-DD` directly below `## Unreleased`, leaving `## Unreleased` empty
-   above it, as Keep a Changelog's example does
+   Insert `## [X.Y.Z] - YYYY-MM-DD` directly below `## [Unreleased]`, leaving `## [Unreleased]`
+   empty above it, as Keep a Changelog's example does
    ([research note 0002](../research/0002-conventions-this-kit-cites.md)). Change nothing else.
 
 4. **Commit the heading.**
@@ -76,4 +77,4 @@ changes adopters should take.
 
 - `git tag -v vX.Y.Z` reports a good signature, and `git show vX.Y.Z` shows the commit CI passed.
 - `gh release view vX.Y.Z` shows the release, marked Latest in `gh release list`.
-- `## Unreleased` is empty and directly above `## [X.Y.Z]`.
+- `## [Unreleased]` is empty and directly above `## [X.Y.Z]`.

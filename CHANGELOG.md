@@ -4,7 +4,13 @@ All notable changes to this project are documented here, following
 [Keep a Changelog](https://keepachangelog.com) and [Semantic Versioning](https://semver.org).
 Entries describe effects an adopter can see, not internal refactors or plan edits.
 
-## Unreleased
+## [Unreleased]
+
+### Changed
+
+- The changelog template, the `AGENTS.md` stanza and `ADOPTING.md` write the heading for unreleased
+  changes `## [Unreleased]`, as Keep a Changelog does, in place of `## Unreleased`. An existing
+  changelog can rename its heading at the next adoption.
 
 ### Fixed
 

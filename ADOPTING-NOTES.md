@@ -262,7 +262,7 @@ history of what was done and why. Annotating a plan with "DONE" or maintaining a
 just creates a redundant prose log that competes with git and eventually rots.
 
 **"Nobody updates the changelog."** Make the entry part of the change it describes: the map's flow
-and the `AGENTS.md` stanza ask for a line under `## Unreleased` with each user-visible change, and
+and the `AGENTS.md` stanza ask for a line under `## [Unreleased]` with each user-visible change, and
 in the kit's evals some models left the changelog out until the stanza asked. If you would rather
 generate it from Conventional Commits, change the flow and the stanza to say so.
 

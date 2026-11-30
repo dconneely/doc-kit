@@ -201,7 +201,7 @@ choice, by hand, as "Updating an earlier adoption", after Step 5, says.
 A map that names a file which does not exist is worse than no map, because it is believed. For each
 artefact you kept:
 
-- **Create it, even if nearly empty.** A `CHANGELOG.md` containing only `## Unreleased` is correct
+- **Create it, even if nearly empty.** A `CHANGELOG.md` containing only `## [Unreleased]` is correct
   and honest; a missing one is a broken promise.
 - **Do not backfill history.** A changelog that starts today is fine. ADRs written years after the
   fact are usually reconstruction, and they dilute the ones written contemporaneously.
@@ -274,7 +274,7 @@ Before you edit:
 
 - Change the specification only to match behaviour, and tell the owner. Purpose and scope aren't
   yours to revise.
-- Log each user-visible change in `CHANGELOG.md`, under `## Unreleased`, as you make it.
+- Log each user-visible change in `CHANGELOG.md`, under `## [Unreleased]`, as you make it.
 - You may create a decision record as `proposed`, copying `docs/decisions/0000-template.md` rather
   than an existing record, and change a `proposed` one. **Accepting, rejecting, reopening
   (`accepted` to `proposed`), deprecating and deleting a record each need the owner's explicit
