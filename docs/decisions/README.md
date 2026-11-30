@@ -23,6 +23,6 @@ Index of decision records. Only **accepted** records bind.
 
 ## Non-binding
 
-| Record | Status | Date | Question |
-| ------ | ------ | ---- | -------- |
-| _none_ | -      | -    | -        |
+| Record                                                   | Status     | Date       | Question                             |
+| -------------------------------------------------------- | ---------- | ---------- | ------------------------------------ |
+| [ADR-0017](0017-how-an-adopter-takes-a-later-release.md) | `proposed` | 2026-11-30 | How an adopter takes a later release |
