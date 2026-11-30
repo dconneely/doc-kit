@@ -434,9 +434,10 @@ records, stanza - are documentation already present:
 - **Step 0** keeps the existing plan; add the adoption's entries to it.
 - **Step 2** edits a fresh copy of the template map, taking this repository's facts - its artefacts,
   paths and deliberate omissions - from the current map, which the fresh one then replaces.
-- **Step 3** replaces the stanza, the copied templates and tools, and a pinned hook's `rev` with the
-  release's, and deletes any local copy of a check the hooks provide, with everything that names it.
-  It creates what the map promises and the repository lacks.
+- **Step 3** replaces the stanza, the `0000-template.md` files, the copied tools and a pinned hook's
+  `rev` with the release's, and deletes any local copy of a check the hooks provide, with the
+  configuration and instructions that run it. It creates only what the map promises and the
+  repository lacks: the existing map, plan, specification, `README.md` and `CHANGELOG.md` stay.
 - **Step 4** inventories the rest; most of it is `leave`.
 
 **Earlier adoption records are kept as written.** The new adoption record takes the next free
