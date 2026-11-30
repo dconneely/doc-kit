@@ -666,7 +666,7 @@ cp "$ROOT/tools/doc-kit-index-decisions.sh" tools/
 printf '\n## Confirmation\n\nA test pins `a|b`,\n  and its wrapped line.\n\nA second paragraph.\n' \
 	>>docs/decisions/0001-a-record.md
 if sh tools/doc-kit-index-decisions.sh &&
-	grep -qF '`A test pins a\|b, and its wrapped line.`' docs/decisions/README.md &&
+	grep -qF '| A test pins `a\|b`, and its wrapped line. |' docs/decisions/README.md &&
 	! grep -qF 'second paragraph' docs/decisions/README.md; then
 	passed=$((passed + 1))
 else

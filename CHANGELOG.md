@@ -10,6 +10,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 - The checker no longer reports a reference label as a citation when the link's text wraps onto it
   from the line before, as in `[inherited` then `attributes][adr7]`.
+- The decisions index shows a Confirmation as its record writes it. It used to strip the backticks
+  and set the whole paragraph as code, so a Confirmation starting with a code span, or mixing code
+  and prose, rendered as one long code span. Regenerate the index to pick this up.
 
 ## [0.14.3] - 2026-11-29
 
