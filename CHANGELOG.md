@@ -12,6 +12,11 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   changes `## [Unreleased]`, as Keep a Changelog does, in place of `## Unreleased`. An existing
   changelog can rename its heading at the next adoption.
 
+### Removed
+
+- The checker's special failure for a map with the `Tense` column that 0.13.0 replaced. Such a map
+  now fails on each row's content value instead.
+
 ### Fixed
 
 - The checker no longer reports a reference label as a citation when the link's text wraps onto it

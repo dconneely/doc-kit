@@ -323,10 +323,6 @@ sed -i.bak 's/| intent    | volatile /| later     | volatile /' DOC-MAP.md
 expect "content outside the closed set fails" 1 "docs/plan.md has content 'later'" map
 
 fixture
-sed -i.bak 's/| Content   |/| Tense     |/' DOC-MAP.md
-expect "a Tense column fails once, naming the fix" 1 "the artefacts table has a Tense column" map
-
-fixture
 sed -i.bak 's/| intent    | volatile           | owner /| rationale | immutable | contributor, owner /' DOC-MAP.md
 expect "artefacts sharing all properties warn, in any role order" 0 	"WARN [map] docs/plan.md, docs/decisions/*.md share [rationale | immutable | contributor, owner]" map
 

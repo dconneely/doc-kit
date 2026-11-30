@@ -248,13 +248,6 @@ check_map() {
 	IFS=$oldifs
 	set +f
 
-	# §2.7 - the property columns. A map from before the content column has a Tense column whose
-	# every value would fail, so report that once.
-	if section "$MAP" '## Artefacts' | grep -q '^| *Artefact *| *[^|]*| *Tense *|'; then
-		fail "the artefacts table has a Tense column" "§2.7 - rename it Content and give each row a content value"
-		return 0
-	fi
-
 	# §2.7 - content, mutability and audience come from closed sets: free text lets near-duplicates
 	# escape on phrasing. Artefacts sharing all three are reported as a prompt to check, not a
 	# failure (ADR-0002). Aliases, which hold no content of their own, are exempt. One awk pass
