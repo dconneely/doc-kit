@@ -31,10 +31,10 @@ including them.
 
 ## The procedure
 
-`ADOPTING.md` is the procedure - read it and follow Steps 0-5 in order, or its "Updating an earlier
-adoption". Don't work from memory of it, and don't restate it to the user instead of doing it.
-`ADOPTING-NOTES.md` is the background to the procedure and to this skill: why each rule exists, and
-the judgement calls for cases that won't settle.
+`ADOPTING.md` is the procedure - read it and follow Steps 0-5 in order. Don't work from memory of
+it, and don't restate it to the user instead of doing it. `ADOPTING-NOTES.md` is the background to
+the procedure and to this skill: why each rule exists, and the judgement calls for cases that won't
+settle.
 
 Template content comes from `templates/`, which maps onto the target's root at the same relative
 path; Step 3 says what to take and when.
@@ -52,8 +52,7 @@ parts, with the same gate.
 
 **Step 4a produces an inventory. Present it and stop.** A hard stop, not a checkpoint to mention in
 passing: move, split, absorb, archive or delete nothing until the owner has reviewed the
-dispositions (Step 4b), except the renames Steps 0 and 3 make room with. An update stops at its
-inventory the same way.
+dispositions (Step 4b), except the renames Steps 0 and 3 make room with.
 
 ## Resuming
 
@@ -64,11 +63,11 @@ Real adoptions span weeks and get interrupted. Before starting, check whether
   Step 0.
 - **It doesn't, and you were asked to continue an adoption** - the first session's handoff failed.
   Stop and say so; do not start over.
-- **It doesn't, and you were asked to adopt** - a fresh adoption starts at Step 0, unless the target
-  already has a `DOC-MAP.md`.
+- **It doesn't, and you were asked to adopt** - a fresh adoption starts at Step 0.
 
-**A target with a `DOC-MAP.md` adopted an earlier release. Do not copy templates over its map, plan
-or specification;** follow "Updating an earlier adoption" in `ADOPTING.md`.
+**A target with a `DOC-MAP.md` adopted an earlier release.** Adopt again from Step 0, as "Adopting a
+later release" in `ADOPTING.md` says: its existing documents are inputs, never overwritten blind,
+and its earlier adoption records are kept as written.
 
 The worksheet _is_ the state. Keeping it accurate matters more than speed - the next session has
 nothing else to go on.

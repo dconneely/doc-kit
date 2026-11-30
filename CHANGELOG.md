@@ -8,6 +8,11 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ### Changed
 
+- A repository takes a later release by adopting again, not by updating (ADR-0017). `ADOPTING.md`'s
+  "Updating an earlier adoption" becomes "Adopting a later release": Steps 0 to 5 run again, with
+  the existing kit artefacts as documentation already present, and a new adoption record that
+  follows the earlier one, which is deprecated but never rewritten. The skill and the worksheet
+  template lose their update instructions.
 - The changelog template, the `AGENTS.md` stanza and `ADOPTING.md` write the heading for unreleased
   changes `## [Unreleased]`, as Keep a Changelog does, in place of `## Unreleased`. An existing
   changelog can rename its heading at the next adoption.

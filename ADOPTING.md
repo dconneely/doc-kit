@@ -193,10 +193,9 @@ supported path and running anything is optional (ADR-0005).
 tooling and no obligation to follow this repository (ADR-0010). The content diverges within the
 hour, since your specification describes your system, but keep the scaffolding stock: the map's
 wording and rules, the `AGENTS.md` stanza and the templates, unless a fact about this repository
-needs otherwise, with its own agent instructions in a section of `AGENTS.md` outside the stanza. An
-update is then a copy rather than a merge. The adoption record names the release you took, and the
-kit's `CHANGELOG.md` from that release on is the whole upgrade mechanism; applying any of it is your
-choice, by hand, as "Updating an earlier adoption", after Step 5, says.
+needs otherwise, with its own agent instructions in a section of `AGENTS.md` outside the stanza. The
+adoption record names the release you took. To take a later one, adopt again, as "Adopting a later
+release", after Step 5, says (ADR-0017).
 
 A map that names a file which does not exist is worse than no map, because it is believed. For each
 artefact you kept:
@@ -426,30 +425,24 @@ first three mechanically. The rest are for review.
 
 Re-run the first two checks whenever an artefact is added or removed. They are the ones that rot.
 
-## Updating an earlier adoption
+## Adopting a later release
 
-A repository with a `DOC-MAP.md` has adopted an earlier release. **Do not copy templates over its
-map, plan or specification:** they describe that repository now.
+A repository with a `DOC-MAP.md` adopted an earlier release. To take a later one, run Steps 0 to 5
+again at that release (ADR-0017). Its existing kit artefacts - map, plan, specification, decision
+records, stanza - are documentation already present:
 
-First confirm the release. Compare the copied files - tools, templates and the stanza - and a pinned
-hook's `rev` with the kit at the release the adoption record names, reading the kit's files at the
-tag (`git show vX.Y.Z:path`). A file unchanged across several releases settles nothing; the release
-is the one at which every difference is a local change. Read the kit's `CHANGELOG.md` at the release
-the update targets, from the adopted release to that one. It leaves out rewording that changes no
-rule, so also compare the kit's files at the two releases - the template map, the templates, the
-tools and the stanza. List the changes in the worksheet as its template says, and get the owner to
-review the list before changing anything, as in Step 4.
+- **Step 0** keeps the existing plan; add the adoption's entries to it.
+- **Step 2** edits a fresh copy of the template map, taking this repository's facts - its artefacts,
+  paths and deliberate omissions - from the current map, which the fresh one then replaces.
+- **Step 3** replaces the stanza, the copied templates and tools, and a pinned hook's `rev` with the
+  release's, and deletes any local copy of a check the hooks provide, with everything that names it.
+  It creates what the map promises and the repository lacks.
+- **Step 4** inventories the rest; most of it is `leave`.
 
-For each copied file a change touches, compare the repository's copy with the kit's at the adopted
-release. A difference that records a fact about this repository - a real path, a row for one of its
-own artefacts - is a local change, to keep or offer to the kit, never to overwrite unremarked; one
-that only rewords or renames is reverted, so that the scaffolding stays stock. Fix links to moved
-files as Step 4b's "A move changes pointers, not history" says. When the changes are applied, set a
-pinned hook's `rev` to the release the update reached, and name that release in the adoption record.
-**Ask the owner before changing any accepted record**, the adoption record included - reverting a
-rename can reach one. An update changes the documentation, not what the repository's users see, so
-it needs no changelog entry unless it does. Then delete the worksheet once every row is done, and
-verify as in Step 5.
+**Earlier adoption records are kept as written.** The new adoption record takes the next free
+number, names the release, and links to the record it follows. When the owner accepts it, deprecate
+the earlier one with the owner's permission, changing its front matter only. Every other accepted
+record keeps its words unless the owner reopens it.
 
 ---
 
