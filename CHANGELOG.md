@@ -6,6 +6,11 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## Unreleased
 
+### Fixed
+
+- The checker no longer reports a reference label as a citation when the link's text wraps onto it
+  from the line before, as in `[inherited` then `attributes][adr7]`.
+
 ## [0.14.3] - 2026-11-29
 
 ### Fixed

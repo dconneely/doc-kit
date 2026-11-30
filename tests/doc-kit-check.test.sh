@@ -534,6 +534,16 @@ expect "a reference definition in a fenced block is not one" 1 "cites ADR-0099, 
 
 fixture
 printf '
+See the [inherited
+attributes][adr7] and [more
+text][adr8].
+
+[adr7]: decisions/0001-x.md
+' >>docs/plan.md
+expect "a reference label after a wrapped link text is not a citation" 0 "checks passed" adr
+
+fixture
+printf '
 See ADR 12.
 ' >>docs/plan.md
 expect "citation in another form fails" 1 "docs/plan.md:9 cites 'ADR 12'" adr

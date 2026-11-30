@@ -543,6 +543,10 @@ check_citations() {
 				line = raw
 				gsub(/`[^`]*`/, "", line)
 				gsub(/\[[^]]*\]\(https?:[^)]*\)/, "", line)
+				# The end of a link whose text began on an earlier line: keep the text, drop
+				# the label, which names a definition rather than a record.
+				if (match(line, /^[^[]*\]\[[^]]*\]/))
+					line = substr(line, 1, index(line, "][") - 1) substr(line, RLENGTH + 1)
 				# [text][label], [text][] and [text]: drop the link when its label is
 				# external, else keep [text].
 				out = ""
