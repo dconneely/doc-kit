@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-11-30
-decision-makers:
+decision-makers: David Conneely
 ---
 
 # 17. How an adopter takes a later release
