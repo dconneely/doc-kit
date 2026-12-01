@@ -5,19 +5,27 @@ on:
     - cron: "0 3 * * *" # 03:00 UTC daily
   workflow_dispatch:
 
+# No token scopes unless a job grants them
+permissions: {}
+
 jobs:
   lychee:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # --method get, not the default HEAD: rfc-editor.org (among others) errors on HEAD.
           # Longer retry waits ride out brief 503s from github.com.
+          # Substack answers GitHub's runners with 403 although the page is up.
           args: >-
             --no-progress --method get --max-concurrency 4
             --max-retries 5 --retry-wait-time 5
+            --exclude "^https://[a-z0-9-]+\.substack\.com/"
             "**/*.md"
           fail: true
