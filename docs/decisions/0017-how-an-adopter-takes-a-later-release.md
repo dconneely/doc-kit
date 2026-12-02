@@ -1,6 +1,6 @@
 ---
-status: "accepted"
-date: 2026-11-30
+status: "proposed"
+date: 2026-12-02
 decision-makers: David Conneely
 ---
 
@@ -45,11 +45,11 @@ that release would produce.
   repository's existing kit artefacts, such as its map, plan, specification and decision records,
   are documentation already present, inventoried and given dispositions in Step 4 like any other.
   The template map is edited afresh in Step 2, taking the repository's facts from its current map.
-- **Earlier adoption records are kept as written.** Re-adoption writes a new adoption record, at the
-  next free number, naming the release taken and linking to the record it follows. When the owner
-  accepts it, the earlier record is deprecated, with the owner's permission (ADR-0007), so one
-  accepted record answers the question. Deprecation changes only its front matter: its body is left
-  as written, and the link runs from the new record to it rather than the other way.
+- **A repository keeps one adoption record.** Re-adoption reopens it with the owner's permission
+  (ADR-0007), changes the release it names and any deviation that changed, and the owner accepts it
+  again. It writes no second record, so repeated re-adoption adds nothing to the record set; git
+  holds what the record said before. The record holds only the current deviations, and what an
+  earlier adoption deviated in is not worth keeping once those deviations change.
 
 ADR-0010's fork-and-forget holds: nothing connects an adopter to the kit, and taking a later release
 stays the adopter's choice. What changes is how it is taken.
@@ -67,15 +67,14 @@ templates aging silently, the cost ADR-0010 already names.
 - Good, because "Updating an earlier adoption" and the worksheet's update table can be deleted.
 - Bad, because a re-adoption costs a full run of the procedure, even when a release changed one
   line; the inventory is quick only because the repository's documents are already sorted.
-- Bad, because a repository that re-adopts often collects deprecated adoption records, one per
-  release taken.
-- Bad, because a deprecated adoption record does not link to the record that replaced it, as the
-  specification asks of a deprecated record; the decisions index and the new record's link carry
-  that instead.
+- Good, because the adoption record stays one record however many releases are taken, so nothing
+  accumulates beyond the changelog.
+- Bad, because every re-adoption reopens an accepted record, so it needs the owner even when only
+  the release changed.
 - Neutral: a re-adoption may still produce no change at all, when nothing the repository uses
   changed between releases.
 
 ## Confirmation
 
-`review`: `ADOPTING.md` has no update procedure, and a re-adoption leaves the body of every earlier
-adoption record unchanged.
+`review`: `ADOPTING.md` has no update procedure, and a re-adoption amends the repository's one
+adoption record rather than adding another.
