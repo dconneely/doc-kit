@@ -6,6 +6,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-02
+
 ### Changed
 
 - A re-adoption amends the repository's one adoption record - its release and any deviation that
