@@ -2,16 +2,16 @@
 
 ## Goal
 
-Give the changes under `## [Unreleased]` in `CHANGELOG.md` a version and a date, tag the commit that
-does so, and publish it as a GitHub release, so that adopters can read what changed since the
-release their adoption record names and pin the hooks to it. Follow it when `## [Unreleased]` holds
-changes adopters should take.
+Give the changes under `## [Unreleased]` in `CHANGELOG.md` a version and a date, and tag the commit
+that does so, so that adopters can read what changed since the release their adoption record names
+and pin the hooks to it. Follow it when `## [Unreleased]` holds changes adopters should take. The
+kit publishes no GitHub releases: the tag and the changelog are the release.
 
 ## Prerequisites
 
 - Signing set up in git, with `commit.gpgsign` on: the release commit is signed, and the release is
   a signed annotated tag.
-- `gh`, signed in to GitHub with permission to publish releases.
+- `gh`, signed in to GitHub, to read CI's results.
 - A clean working tree on `main`, with every change for the release committed.
 
 ## Steps
@@ -23,8 +23,8 @@ changes adopters should take.
    ```
 
    Every change an adopter can see needs an entry under `## [Unreleased]`, and no entry may describe
-   a change only this repository sees (`docs/spec.md` §3.2). Fix the entries in a commit of their
-   own.
+   a change only this repository sees (`docs/spec.md` §3.2). An entry an adopter must act on says
+   what to do, such as regenerating the decisions index. Fix the entries in a commit of their own.
 
 2. **Choose the version.**
 
@@ -63,18 +63,7 @@ changes adopters should take.
    git push origin vX.Y.Z
    ```
 
-7. **Publish the GitHub release.**
-
-   Write the notes to a file outside the repository: one paragraph saying what the release does and
-   what a repository updating from the previous release should change, then the version's section of
-   `CHANGELOG.md` without its heading.
-
-   ```sh
-   gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file path/to/notes.md
-   ```
-
 ## Verification
 
 - `git tag -v vX.Y.Z` reports a good signature, and `git show vX.Y.Z` shows the commit CI passed.
-- `gh release view vX.Y.Z` shows the release, marked Latest in `gh release list`.
 - `## [Unreleased]` is empty and directly above `## [X.Y.Z]`.
