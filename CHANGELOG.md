@@ -6,6 +6,8 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-02
+
 ### Changed
 
 - A repository takes a later release by adopting again, not by updating (ADR-0017). `ADOPTING.md`'s
