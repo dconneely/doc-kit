@@ -67,7 +67,7 @@ Real adoptions span weeks and get interrupted. Before starting, check whether
 
 **A target with a `DOC-MAP.md` adopted an earlier release.** Adopt again from Step 0, as "Adopting a
 later release" in `ADOPTING.md` says: its existing documents are inputs, never overwritten blind,
-and its earlier adoption records are kept as written.
+and its one adoption record is amended, with the owner's permission, never duplicated.
 
 The worksheet _is_ the state. Keeping it accurate matters more than speed - the next session has
 nothing else to go on.

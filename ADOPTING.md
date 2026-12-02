@@ -440,10 +440,9 @@ records, stanza - are documentation already present:
   repository lacks: the existing map, plan, specification, `README.md` and `CHANGELOG.md` stay.
 - **Step 4** inventories the rest; most of it is `leave`.
 
-**Earlier adoption records are kept as written.** The new adoption record takes the next free
-number, names the release, and links to the record it follows. When the owner accepts it, deprecate
-the earlier one with the owner's permission, changing its front matter only. Every other accepted
-record keeps its words unless the owner reopens it.
+**Amend the existing adoption record; never add a second.** With the owner's permission, reopen it,
+change the release it names and any deviation that changed, and leave it `proposed` for the owner to
+accept again. Every other accepted record keeps its words unless the owner reopens it.
 
 ---
 

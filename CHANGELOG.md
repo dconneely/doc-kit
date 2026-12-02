@@ -6,6 +6,13 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+### Changed
+
+- A re-adoption amends the repository's one adoption record - its release and any deviation that
+  changed - instead of writing a new record and deprecating the old one (ADR-0017), so re-adopting
+  adds no record. A repository that re-adopted at 0.15.0 can fold its two adoption records back into
+  the first, with its owner's permission.
+
 ## [0.15.0] - 2026-12-02
 
 ### Changed
