@@ -68,17 +68,18 @@ skill, and what each agent's command-line tool does that its documentation omits
      ```
 
      `FILE` is the absolute path of
-     [`tests/agy-eval-settings.json`](../../tests/agy-eval-settings.json). Its deny rules stop
-     network, package, remote Git and deletion commands, and the commands that hang `agy` sessions;
-     it turns off `enableTerminalSandbox`, without which `sh` and the index generator cannot start.
-     GPT-OSS sometimes writes into `agy`'s state directory even with `--add-dir` (research note
-     0005).
+     [`tests/agy-eval-settings.json`](../../tests/agy-eval-settings.json), on Windows in the form
+     `D:/...` rather than `/d/...`. Its deny rules stop network, package, remote Git and deletion
+     commands, and the commands that hang `agy` sessions; it turns off `enableTerminalSandbox`,
+     without which `sh` and the index generator cannot start. GPT-OSS sometimes writes into `agy`'s
+     state directory even with `--add-dir` (research note 0005).
 
    - **OpenCode**: `opencode run --standalone --archived --auto -m PROVIDER/MODEL#VARIANT`, with
      `OPENCODE_CONFIG` naming a configuration whose permissions deny `external_directory` and every
      shell command but the generator and `python -m unittest`, `OPENCODE_DISABLE_CLAUDE_CODE=1`, and
      `XDG_CONFIG_HOME` set to an empty directory, so that it loads none of your user-level
-     instructions, skills or MCP servers.
+     instructions or MCP servers. It still loads the skills in `~/.agents/skills/`: note any that
+     could change where a session files a fact.
 
 3. **Choose the kit.**
 
