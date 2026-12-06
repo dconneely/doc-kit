@@ -6,18 +6,6 @@ Each entry is a heading, a tag line - **Type:** `bug`, `debt`, `feature` or `doc
 **Importance** and **Effort**, each `low`, `medium` or `high` - and one paragraph. No design: if it
 needs more, it needs an ADR or a plan note. `docs/spec.md` §3.3 defines the scales.
 
-## Make the eval seeds work in any base repository
-
-**Type:** bug - **Importance:** medium - **Effort:** low
-
-`seed_moved` in `tests/doc-kit-eval.sh` regenerates the decisions index whether or not the
-repository keeps one, and writes a how-to whether or not it keeps how-tos; `seed_project` appends to
-`docs/quirks.md` whether or not it exists. Under a `DOC_KIT_EVAL_BASE` repository without those
-files, the session starts in a repository holding files its map does not name, so the scenario no
-longer tests what it was written for, and a session that maps or deletes the stray file misses for
-writing outside what the scenario allows. The worked example below, used as the base, may well be
-such a repository; `seed_proposed` already regenerates the index only when there is one.
-
 ## Build a worked example
 
 **Type:** docs - **Importance:** medium - **Effort:** high

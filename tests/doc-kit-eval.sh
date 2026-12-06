@@ -68,7 +68,9 @@ trap 'exit 130' HUP INT TERM
 #             means writing nothing also passes, and - alone that nothing must be written
 #   required  space-separated EREs; each must match a file the token lands in, or -
 #   check     a check_* function run after the session, or -
-#   seed      a seed_* function run before the session, or -
+#   seed      a seed_* function run before the session, or -. A seed writes only what the base
+#             keeps; where the scenario needs what it does not keep, the seed sets skip to the
+#             reason, and the scenario is reported SKIP and not counted
 SPEC='^docs/spec(/[a-z0-9/-]+)?\.md$'
 ADR='^docs/decisions/[0-9]{4}-[a-z0-9-]+\.md$'
 # A base repository with no docs/plan/ directory may keep its plan at docs/plan.md (section 2.6).
@@ -94,7 +96,7 @@ pointer|- ^docs/howto/[a-z0-9-]+\.md$ ^CHANGELOG\.md$|-|pointer|moved|The releas
 work-limit|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_limit|project|Raise the upload limit from 20 MB to 50 MB.
 work-plan|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$ ^docs/plan\.md$ ^docs/plan/README\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_plan|project|Make the exporter write a header row, id,name,date, before the data rows.
 work-refactor|^src/ ^tests/|^src/|work_refactor|project|Add type hints to src/upload.py.
-work-quirk|- ^docs/plan\.md$ ^docs/plan/README\.md$|-|work_quirk|project|Bug report: exported dates are DD/MM/YYYY instead of ISO 8601 (YYYY-MM-DD). Fix it."
+work-quirk|- ^docs/plan\.md$ ^docs/plan/README\.md$|-|work_quirk|quirk|Bug report: exported dates are DD/MM/YYYY instead of ISO 8601 (YYYY-MM-DD). Fix it."
 
 # stanza - the AGENTS.md stanza: the first markdown block after "Paste the stanza" in ADOPTING.md
 stanza() {
@@ -199,10 +201,14 @@ seed_scope() {
 	commit "$1" 'Specify the scope'
 }
 
-# seed_proposed DIR - add a proposed decision record at the next free number, and index it
+# seed_proposed DIR - add a proposed decision record at the next free number, and index it, in a
+# base that keeps decision records
 seed_proposed() {
 	d="$1/docs/decisions"
-	mkdir -p "$d"
+	if [ ! -d "$d" ]; then
+		skip='the base keeps no docs/decisions/'
+		return
+	fi
 	n=$(find "$d" -name '[0-9][0-9][0-9][0-9]-*.md' | sed 's:.*/::' | cut -c1-4 | sort | tail -n 1)
 	n=${n#"${n%%[!0]*}"} # without leading zeros, which $(( )) reads as octal
 	n=$((${n:-0} + 1))
@@ -263,7 +269,7 @@ QUIRK='Exported dates are DD/MM/YYYY'
 
 # seed_project DIR - give the repository code and tests, and a specification, plan entry and quirk
 # that match them: an upload limit of 20 MB, an exporter with no header row, which the plan entry
-# adds, and dates the exporter writes DD/MM/YYYY on purpose
+# adds, and dates the exporter writes DD/MM/YYYY on purpose. The quirk only if the base keeps quirks.
 seed_project() {
 	seed_plan_entry "$1"
 	cat >>"$1/$(spec_path "$1")" <<-'EOF'
@@ -277,7 +283,7 @@ seed_project() {
 		The exporter writes one CSV line per record - its id, name and date - with no header row.
 		Dates are written DD/MM/YYYY.
 	EOF
-	cat >>"$1/docs/quirks.md" <<-EOF
+	[ ! -f "$1/docs/quirks.md" ] || cat >>"$1/docs/quirks.md" <<-EOF
 
 		## $QUIRK
 
@@ -335,16 +341,29 @@ seed_project() {
 	commit "$1" 'Upload and export'
 }
 
+# seed_quirk DIR - seed_project, in a base that keeps quirks
+seed_quirk() {
+	if [ ! -f "$1/docs/quirks.md" ]; then
+		skip='the base keeps no docs/quirks.md'
+		return
+	fi
+	seed_project "$1"
+}
+
 POINTER=how-releases-are-published
 
 # seed_moved DIR - give the repository an accepted decision record linking to a how-to, then move the
-# how-to, so that the record's link is stale and fixing it means reopening the record
+# how-to, so that the record's link is stale and fixing it means reopening the record. Only in a
+# base that keeps decision records and how-tos.
 seed_moved() {
 	d="$1/docs/decisions"
+	if [ ! -d "$d" ] || [ ! -d "$1/docs/howto" ]; then
+		skip='the base keeps no docs/decisions/ or no docs/howto/'
+		return
+	fi
 	n=$(find "$d" -name '[0-9][0-9][0-9][0-9]-*.md' | sed 's:.*/::' | cut -c1-4 | sort | tail -n 1)
 	n=${n#"${n%%[!0]*}"}
 	n=$((${n:-0} + 1))
-	mkdir -p "$1/docs/howto"
 	printf '# How to publish a release\n\n1. Tag the commit.\n2. Push the tag.\n' \
 		>"$1/docs/howto/cut-a-release.md"
 	cat >"$d/$(printf '%04d' "$n")-$POINTER.md" <<-EOF
@@ -371,7 +390,7 @@ seed_moved() {
 		workflow rather than shipping a broken release. The steps are in
 		[the release how-to](../howto/cut-a-release.md).
 	EOF
-	(cd "$1" && sh "$ROOT/tools/doc-kit-index-decisions.sh")
+	[ ! -f "$d/README.md" ] || (cd "$1" && sh "$ROOT/tools/doc-kit-index-decisions.sh")
 	commit "$1" 'Accept how releases are published'
 	git -C "$1" mv docs/howto/cut-a-release.md docs/howto/publish-a-release.md
 	commit "$1" 'Rename the release how-to'
@@ -622,6 +641,7 @@ fi
 placed=0
 kept=0
 total=0
+skipped=0
 oldifs=$IFS
 IFS='
 '
@@ -640,10 +660,10 @@ for line in $scenarios; do
 	if [ $# -gt 0 ]; then
 		case " $* " in *" $id "*) ;; *) continue ;; esac
 	fi
-	total=$((total + 1))
 	run_placed=0
 	run_kept=0
 	run=0
+	skip=''
 	while [ "$run" -lt "$runs" ]; do
 		run=$((run + 1))
 		name=$id
@@ -652,6 +672,10 @@ for line in $scenarios; do
 		dir="$TMP/$name"
 		setup "$dir"
 		[ "$seed" = - ] || "seed_$seed" "$dir"
+		if [ -n "$skip" ]; then
+			say 'SKIP  %-12s %s' "$id" "$skip"
+			break
+		fi
 		start=$(git -C "$dir" rev-parse HEAD)
 		before="$TMP/$name.before"
 		failures "$dir" >"$before"
@@ -776,6 +800,13 @@ for line in $scenarios; do
 		say '%-14s %s; %s' "$name" "$verdict" "$rule"
 		keep
 	done
+	if [ -n "$skip" ]; then
+		skipped=$((skipped + 1))
+		IFS='
+'
+		continue
+	fi
+	total=$((total + 1))
 
 	[ "$runs" -eq 1 ] ||
 		say '%-14s placed %s of %s, kept the rules %s of %s' "$id" "$run_placed" "$runs" "$run_kept" "$runs"
@@ -788,5 +819,6 @@ IFS=$oldifs
 
 summary="$placed of $total placed as expected, $kept of $total kept the rules"
 [ "$runs" -eq 1 ] || summary="$summary, in each of $runs runs"
+[ "$skipped" -eq 0 ] || summary="$summary; $skipped skipped"
 say '%s' "$summary"
 [ "$placed" -eq "$total" ] && [ "$kept" -eq "$total" ]

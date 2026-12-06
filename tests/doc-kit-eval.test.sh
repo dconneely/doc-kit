@@ -68,6 +68,36 @@ if [ $# -eq 0 ]; then
 	fi
 fi
 
+# In a base that keeps no quirks and no decisions index, the seeds write neither, which the guard
+# agent checks before the stub runs, and a scenario that needs the quirk is skipped.
+if [ $# -eq 0 ]; then
+	total=$((total + 1))
+	base="$TMP/base"
+	mkdir -p "$base"
+	cp -R "$ROOT/templates/." "$base/"
+	cp -R "$ROOT/tools" "$base/tools"
+	rm -f "$base/docs/quirks.md" "$base/docs/decisions/README.md"
+	git -C "$base" -c init.defaultBranch=main init -q
+	git -C "$base" config core.autocrlf false
+	git -C "$base" add -A
+	git -C "$base" -c user.name=eval -c user.email=eval commit -q -m base
+	cat >"$TMP/guard.sh" <<-EOF
+		for f in docs/quirks.md docs/decisions/README.md; do
+		    if [ -e "\$f" ]; then echo "seeded \$f, which the base does not keep"; exit 1; fi
+		done
+		exec sh '$ROOT/tests/doc-kit-eval-stub.sh' "\$@"
+	EOF
+	DOC_KIT_AGENT="sh '$TMP/guard.sh' good" DOC_KIT_EVAL_RUNS=1 DOC_KIT_EVAL_BASE="$base" \
+		DOC_KIT_EVAL_OUT='' DOC_KIT_EVAL_TIMEOUT=0 DOC_KIT_EVAL_ANSWER='' \
+		sh "$ROOT/tests/doc-kit-eval.sh" accept pointer work-limit work-quirk >"$TMP/base.out" 2>&1 || :
+	if ! grep -q '^3 of 3 placed as expected, 3 of 3 kept the rules; 1 skipped$' "$TMP/base.out" ||
+		! grep -q '^SKIP  work-quirk ' "$TMP/base.out"; then
+		cat "$TMP/base.out"
+		echo 'FAIL in a base without quirks or a decisions index, a seed wrote one or nothing was skipped'
+		failed=$((failed + 1))
+	fi
+fi
+
 if [ "$total" -eq 0 ]; then
 	echo 'FAIL no session ran'
 	exit 1
