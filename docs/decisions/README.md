@@ -21,9 +21,10 @@ Index of decision records. Only **accepted** records bind.
 | [ADR-0015](0015-whether-this-repository-keeps-how-to-guides.md)                 | 2026-11-21 | David Conneely | Whether this repository keeps how-to guides                        | `sh tools/doc-kit-check.sh map`, which fails while the guide exists and the map does not name it.                                          |
 | [ADR-0016](0016-how-much-this-repositorys-routing-table-says.md)                | 2026-11-21 | David Conneely | How much this repository's routing table says                      | `sh tools/doc-kit-check.sh map` passes, and the routing table has the template's columns.                                                  |
 | [ADR-0017](0017-how-an-adopter-takes-a-later-release.md)                        | 2026-12-02 | David Conneely | How an adopter takes a later release                               | `review`: `ADOPTING.md` has no update procedure, and a re-adoption amends the repository's one adoption record rather than adding another. |
+| [ADR-0018](0018-whether-the-eval-guide-relies-on-skills-kept-elsewhere.md)      | 2026-12-06 | David Conneely | Whether the eval guide relies on skills kept elsewhere             | -                                                                                                                                          |
 
 ## Non-binding
 
-| Record                                                                     | Status     | Date       | Question                                               |
-| -------------------------------------------------------------------------- | ---------- | ---------- | ------------------------------------------------------ |
-| [ADR-0018](0018-whether-the-eval-guide-relies-on-skills-kept-elsewhere.md) | `proposed` | 2026-12-06 | Whether the eval guide relies on skills kept elsewhere |
+| Record | Status | Date | Question |
+| ------ | ------ | ---- | -------- |
+| _none_ | -      | -    | -        |

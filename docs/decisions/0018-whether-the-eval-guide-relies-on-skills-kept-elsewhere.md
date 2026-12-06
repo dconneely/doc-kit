@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-06
-decision-makers:
+decision-makers: David Conneely
 ---
 
 # 18. Whether the eval guide relies on skills kept elsewhere
