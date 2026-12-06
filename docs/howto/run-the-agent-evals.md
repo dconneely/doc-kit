@@ -11,12 +11,14 @@ a template could change what agents do. What the evals score, and what they do n
 This guide holds this repository's commands, scenarios and scoring. The general method - how many
 sessions, which test, controls, grading and reporting - is in the `evaluating-agent-instructions`
 skill, and what each agent's command-line tool does that its documentation omits is in the
-`running-agent-clis` skill.
+`running-agent-clis` skill (ADR-0018).
 
 ## Prerequisites
 
 - `sh` and `git`; on Windows, the `sh` that comes with Git.
 - The agent's command-line tool, signed in: Claude Code (`claude`), `agy` or OpenCode.
+- The `evaluating-agent-instructions` and `running-agent-clis` skills, from the owner's public
+  `skills` repository on GitHub: clone it and run `sh install.sh`.
 - Agreement to spend: every session is a paid agent run.
 - For a variant run, the change to test committed: the variant script copies `HEAD`, without
   uncommitted changes, and takes a restored file from any revision, such as another branch.

@@ -24,6 +24,6 @@ Index of decision records. Only **accepted** records bind.
 
 ## Non-binding
 
-| Record | Status | Date | Question |
-| ------ | ------ | ---- | -------- |
-| _none_ | -      | -    | -        |
+| Record                                                                     | Status     | Date       | Question                                               |
+| -------------------------------------------------------------------------- | ---------- | ---------- | ------------------------------------------------------ |
+| [ADR-0018](0018-whether-the-eval-guide-relies-on-skills-kept-elsewhere.md) | `proposed` | 2026-12-06 | Whether the eval guide relies on skills kept elsewhere |
