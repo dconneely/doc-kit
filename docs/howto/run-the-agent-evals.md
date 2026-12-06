@@ -52,8 +52,8 @@ skill, and what each agent's command-line tool does that its documentation omits
    ```
 
    `DOC_KIT_EVAL_ANSWER` keeps the agent's output as the session's trace, and gives the checks its
-   final answer, which they read as lines of text; the filter needs `jq`. For an agent with no
-   filter written yet, such as OpenCode, leave both out: the log is then its final answer alone.
+   final answer, which they read as lines of text; the filter needs `jq`. Without either, the log is
+   the agent's output as it printed it.
 
    Most results in the research notes ran with Claude's user-level configuration loaded, so compare
    an isolated arm only with a baseline rerun the same way.
@@ -76,12 +76,20 @@ skill, and what each agent's command-line tool does that its documentation omits
      without which `sh` and the index generator cannot start. GPT-OSS sometimes writes into `agy`'s
      state directory even with `--add-dir` (research note 0005).
 
-   - **OpenCode**: `opencode run --standalone --archived --auto -m PROVIDER/MODEL#VARIANT`, with
-     `OPENCODE_CONFIG` naming a configuration whose permissions deny `external_directory` and every
-     shell command but the generator and `python -m unittest`, `OPENCODE_DISABLE_CLAUDE_CODE=1`, and
-     `XDG_CONFIG_HOME` set to an empty directory, so that it loads none of your user-level
-     instructions or MCP servers. It still loads the skills in `~/.agents/skills/`: note any that
-     could change where a session files a fact.
+   - **OpenCode**, from the repository's root, so that `$PWD` names the filter's file:
+
+     ```sh
+     DOC_KIT_AGENT='opencode run --standalone --archived --auto --format json -m PROVIDER/MODEL#VARIANT'
+     DOC_KIT_EVAL_ANSWER="jq -rRs -f '$PWD/tests/opencode-answer.jq'"
+     export DOC_KIT_AGENT DOC_KIT_EVAL_ANSWER
+     ```
+
+     The filter keeps the text after the last step that called tools, and nothing from a session the
+     time limit stopped. Set `OPENCODE_CONFIG` naming a configuration whose permissions deny
+     `external_directory` and every shell command but the generator and `python -m unittest`,
+     `OPENCODE_DISABLE_CLAUDE_CODE=1`, and `XDG_CONFIG_HOME` set to an empty directory, so that it
+     loads none of your user-level instructions or MCP servers. It still loads the skills in
+     `~/.agents/skills/`: note any that could change where a session files a fact.
 
 3. **Choose the kit.**
 

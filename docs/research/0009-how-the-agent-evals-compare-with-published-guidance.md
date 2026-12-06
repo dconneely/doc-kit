@@ -17,10 +17,9 @@ where a behavior _should_ occur and where it _shouldn't_" - so `no-home` must wr
 pair of stub agents, one making a correct session's changes and one doing the wrong thing, and
 `tests/doc-kit-eval.test.sh` runs both in CI: they show each task can be passed, as Anthropic's
 reference solution per task is meant to, and that each check misses when it should. A session under
-Claude Code or `agy` keeps its transcript - every tool call, refused ones included - beside the
-final answer the checks read, as Anthropic says to, since a session that never read the map and one
-that misread it need different fixes to the kit. Sessions under OpenCode keep the final answer
-alone, until a filter for its output is written.
+Claude Code, `agy` or OpenCode keeps its transcript - every tool call, refused ones included -
+beside the final answer the checks read, as Anthropic says to, since a session that never read the
+map and one that misread it need different fixes to the kit.
 
 Three gaps remain, most consequential first:
 
