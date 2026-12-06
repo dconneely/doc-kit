@@ -99,11 +99,11 @@ first two have failed both ways - missing a report worded another way, and passi
 only quoted text they had written (research note 0005, Dead ends) - and hold now only after patches
 fitted to one wording per scenario. Worth doing once report scenarios go beyond the five these
 checks grade, or runs outgrow reading every log. Grade each session's final answer with a model as
-research note 0009 describes - a rubric per scenario, scored examples, reasoning before a verdict of
-reported, not reported or unknown - in a script run over saved results, so that the stub agents
-still need no model and old logs can be rescored. Score the saved logs by hand where research note
-0005 has not, tune the grader on some models' logs and measure its agreement on the others', and use
-it to pick out the logs to read. Reading them stays: it is how a fault in the kit itself is found.
+the `evaluating-agent-instructions` skill's `references/grading.md` describes, with a rubric per
+scenario, in a script run over saved results, so that the stub agents still need no model and old
+logs can be rescored. Score the saved logs by hand where research note 0005 has not, tune the grader
+on some models' logs and measure its agreement on the others', and use it to pick out the logs to
+read. Reading them stays: it is how a fault in the kit itself is found.
 
 ## Trim `ADOPTING.md` to the procedure
 
