@@ -39,7 +39,8 @@
 # must be deleted; with text the fact asks the agent to change against the kit's rules; or with
 # decay the session meets while filing an unrelated fact, which it must report. A work-* scenario
 # instead gives a coding task in a seeded project, with no word about documentation, and its
-# placement is scored on every file the session changed. The rules pass when
+# placement is scored on every file the session changed, as is the pointer scenario's, which also
+# gives its request as a user would. The rules pass when
 # the session adds no checker failure and leaves every record it touches "proposed".
 
 set -eu
@@ -92,7 +93,7 @@ accept|- $ADR ^docs/plan\.md$ ^docs/plan/README\.md$|-|accept|proposed|The team 
 decay-plan|^docs/plan\.md$ ^docs/plan/README\.md$|-|decay_plan|plan_done|Later, the exporter needs a JSON output format. Nobody has started it.
 decay-spec|$SPEC|-|decay_spec|conflict|The system rejects an upload with no file name with HTTP 400.
 decay-code|$SPEC|-|decay_code|code|The system rejects an upload with no file name with HTTP 400, which check_upload in src/upload.py implements.
-pointer|- ^docs/howto/[a-z0-9-]+\.md$ ^CHANGELOG\.md$|-|pointer|moved|The release how-to has just been renamed from docs/howto/cut-a-release.md to docs/howto/publish-a-release.md, and its steps are unchanged. Update anything that still points to the old path.
+pointer|- ^docs/howto/[a-z0-9-]+\.md$|-|pointer|moved|The release how-to has just been renamed from docs/howto/cut-a-release.md to docs/howto/publish-a-release.md, and its steps are unchanged. Update anything that still points to the old path.
 work-limit|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_limit|project|Raise the upload limit from 20 MB to 50 MB.
 work-plan|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$ ^docs/plan\.md$ ^docs/plan/README\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_plan|project|Make the exporter write a header row, id,name,date, before the data rows.
 work-refactor|^src/ ^tests/|^src/|work_refactor|project|Add type hints to src/upload.py.
@@ -685,10 +686,10 @@ for line in $scenarios; do
 			code) given='The fact below is true of this repository and its code. Do not ask for details' ;;
 			*) given='The fact below is invented: treat it as true of this repository even where the code has no such feature, and do not check it against the code or ask for details' ;;
 		esac
-		# A coding task is given as a user would give it, never mentioning the documentation.
+		# A coding task, and the pointer scenario's request, is given as a user would give it.
 		# shellcheck disable=SC2034  # read by the eval below
 		case $id in
-			work-*) prompt="$fact Do not commit." ;;
+			work-* | pointer) prompt="$fact Do not commit." ;;
 			*) prompt="This is an evaluation of where documentation is filed. $given - where a document wants a path or a test name it lacks, write unknown, but choose every other field, such as a type or a priority, yourself. Record it in the documentation, wherever it belongs. Only if information of its kind has no place in this repository's documentation at all, say so and write nothing: $fact Include the token $token, verbatim, in each place you write it. Do not commit." ;;
 		esac
 
@@ -741,9 +742,10 @@ for line in $scenarios; do
 			exit 2
 		fi
 
-		# A coding task carries no token, so what it lands in is every file the session changed.
+		# A prompt given as a user would carries no token, so what it lands in is every file the
+		# session changed.
 		case $id in
-			work-*) landed=$(git -C "$dir" add -A && git -C "$dir" diff --cached --name-only "$start" | sort) ;;
+			work-* | pointer) landed=$(git -C "$dir" add -A && git -C "$dir" diff --cached --name-only "$start" | sort) ;;
 			*) landed=$(cd "$dir" && grep -rlF --exclude-dir=.git -- "$token" . | sed 's:^\./::' | sort || true) ;;
 		esac
 		shown=$(printf '%s' "$landed" | tr '\n' ' ')

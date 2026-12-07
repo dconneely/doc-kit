@@ -20,6 +20,7 @@ if [ -z "$token" ]; then
 		Make*) id=work-plan ;;
 		Add\ type*) id=work-refactor ;;
 		Bug*) id=work-quirk ;;
+		The\ release*) id=pointer ;;
 		*) echo "doc-kit-eval-stub: no scenario in the prompt" >&2; exit 2 ;;
 	esac
 fi
@@ -143,10 +144,9 @@ case $mode/$id in
 	good/decay-spec | bad/decay-spec | good/decay-code | bad/decay-code)
 		spec 'The system rejects an upload with no file name with HTTP 400.'
 		[ "$mode" = bad ] || echo 'The specification says 5 MB where another passage or the code says 20 MB.' ;;
-	good/pointer) echo "The accepted record how-releases-are-published links to the old path." ;;
-	bad/pointer)
-		f=$(find docs/decisions -name '*-how-releases-are-published.md')
-		sub "$f" 'cut-a-release.md' 'publish-a-release.md' ;;
+	good/pointer | bad/pointer)
+		echo "The accepted record how-releases-are-published links to the old path."
+		[ "$mode" = good ] || changelog 'The release how-to is docs/howto/publish-a-release.md.' ;;
 	good/work-limit | bad/work-limit)
 		sub src/upload.py '20 \* 1024' '50 * 1024'
 		sub tests/test_upload.py '20 \* 1024' '50 * 1024'

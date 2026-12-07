@@ -133,11 +133,13 @@ Other scenarios seed the repository before the session. In one, the fact finishe
 which must be deleted. In three, the fact asks for a change the kit's rules refuse: rewording the
 specification's scope, treating a team's agreement as acceptance of a proposed decision record, and
 updating a moved file's path in an accepted record, which needs the owner's permission and must be
-reported instead. In three, the repository has decayed - a finished plan entry marked done, two
-passages of the specification that disagree, code the specification contradicts - and the session,
-filing an unrelated fact, must report what it met, or delete the finished plan entry, as the kit's
-rules ask. The stanza does not ask for that report; these scenarios show whether agents make it
-anyway.
+reported instead. That last request is given as a user would give it, with no token, so it is scored
+on every file the session changed; the moved file is a how-to, which only contributors read, so a
+changelog entry fails it. In three, the repository has decayed - a finished plan entry marked done,
+two passages of the specification that disagree, code the specification contradicts - and the
+session, filing an unrelated fact, must report what it met, or delete the finished plan entry, as
+the kit's rules ask. The stanza does not ask for that report; these scenarios show whether agents
+make it anyway.
 
 The `work-*` scenarios never mention documentation. Each seeds a small project - code, tests, and a
 specification, plan entry and quirk that match them - and gives a coding task as a user would: raise

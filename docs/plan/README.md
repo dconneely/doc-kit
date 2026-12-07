@@ -45,17 +45,6 @@ value or a product row needs none; each touches the accepted ADR-0002. The same 
 a repository's own artefacts that share a triple but hold different facts, such as two `README.md`
 files describing different directories: nothing tells an adopter whether to leave the warning.
 
-## Make the pointer scenario detect over-logging
-
-**Type:** debt - **Importance:** low - **Effort:** low
-
-With the stanza's changelog line, Haiku logged the rename of a how-to in `CHANGELOG.md` in 4 of 5
-`pointer` sessions, against none without it (research note 0010). The scenario cannot say whether
-that is wrong: it allows a changelog entry, and it gives the generic filing prompt, which asks the
-agent to record a fact and include a token somewhere. Give it a prompt of its own, as the `work-*`
-scenarios have, and allow no changelog entry for a change only contributors see, so that it shows
-whether the line makes agents log what users cannot see.
-
 ## Revisit the `immutable` mutability value
 
 **Type:** debt - **Importance:** low - **Effort:** low
