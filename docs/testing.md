@@ -95,8 +95,8 @@ conformance is a floor.
 
 ## What has never been exercised
 
-**The hooks are tested with `prek` only**, not with `pre-commit` itself, though the config is meant
-for both.
+**This repository's own hook configuration runs under `prek` only**, never under `pre-commit`; the
+published hooks are tested under both.
 
 ## The checker's own tests
 
@@ -105,9 +105,14 @@ directory, breaks one thing, and asserts the exit code and the message - a case 
 the table above, plus the clean fixture. It is infrastructure (ADR-0005): it tests the vendored
 checker and is not vendored with it.
 
+`tests/doc-kit-hooks.test.sh` runs the published hooks in `.pre-commit-hooks.yaml` as an adopter
+does, from a config that fetches them from this repository at `HEAD`, under the runner it is given.
+They must pass in a clone of this repository and fail once a file the map names is deleted.
+
 CI (`.github/workflows/ci.yml`) runs the checker, its tests, the duplication advisory and the word
-budget on Linux, macOS and Windows, and the hooks on Linux, on every push to `main` and every pull
-request. `gitleaks` is skipped there: it scans only the staged diff, which CI does not have.
+budget on Linux, macOS and Windows, this repository's hooks on Linux, and the published hooks under
+`prek` and `pre-commit` on Linux and Windows, on every push to `main` and every pull request.
+`gitleaks` is skipped there: it scans only the staged diff, which CI does not have.
 
 The tests exist because this checker's characteristic failure is silence: a check that matches
 nothing reports conformance.
@@ -178,6 +183,7 @@ sh tests/doc-kit-check.test.sh         # the checker's own tests
 sh tests/doc-kit-duplicate-check.sh    # advisory duplication report
 sh tests/doc-kit-word-budget.sh        # the stanza and the template map stay within budget
 sh tests/doc-kit-eval.test.sh          # the eval scenarios, against stub agents
+sh tests/doc-kit-hooks.test.sh prek    # the published hooks at HEAD; or pre-commit
 sh tests/doc-kit-eval.sh               # agent evals, by hand; see docs/howto/run-the-agent-evals.md
 prek run --all-files                   # hygiene, line length, drift guards
 prek run --hook-stage manual lychee-system --all-files

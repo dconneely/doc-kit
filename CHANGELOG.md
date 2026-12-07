@@ -6,6 +6,12 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+### Fixed
+
+- The `doc-kit-check` hook runs under pre-commit on Windows, where it stopped with "Executable
+  `/bin/sh` not found": `tools/doc-kit-check.sh` now starts `#!/usr/bin/env sh`. The hook takes the
+  fix when its `rev` moves to this release, at the next adoption.
+
 ## [0.16.0] - 2026-12-02
 
 ### Changed

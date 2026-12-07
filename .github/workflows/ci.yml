@@ -49,6 +49,37 @@ jobs:
       - name: Eval checks against stub agents
         run: sh tests/doc-kit-eval.test.sh
 
+  # The published hooks, as an adopter runs them, under both runners: each finds and starts the hook
+  # script in its own way, which on Windows has differed.
+  published-hooks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        runner:
+          - { name: prek, version: 0.5.12 }
+          - { name: pre-commit, version: 4.7.0 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the runner
+        env:
+          RUNNER_NAME: ${{ matrix.runner.name }}
+          RUNNER_VERSION: ${{ matrix.runner.version }}
+        run: pipx install "$RUNNER_NAME==$RUNNER_VERSION"
+      - name: Published hooks
+        env:
+          RUNNER_NAME: ${{ matrix.runner.name }}
+        run: sh tests/doc-kit-hooks.test.sh "$RUNNER_NAME"
+
   hooks:
     runs-on: ubuntu-latest
     timeout-minutes: 15

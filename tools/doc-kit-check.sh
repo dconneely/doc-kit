@@ -1,8 +1,11 @@
-#!/bin/sh
+#!/usr/bin/env sh
 # doc-kit-check - verify a repository against the doc-kit specification (docs/spec.md in the kit).
 #
 # Usage:  sh path/to/doc-kit-check.sh [check ...]
 #         with no arguments, runs every check
+#
+# The shebang finds sh on PATH: pre-commit, which runs this script as a hook, cannot find
+# /bin/sh on Windows.
 #
 # Checks: map    §2.2-2.7  the map is complete and consistent
 #         adr    §3.1-3.4  records are numbered, statused and structured; notes are numbered

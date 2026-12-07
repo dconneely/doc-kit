@@ -56,17 +56,6 @@ agent to record a fact and include a token somewhere. Give it a prompt of its ow
 scenarios have, and allow no changelog entry for a change only contributors see, so that it shows
 whether the line makes agents log what users cannot see.
 
-## Test the published hooks on Windows
-
-**Type:** debt - **Importance:** low - **Effort:** low
-
-CI runs this repository's local hooks under prek on Linux only, and `docs/testing.md` says the hooks
-are never tested with pre-commit. What an adopter runs is the published `doc-kit-check` hook, a
-`language: script` hook fetched at a pinned release, and on Windows the runner, not the adopter,
-chooses the shell it starts, where `ADOPTING.md` tells anyone running the checker by hand to use
-`sh`, not `bash`. Run the published hooks from a release, under prek and pre-commit, on the Windows
-runner as well.
-
 ## Revisit the `immutable` mutability value
 
 **Type:** debt - **Importance:** low - **Effort:** low
