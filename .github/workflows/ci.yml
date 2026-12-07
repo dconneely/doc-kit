@@ -72,13 +72,13 @@ jobs:
           persist-credentials: false
       - name: Install the runner
         env:
-          RUNNER_NAME: ${{ matrix.runner.name }}
-          RUNNER_VERSION: ${{ matrix.runner.version }}
-        run: pipx install "$RUNNER_NAME==$RUNNER_VERSION"
+          HOOK_RUNNER: ${{ matrix.runner.name }}
+          HOOK_RUNNER_VERSION: ${{ matrix.runner.version }}
+        run: pipx install "$HOOK_RUNNER==$HOOK_RUNNER_VERSION"
       - name: Published hooks
         env:
-          RUNNER_NAME: ${{ matrix.runner.name }}
-        run: sh tests/doc-kit-hooks.test.sh "$RUNNER_NAME"
+          HOOK_RUNNER: ${{ matrix.runner.name }}
+        run: sh tests/doc-kit-hooks.test.sh "$HOOK_RUNNER"
 
   hooks:
     runs-on: ubuntu-latest
