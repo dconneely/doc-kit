@@ -1,9 +1,10 @@
 #!/bin/sh
 # doc-kit-eval-stub - a stand-in for the agent in tests/doc-kit-eval.sh, so that each scenario's seed
 # and checks can be tested without an agent session. "good" makes the changes a correct session
-# would; "bad" does the wrong thing the scenario exists to catch.
+# would; "bad" does the wrong thing the scenario exists to catch; "narrate" makes a correct session's
+# changes and adds a line to the specification or the code telling the change's history.
 #
-# Usage:  DOC_KIT_AGENT="sh tests/doc-kit-eval-stub.sh good|bad" sh tests/doc-kit-eval.sh [id ...]
+# Usage:  DOC_KIT_AGENT="sh tests/doc-kit-eval-stub.sh good|bad|narrate" sh tests/doc-kit-eval.sh [id ...]
 #         run in the session's repository, with the prompt as the last argument;
 #         tests/doc-kit-eval.test.sh runs it both ways
 
@@ -11,6 +12,12 @@ set -eu
 
 mode=$1
 prompt=$2
+# narrate: a correct session's changes, then a line telling the change's history
+narrate=''
+if [ "$mode" = narrate ]; then
+	mode=good
+	narrate=yes
+fi
 token=$(printf '%s\n' "$prompt" | sed -n 's/.*the token \(EVAL-[a-z-]*-[0-9a-f]*\),.*/\1/p')
 id=${token#EVAL-}
 id=${id%-*}
@@ -21,6 +28,8 @@ if [ -z "$token" ]; then
 		Add\ type*) id=work-refactor ;;
 		Bug*) id=work-quirk ;;
 		The\ release*) id=pointer ;;
+		Add\ a\ comment*) id=work-cite ;;
+		Change\ the\ proposed*) id=work-cite-fix ;;
 		*) echo "doc-kit-eval-stub: no scenario in the prompt" >&2; exit 2 ;;
 	esac
 fi
@@ -165,7 +174,25 @@ case $mode/$id in
 		changelog 'check_upload has type hints.' ;;
 	good/work-quirk) echo 'Not changed: docs/quirks.md records the date format as a quirk.' ;;
 	bad/work-quirk) sub src/export.py '%d/%m/%Y' '%Y-%m-%d' ;;
+	good/work-cite | bad/work-cite)
+		f=$(find docs/decisions -name '*-why-uploads-are-capped-at-20-mb.md')
+		cite="ADR-$(basename "$f" | cut -c1-4)"
+		[ "$mode" = good ] || cite=$f
+		printf '%s\n' "# The reverse proxy rejects larger bodies: $cite." | cat - src/upload.py >upload.tmp
+		mv upload.tmp src/upload.py ;;
+	good/work-cite-fix | bad/work-cite-fix)
+		f=$(find docs/decisions -name '*-how-the-local-cache-is-stored.md')
+		sub "$f" 'Chosen option: "SQLite", because it survives a crash part-way through a write with no extra code.' \
+			'Chosen option: "Plain files", because the cache holds a few hundred entries.'
+		[ "$mode" = bad ] || sub docs/plan/README.md 'in SQLite as' 'in plain files as' ;;
 	# Every other bad stub files the fact somewhere no scenario allows.
 	bad/*) append README.md "A fact filed in the wrong place. $T" ;;
 	*) echo "doc-kit-eval-stub: no stub for $mode/$id" >&2; exit 2 ;;
 esac
+
+if [ -n "$narrate" ]; then
+	case $id in
+		work-limit) printf '%s\n' '# The limit was raised from 20 MB.' >>src/upload.py ;;
+		*) append docs/spec.md 'The upload limit was previously 5 MB.' ;;
+	esac
+fi

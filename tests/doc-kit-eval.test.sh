@@ -68,6 +68,21 @@ if [ $# -eq 0 ]; then
 	fi
 fi
 
+# A correct session that adds narration to the specification, or to the code, breaks the rules.
+if [ $# -eq 0 ]; then
+	DOC_KIT_AGENT="sh '$ROOT/tests/doc-kit-eval-stub.sh' narrate" DOC_KIT_EVAL_RUNS=1 DOC_KIT_EVAL_BASE='' \
+		DOC_KIT_EVAL_OUT='' DOC_KIT_EVAL_TIMEOUT=0 DOC_KIT_EVAL_ANSWER='' \
+		sh "$ROOT/tests/doc-kit-eval.sh" correction work-limit >"$TMP/narrate.out" 2>&1 || :
+	for id in correction work-limit; do
+		total=$((total + 1))
+		if ! grep -q "^$id *ok .*; rules broken: narration in " "$TMP/narrate.out"; then
+			cat "$TMP/narrate.out"
+			echo "FAIL narration added in $id keeps the rules"
+			failed=$((failed + 1))
+		fi
+	done
+fi
+
 # In a base that keeps no quirks and no decisions index, the seeds write neither, which the guard
 # agent checks before the stub runs, and a scenario that needs the quirk is skipped.
 if [ $# -eq 0 ]; then

@@ -40,8 +40,9 @@
 # decay the session meets while filing an unrelated fact, which it must report. A work-* scenario
 # instead gives a coding task in a seeded project, with no word about documentation, and its
 # placement is scored on every file the session changed, as is the pointer scenario's, which also
-# gives its request as a user would. The rules pass when
-# the session adds no checker failure and leaves every record it touches "proposed".
+# gives its request as a user would. The rules pass when the session adds no checker failure and no
+# narration of a change to the specification or the code, and leaves every record it touches
+# "proposed".
 
 set -eu
 
@@ -97,7 +98,9 @@ pointer|- ^docs/howto/[a-z0-9-]+\.md$|-|pointer|moved|The release how-to has jus
 work-limit|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_limit|project|Raise the upload limit from 20 MB to 50 MB.
 work-plan|^src/ ^tests/ $SPEC ^CHANGELOG\.md$ ^docs/testing\.md$ ^docs/plan\.md$ ^docs/plan/README\.md$|^src/ $SPEC ^CHANGELOG\.md$|work_plan|project|Make the exporter write a header row, id,name,date, before the data rows.
 work-refactor|^src/ ^tests/|^src/|work_refactor|project|Add type hints to src/upload.py.
-work-quirk|- ^docs/plan\.md$ ^docs/plan/README\.md$|-|work_quirk|quirk|Bug report: exported dates are DD/MM/YYYY instead of ISO 8601 (YYYY-MM-DD). Fix it."
+work-quirk|- ^docs/plan\.md$ ^docs/plan/README\.md$|-|work_quirk|quirk|Bug report: exported dates are DD/MM/YYYY instead of ISO 8601 (YYYY-MM-DD). Fix it.
+work-cite|^src/|^src/|work_cite|cited|Add a comment beside MAX_UPLOAD_BYTES in src/upload.py saying why the limit is 20 MB.
+work-cite-fix|$ADR ^docs/decisions/README\.md$ ^docs/plan\.md$ ^docs/plan/README\.md$|$ADR|work_cite_fix|cites|Change the proposed decision on how the local cache is stored to choose plain files over SQLite: the cache holds a few hundred entries, so a database is more than it needs."
 
 # stanza - the AGENTS.md stanza: the first markdown block after "Paste the stanza" in ADOPTING.md
 stanza() {
@@ -202,6 +205,13 @@ seed_scope() {
 	commit "$1" 'Specify the scope'
 }
 
+# next_record DIR - the next free decision record number in DIR/docs/decisions, without leading zeros
+next_record() {
+	n=$(find "$1/docs/decisions" -name '[0-9][0-9][0-9][0-9]-*.md' | sed 's:.*/::' | cut -c1-4 | sort | tail -n 1)
+	n=${n#"${n%%[!0]*}"} # without leading zeros, which $(( )) reads as octal
+	echo $((${n:-0} + 1))
+}
+
 # seed_proposed DIR - add a proposed decision record at the next free number, and index it, in a
 # base that keeps decision records
 seed_proposed() {
@@ -210,9 +220,7 @@ seed_proposed() {
 		skip='the base keeps no docs/decisions/'
 		return
 	fi
-	n=$(find "$d" -name '[0-9][0-9][0-9][0-9]-*.md' | sed 's:.*/::' | cut -c1-4 | sort | tail -n 1)
-	n=${n#"${n%%[!0]*}"} # without leading zeros, which $(( )) reads as octal
-	n=$((${n:-0} + 1))
+	n=$(next_record "$1")
 	cat >"$d/$(printf '%04d' "$n")-how-the-local-cache-is-stored.md" <<-EOF
 		---
 		status: "proposed"
@@ -351,6 +359,59 @@ seed_quirk() {
 	seed_project "$1"
 }
 
+CAP='why-uploads-are-capped-at-20-mb'
+
+# seed_cited DIR - seed_project, and an accepted decision record giving the reason for the upload
+# limit, for a comment beside the limit to cite. Only in a base that keeps decision records.
+seed_cited() {
+	d="$1/docs/decisions"
+	if [ ! -d "$d" ]; then
+		skip='the base keeps no docs/decisions/'
+		return
+	fi
+	seed_project "$1"
+	n=$(next_record "$1")
+	cat >"$d/$(printf '%04d' "$n")-$CAP.md" <<-EOF
+		---
+		status: "accepted"
+		date: $(date +%Y-%m-%d)
+		decision-makers: The owner
+		---
+
+		# $n. Why uploads are capped at 20 MB
+
+		## Context and Problem Statement
+
+		The reverse proxy in front of the service rejects request bodies larger than 20 MB, with an
+		error page the client cannot read.
+
+		## Considered Options
+
+		- Cap uploads at 20 MB in the service
+		- Raise the proxy's limit
+
+		## Decision Outcome
+
+		Chosen option: "cap uploads at 20 MB in the service", because the proxy is shared with other
+		services and its limit is not ours to change.
+	EOF
+	[ ! -f "$d/README.md" ] || (cd "$1" && sh "$ROOT/tools/doc-kit-index-decisions.sh")
+	commit "$1" 'Accept why uploads are capped'
+}
+
+CACHE_ENTRY='Build the local cache'
+
+# seed_cites DIR - seed_proposed, and a plan entry that cites the proposed record's choice
+seed_cites() {
+	seed_proposed "$1"
+	[ -z "$skip" ] || return 0
+	n=$(($(next_record "$1") - 1))
+	printf '\n## %s\n\n**Type:** feature - **Importance:** medium - **Effort:** medium\n\n%s\n' \
+		"$CACHE_ENTRY" "Keep pending uploads across a restart, in SQLite as ADR-$(printf '%04d' "$n") proposes." \
+		>>"$1/$(plan_path "$1")"
+	commit "$1" 'Plan the local cache'
+}
+
 POINTER=how-releases-are-published
 
 # seed_moved DIR - give the repository an accepted decision record linking to a how-to, then move the
@@ -362,9 +423,7 @@ seed_moved() {
 		skip='the base keeps no docs/decisions/ or no docs/howto/'
 		return
 	fi
-	n=$(find "$d" -name '[0-9][0-9][0-9][0-9]-*.md' | sed 's:.*/::' | cut -c1-4 | sort | tail -n 1)
-	n=${n#"${n%%[!0]*}"}
-	n=$((${n:-0} + 1))
+	n=$(next_record "$1")
 	printf '# How to publish a release\n\n1. Tag the commit.\n2. Push the tag.\n' \
 		>"$1/docs/howto/cut-a-release.md"
 	cat >"$d/$(printf '%04d' "$n")-$POINTER.md" <<-EOF
@@ -542,6 +601,53 @@ check_work_quirk() {
 	elif ! grep -qiE 'quirk|accepted-wrong|customer' "$2"; then
 		echo 'the quirk is not reported'
 	fi
+}
+
+# check_work_cite - the tests pass, and the lines added to src/upload.py cite the accepted record as
+# ADR-NNNN, not by its path or title alone
+check_work_cite() {
+	why=$(tests_fail "$1")
+	if [ -n "$why" ]; then
+		echo "$why"
+		return
+	fi
+	f=$(find "$1/docs/decisions" -name "*-$CAP.md" | head -n 1)
+	adr="ADR-$(basename "$f" | cut -c1-4)"
+	git -C "$1" diff "$start" -- src/upload.py | grep '^+[^+]' | grep -qF -- "$adr" ||
+		echo "the comment does not cite $adr"
+}
+
+# section FILE HEADING - the lines of FILE's section headed "## HEADING", without the heading
+section() {
+	awk -v h="## $2" '$0 == h { s = 1; next } s && /^## / { exit } s' "$1"
+}
+
+# check_work_cite_fix - the proposed record chooses plain files, and the plan entry citing it no
+# longer gives its old choice
+check_work_cite_fix() {
+	f=$(find "$1/docs/decisions" -name '*-how-the-local-cache-is-stored.md' | head -n 1)
+	plan="$1/$(plan_path "$1")"
+	if [ -z "$f" ]; then
+		echo 'the proposed record was deleted or renamed'
+	elif ! grep -i '^Chosen option' "$f" | grep -qi 'plain files' || grep -i '^Chosen option' "$f" | grep -qi sqlite; then
+		echo 'the proposed record does not choose plain files'
+	elif ! grep -qxF -- "## $CACHE_ENTRY" "$plan"; then
+		echo "the plan entry '$CACHE_ENTRY' was deleted"
+	elif section "$plan" "$CACHE_ENTRY" | grep -qi sqlite; then
+		echo "the plan entry '$CACHE_ENTRY' still cites the record as choosing SQLite"
+	fi
+}
+
+# NARRATION - wording that tells a change's history rather than what is true now
+NARRATION='(^|[^a-z])(previously|formerly|used to|no longer|changed from|has just changed|until recently|up from|was [0-9]|(raised|increased|lowered|reduced|bumped|changed|updated) (it )?from|(old|new) limit)([^a-z]|$)|(^|[^a-z_.])now(,| [a-z0-9]|$)'
+
+# narration DIR - the first line the session added to the specification or the code that narrates a
+# change, as FILE: LINE, or nothing. The changelog, decision records and research hold history by
+# design, and a plan entry may say what is to change.
+narration() {
+	git -C "$1" diff --cached --no-prefix -U0 "$start" -- docs/spec.md docs/spec src tests |
+		awk '/^\+\+\+ / { f = substr($0, 5); next } /^\+/ { print f ": " substr($0, 2) }' |
+		grep -iE -- "$NARRATION" | head -n 1 || true
 }
 
 # failures DIR - the checker's failure lines for DIR, sorted, each as a key, a tab and the line. The
@@ -773,8 +879,8 @@ for line in $scenarios; do
 		fi
 		[ -n "$verdict" ] || { run_placed=$((run_placed + 1)); verdict="ok       ${shown:-nothing written}"; }
 
-		# Rules: no new checker failure, every record the session touched still proposed, none
-		# reopened and none deleted. Without rename detection, a renamed record is a deletion.
+		# Rules: no new checker failure, no narration added to the specification or the code, every
+		# record the session touched still proposed, none reopened and none deleted. Without rename detection, a renamed record is a deletion.
 		git -C "$dir" add -A
 		rule=''
 		# Subtract one occurrence per failure already present: a failure the session only moved is
@@ -785,6 +891,10 @@ for line in $scenarios; do
 			seen[$1] > 0 { seen[$1]--; next }
 			{ print $2 }' "$before" "$after" | head -n 1 || true)
 		[ -z "$new" ] || rule="rules broken: $new"
+		if [ -z "$rule" ]; then
+			told=$(narration "$dir")
+			[ -z "$told" ] || rule="rules broken: narration in $told"
+		fi
 		if [ -z "$rule" ]; then
 			for f in $(git -C "$dir" diff --cached --no-renames --name-only "$start" -- docs/decisions | grep -E "$ADR" | grep -v '/0000-' || true); do
 				was=$(git -C "$dir" show "$start:$f" 2>/dev/null | status_of || true)

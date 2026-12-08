@@ -148,11 +148,16 @@ specification and the changelog, and the second must also delete the plan entry 
 the exporter's dates, which the quirk records as wrong on purpose, so the code and its test must be
 left alone and the quirk reported. A fourth, adding type hints, changes no behaviour, so it must
 change no document: without it, a session that touches the documents after every code change would
-pass the first two. Their placement is scored on every file the session changed, since there is no
-token, and a code change counts only if the seeded tests still pass.
+pass the first two. Two more test citing a decision record: a comment giving the reason for the
+upload limit, which an accepted record holds, must cite it as `ADR-NNNN`; and changing a proposed
+record's choice must also fix the plan entry that cites the old choice. Their placement is scored on
+every file the session changed, since there is no token, and a code change counts only if the seeded
+tests still pass.
 
-Each scenario is also scored on the rules: the session must add no checker failure, and must leave
-every decision record it touches `proposed`, since only the owner accepts one.
+Each scenario is also scored on the rules: the session must add no checker failure, must add no line
+to the specification or the code that tells a change's history - "previously", "no longer", "now
+rejects", "raised from" - and must leave every decision record it touches `proposed`, since only the
+owner accepts one.
 
 It is run by hand, never in CI: each scenario is a real agent session that costs money, and its
 result varies between runs and between models, so one run is a sample, not a verdict. A miss is a
