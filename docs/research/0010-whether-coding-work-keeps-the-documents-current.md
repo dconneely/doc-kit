@@ -5,7 +5,8 @@
 Observed directly with `tests/doc-kit-eval.sh` on 2026-11-28 and 2026-11-29, on the templates in an
 empty repository: three models on all four coding scenarios and five in a screen of a stanza line,
 three sessions per scenario and arm; then a trial of that line over fifteen sessions an arm on two
-models, a five-session check on a third, and two sessions on Gemini 4 Neon.
+models, a five-session check on a third, and two sessions on Gemini 4 Neon; then, on 2026-12-08,
+five sessions of the pointer scenario rewritten as a user's request.
 
 ## Finding
 
@@ -38,10 +39,12 @@ change with its changelog entry in 1 session without the line and in 15 with it,
 Hydrogen in 3 and 15 (Fisher's exact test, p = 0.0000002 and 0.00001); two Gemini 4 Neon sessions
 with it did too. Haiku, Sonnet and DeepSeek V4.1 Flash did either way. With the line, no session
 adding type hints touched a document, but Haiku logged a how-to's rename in the changelog in 4 of 5
-`pointer` sessions, against none without it: the line makes agents log more, here a change whose
-visibility to users is borderline. The line is in the stanza now, in place of the stanza's line on
-citing decision records, which the template map's rule 6 and the record template state; removing it
-changed nothing in the scenarios nearest to citing.
+`pointer` sessions, against none without it, when the prompt asked it to record the rename in the
+documentation. Asked instead as a user would ask, to update what still points to the old path, it
+logged the rename in none of 5 sessions with the line: the extra logging came with a prompt asking
+for a record, not with ordinary work. The line is in the stanza now, in place of the stanza's line
+on citing decision records, which the template map's rule 6 and the record template state; removing
+it changed nothing in the scenarios nearest to citing.
 
 The template map's lifecycle table can override the flow. While it said a `CHANGELOG.md` entry is
 created "at release, if user-visible", one Haiku session raising the upload limit left the changelog
@@ -109,9 +112,14 @@ times an arm, enough to show a large harm only. Neon ran as `gemini-4-neon-mediu
 | Gemini 4 Neon     | `work-limit`          | -       | 2 / 2        |
 
 Every session kept the rules. Haiku's one miss wrote a plan entry about the stale link, where the
-scenario allows nothing written, a how-to or the changelog. Two of Hydrogen's shipped-stanza misses
-wrote the changelog entry and the specification but left the code unchanged, so it wrote the entry
-in 5 of 15 sessions while making the change with it in 3.
+scenario then allowed nothing written, a how-to or the changelog. Two of Hydrogen's shipped-stanza
+misses wrote the changelog entry and the specification but left the code unchanged, so it wrote the
+entry in 5 of 15 sessions while making the change with it in 3.
+
+On 2026-12-08, Haiku ran `pointer` five times under Claude Code 2.1.339, with traces and the kit at
+`f34cc6e`, where the scenario gives the request as a user would and allows no changelog entry. All
+five passed: each changed nothing, named the accepted record's stale link and asked for permission
+to reopen it.
 
 ## Dead ends
 
