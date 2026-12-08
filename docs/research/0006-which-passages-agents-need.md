@@ -54,8 +54,8 @@ Most of the map is not a candidate: the layout, artefacts and lifecycle tables a
 values are what the checker and the specification read, and `ADOPTING.md` names the sections. The
 passages no scenario exercises stay, untested: the stanza's archive, `decision-makers` and
 map-update lines; the map's other routing rows, "Deliberately not here", and "Adding a new kind of
-document". The stanza's citation line, untested too, made way for a changelog line that a trial
-showed agents need (research note 0010); rule 6 of the map and the record template state it.
+document". The stanza's citation line is needed, and the write-the-least line still is not, in
+scenarios that cite a record and change described behaviour (research note 0011).
 
 ## Evidence
 

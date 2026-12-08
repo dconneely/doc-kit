@@ -42,9 +42,9 @@ adding type hints touched a document, but Haiku logged a how-to's rename in the 
 `pointer` sessions, against none without it, when the prompt asked it to record the rename in the
 documentation. Asked instead as a user would ask, to update what still points to the old path, it
 logged the rename in none of 5 sessions with the line: the extra logging came with a prompt asking
-for a record, not with ordinary work. The line is in the stanza now, in place of the stanza's line
-on citing decision records, which the template map's rule 6 and the record template state; removing
-it changed nothing in the scenarios nearest to citing.
+for a record, not with ordinary work. The line is in the stanza now. It replaced the stanza's line
+on citing decision records, whose removal changed nothing in `decision` and `history`, which only
+write a record; scenarios that cite one show the citation line is needed (research note 0011).
 
 The template map's lifecycle table can override the flow. While it said a `CHANGELOG.md` entry is
 created "at release, if user-visible", one Haiku session raising the upload limit left the changelog
@@ -133,4 +133,3 @@ missed the changelog too.
 - Whether the other rates hold over fifteen sessions an arm, and whether any hold in a realistic
   repository, where the specification, plan and quirks are long and the change touches more than one
   module.
-- Whether removing the citation line costs anything; no scenario exercises citing.
