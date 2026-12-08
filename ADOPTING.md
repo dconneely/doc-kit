@@ -282,9 +282,12 @@ Before you edit:
   absolute.
 - On accepting, set `decision-makers` and `date`, then commit. Undo a rejected change to a reopened
   record by restoring its accepted version.
+- Cite records as `ADR-NNNN`, and fix every citation a change makes untrue in the same commit.
 - After creating or changing a record, run `sh tools/doc-kit-index-decisions.sh` to regenerate
   the decisions index, if kept.
 - Delete finished plan entries; don't mark them done.
+- **Write the least that is true.** No history or account of how you got there, in documents or
+  code comments - the map says where those go.
 - Adding a document means updating `DOC-MAP.md` in the same commit.
 ```
 
