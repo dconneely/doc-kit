@@ -14,7 +14,7 @@ export LC_ALL
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
-STANZA_BUDGET=196
+STANZA_BUDGET=213
 MAP_BUDGET=1836
 
 # The stanza: the first markdown block after "Paste the stanza" in ADOPTING.md.

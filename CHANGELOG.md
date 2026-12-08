@@ -6,6 +6,13 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+### Changed
+
+- The `AGENTS.md` stanza asks again to cite decision records as `ADR-NNNN` and to fix every citation
+  a change makes untrue in the same commit. Without the line, agents cited records by path and left
+  citations of a changed record's old choice (research note 0011). A repository takes it by adopting
+  this release.
+
 ### Fixed
 
 - The `doc-kit-check` hook runs under pre-commit on Windows, where it stopped with "Executable

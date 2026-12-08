@@ -17,19 +17,6 @@ quirks and no archive, so it shows an outside adopter few of the artefacts they 
 adopted state, given as `DOC_KIT_EVAL_BASE`, would also let the eval scenarios, the coding ones
 above all, run in a realistic repository rather than one holding little but the templates.
 
-## Test the stanza's citation line and "Write the least that is true"
-
-**Type:** debt - **Importance:** medium - **Effort:** medium
-
-0.14.0 removed the stanza's line on citing records as `ADR-NNNN` and fixing every citation a change
-makes untrue, and research note 0006 cut "Write the least that is true" from it, both because the
-template map states the rule. No scenario exercises either: none asks an agent to cite a record or
-to make a change that leaves a citation untrue, and none scores narration ("previously", "changed
-from") in prose or a code comment, or history left in a code comment during coding work, which
-ADR-0012 exists to prevent. The changelog line showed that a rule stated in the map can still matter
-in the stanza. Add scenarios for both, and run them with the lines restored against the stanza as
-shipped, so that the removals stand on evidence.
-
 ## Give adopters a stock answer where the map's properties do not fit
 
 **Type:** debt - **Importance:** medium - **Effort:** medium
