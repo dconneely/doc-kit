@@ -29,3 +29,4 @@ Index of decision records. Only **accepted** records bind.
 | Record                                                                       | Status     | Date       | Question                                                   |
 | ---------------------------------------------------------------------------- | ---------- | ---------- | ---------------------------------------------------------- |
 | [ADR-0020](0020-what-an-adopter-does-where-the-map-properties-do-not-fit.md) | `proposed` | 2026-12-13 | What an adopter does where the map's properties do not fit |
+| [ADR-0021](0021-who-the-documentation-is-written-for.md)                     | `proposed` | 2026-12-13 | Who the documentation is written for                       |

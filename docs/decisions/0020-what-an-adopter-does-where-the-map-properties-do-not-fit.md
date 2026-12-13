@@ -27,6 +27,11 @@ to grow when a new kind of fact earns an artefact, lets the map qualify a role, 
 triple a warning rather than a failure. What is missing is a stock answer in the specification and
 notes, so that no adopter has to invent one.
 
+ADR-0021 bears on the first case. If most documentation is written for agents, the map is as much
+`contributor (agents)` as `AGENTS.md` is, so no audience qualifier separates the two. What does is
+when each is loaded: a tool loads `AGENTS.md` into every session, and the stanza in it sends the
+agent to the map only when it is about to write something down.
+
 ## Considered Options
 
 For the `AGENTS.md` case:
@@ -34,6 +39,9 @@ For the `AGENTS.md` case:
 - **A.** Qualify a role by the readers a file is written for, not by everyone who reads it.
 - **B.** Exempt `AGENTS.md` and `DOC-MAP.md` from the duplicate test as a fixed pair.
 - **C.** Leave it as it is: a permanent warning in that repository.
+- **J.** Exempt from the duplicate test, as an alias is, any file a tool loads into every session,
+  marked `**Loaded every session**.` at the start of its purpose, as `**Product**.` marks product.
+  The template map's `AGENTS.md` row carries the mark.
 
 For rule files:
 
@@ -50,12 +58,14 @@ For two artefacts holding different facts:
 
 ## Decision Outcome
 
-Proposed: **A**, **D** and **G**.
+Proposed: **J**, **D** and **G**.
 
-- **A**, because `AGENTS.md` is written for agents whoever else reads it, and the qualifier then
-  describes the file rather than its readership. It changes one sentence in §2.7 and nothing in the
-  checker. **B** is an exemption list, which ADR-0002 avoided. **C** leaves a warning that every
-  adopter of an agent-facing repository learns to ignore, which hides a real one.
+- **J**, because what divides such a file from the map is its cost to every session, which a tool
+  fixes along with its path, not the kind of fact it holds; an alias is exempt for the same reason.
+  Every adopter has the case, so the mark belongs in the stock map. **A** stops working once the map
+  is written for agents too (ADR-0021). **B** is an exemption list, which ADR-0002 avoided, and
+  misses `CLAUDE.md` and other per-tool files. **C** leaves a warning that every adopter learns to
+  ignore, which hides a real one.
 - **D**, because a rule file holds a kind of fact that no existing value names, and a closed set
   with no value for it pushes adopters to pick a wrong one, which defeats the duplicate test. **E**
   breaks the rule that every row takes all three values from the closed sets. **F** is the present
@@ -77,9 +87,11 @@ repository reads it; §1 and ADR-0011 decide which files the map must name.
   must accept.
 - Bad, because under **G** a warning can stay in a repository's output for good, and a person has to
   have checked it.
+- Bad, because a marked file escapes the duplicate test, so a second file marked the same way is not
+  compared with it.
 - Neutral: none of the three changes ADR-0002's words.
 
 ## Confirmation
 
-`tools/doc-kit-check.sh map` accepts `instruction` as a content value and reports no shared triple
-for the template map's `AGENTS.md` and `DOC-MAP.md` rows, as `tests/doc-kit-check.test.sh` checks.
+`tools/doc-kit-check.sh map` accepts `instruction` as a content value and passes over a row marked
+`**Loaded every session**.` in the duplicate test, as `tests/doc-kit-check.test.sh` checks.
