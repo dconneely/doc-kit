@@ -67,9 +67,10 @@ Proposed: **J**, **D** and **G**.
   misses `CLAUDE.md` and other per-tool files. **C** leaves a warning that every adopter learns to
   ignore, which hides a real one.
 - **D**, because a rule file holds a kind of fact that no existing value names, and a closed set
-  with no value for it pushes adopters to pick a wrong one, which defeats the duplicate test. **E**
-  breaks the rule that every row takes all three values from the closed sets. **F** is the present
-  state.
+  with no value for it pushes adopters to pick a wrong one, which defeats the duplicate test. The UK
+  government's guide divides its documents first by whether they set requirements people must follow
+  (research note 0008). **E** breaks the rule that every row takes all three values from the closed
+  sets. **F** is the present state.
 - **G**, because §2.7 already calls a shared triple "a prompt to check, not a failure"; the gap is
   only that nothing says what a passed check looks like. **H** adds syntax to the map that every
   adopter copies, for a case most never meet. **I** fits files of one kind in one place, such as

@@ -10,11 +10,11 @@ questions say what would settle each.
 ## Finding
 
 No framework read here types documentation by the kind of fact it holds and how that fact ages.
-Those that type it at all type it by its purpose for the reader, or by its subject. The map's
-`Content` column, with `Mutability` beside it, has no direct precedent. Information Mapping is the
-nearest: it divides material into units that each have one purpose and gives each unit a type. None
-of the six types reported for it is bound to time, so it has nothing like the kit's `history` or
-`intent`.
+Those that type it at all type it by its purpose for the reader, by its subject, or by whether it
+binds the reader. The map's `Content` column, with `Mutability` beside it, has no direct precedent.
+Information Mapping is the nearest: it divides material into units that each have one purpose and
+gives each unit a type. None of the six types reported for it is bound to time, so it has nothing
+like the kit's `history` or `intent`.
 
 ### Diátaxis
 
@@ -144,6 +144,38 @@ they age. Four points bear on the kit:
   "design decisions and trade-offs" inside the design document, where the kit gives each choice a
   record.
 
+### The UK government's guide to governance and management frameworks
+
+The Cabinet Office's guide (2021, republished in HTML in 2024) organises the documents that help
+people meet a government functional standard. Its first division is whether a document binds: "Use
+management policies, subject specific standards, processes and professional standards for documents
+where you know you are setting requirements that people need to follow", and codes of practice,
+handbooks, guides, tools and techniques for "additional information, explanations, and supporting
+examples". Guidance "should never be the sole vehicle for requirements". That supports giving text
+that tells its reader what to do a content value of its own (ADR-0020).
+
+Three more of its rules match the kit's:
+
+- **No mixed documents.** "Where possible, mixing product types should be avoided, to make it easier
+  to keep the component parts of the collection up to date": a process is not hidden within a guide,
+  which refers out to it instead.
+- **No restatement.** Guidance uses "the same language as the functional standard where the intent
+  is the same (try not to paraphrase, as that introduces ambiguity)".
+- **Less of it.** It aims to "simplify and reduce the volume of requirements and guidance", reviews
+  each document to check it is "up to date and still needed", and withdraws it if not. Like
+  Atlassian, it reviews on a schedule rather than at each change.
+
+### Docent's documentation templates
+
+Docent, a vendor of AI documentation tooling, publishes twelve templates typed by "reader intent" -
+how-to, concept, troubleshooting, reference and so on - and is the second source here that writes
+for machine readers, though its readers are retrieval systems and answer engines rather than coding
+agents. Its figures are unsourced. Three points agree with the kit: choose a template "for the
+content type, not the topic"; a need that maps to no one template "usually means the article should
+be split into two articles"; and inconsistent terms across articles lower the readers' confidence in
+both, so keep a controlled vocabulary. Its further rule, that each article opens with a paragraph
+answering its title's question on its own, suits a reader that extracts one passage.
+
 ## Evidence
 
 - [Diátaxis][diataxis]: the [home page][diataxis], [foundations][foundations], [compass][compass],
@@ -169,6 +201,10 @@ they age. Four points bear on the kit:
   procedures][atl-sop], [process documentation][atl-process], [a single source of truth][atl-ssot],
   [product documentation][atl-product] and [software design documents][atl-design], read directly on
   2026-12-13: a vendor's guides, undated.
+- [Cabinet Office, "Guide to governance and management frameworks"][govuk], published on GOV.UK on
+  2024-09-30, read directly on 2026-12-13.
+- [Docent, "Documentation templates: 12 ready-to-use frameworks"][docent], updated 2026-04-12, read
+  directly on 2026-12-13: a vendor's guide.
 
 Where the sources disagree on how many types there are - Diátaxis four, Information Mapping six,
 DITA unbounded - the disagreement is about what each types: reader needs, units of information, and
@@ -230,3 +266,5 @@ The belief that Divio called how-to guides "problem-oriented" and Diátaxis chan
   https://www.atlassian.com/work-management/knowledge-sharing/documentation/product-documentation
 [atl-design]:
   https://www.atlassian.com/work-management/knowledge-sharing/documentation/software-design-document
+[govuk]: https://www.gov.uk/guidance/guide-to-governance-and-management-frameworks
+[docent]: https://trydocent.ai/blog/documentation-templates-12-ready-to-use-frameworks
