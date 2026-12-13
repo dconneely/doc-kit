@@ -32,16 +32,6 @@ value or a product row needs none; each touches the accepted ADR-0002. The same 
 a repository's own artefacts that share a triple but hold different facts, such as two `README.md`
 files describing different directories: nothing tells an adopter whether to leave the warning.
 
-## Revisit the `immutable` mutability value
-
-**Type:** debt - **Importance:** low - **Effort:** low
-
-No artefact in the template map or this repository has been `immutable` since decision records
-became `amendable`, yet the value stays in the closed set every adopter's map copies, and
-`docs/spec.md` §3, which gives each mutability its ceremony, says nothing of it, nor of `disposable`
-or `generated`. Decide whether an artefact an adopter might add needs it; drop it if not, and give
-every value that stays its ceremony in §3.
-
 ## Score reports with a model grader calibrated on saved logs
 
 **Type:** debt - **Importance:** low - **Effort:** medium

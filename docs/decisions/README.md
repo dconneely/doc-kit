@@ -25,6 +25,6 @@ Index of decision records. Only **accepted** records bind.
 
 ## Non-binding
 
-| Record | Status | Date | Question |
-| ------ | ------ | ---- | -------- |
-| _none_ | -      | -    | -        |
+| Record                                                | Status     | Date       | Question                          |
+| ----------------------------------------------------- | ---------- | ---------- | --------------------------------- |
+| [ADR-0019](0019-whether-any-artefact-is-immutable.md) | `proposed` | 2026-12-13 | Whether any artefact is immutable |

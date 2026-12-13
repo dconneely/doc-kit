@@ -259,7 +259,7 @@ check_map() {
 		BEGIN {
 			split("routing orientation behaviour deviation rationale intent history finding vocabulary procedure coverage index source template", t, " ")
 			for (i in t) contents[t[i]] = 1
-			n = split("rewritten in place|amendable|append-only|immutable|volatile|disposable|generated", m, "|")
+			n = split("rewritten in place|amendable|append-only|volatile|disposable|generated", m, "|")
 			for (i = 1; i <= n; i++) muts[m[i]] = 1
 			split("owner contributor consumer end-user operator", r, " ")
 			for (i in r) roles[r[i]] = 1

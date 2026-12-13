@@ -151,10 +151,15 @@ documentation files.
   notes - need no freeze point. A wrong statement is corrected, not superseded. Where such a change
   encodes a real choice, the choice belongs in a record and is decided there; deciding it again here
   would decide one choice twice.
-- **Volatile** artefacts - the plan, plan notes - should be gated as little as possible. Friction at
-  capture is what empties a backlog. The decision point is ranking an entry and picking it up, not
-  filing it.
+- **Volatile** artefacts - the plan - should be gated as little as possible. Friction at capture is
+  what empties a backlog. The decision point is ranking an entry and picking it up, not filing it.
+- **Disposable** artefacts - plan notes - need no ceremony, and are deleted when their work lands.
+- **Generated** artefacts - the decisions index - are never edited by hand: change the source and
+  regenerate.
 - **Append-only** artefacts - the changelog - are gated by release, not by review.
+
+No artefact is immutable. A mistake is corrected and a statement no longer true is removed; Git's
+history keeps what was there.
 
 The archive needs no ceremony: files enter and leave it freely, each under its provenance header
 (§5).

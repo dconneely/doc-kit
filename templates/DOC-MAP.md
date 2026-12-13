@@ -90,7 +90,7 @@ The closed sets used in the artefacts table:
 | Property   | Values                                                                                                                                                                |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Content    | `routing`, `orientation`, `behaviour`, `deviation`, `rationale`, `intent`, `history`, `finding`, `vocabulary`, `procedure`, `coverage`, `index`, `source`, `template` |
-| Mutability | `rewritten in place`, `amendable`, `append-only`, `immutable`, `volatile`, `disposable`, `generated`                                                                  |
+| Mutability | `rewritten in place`, `amendable`, `append-only`, `volatile`, `disposable`, `generated`                                                                               |
 | Audience   | one or more of `owner`, `contributor`, `consumer`, `end-user`, `operator`                                                                                             |
 
 ## Lifecycle

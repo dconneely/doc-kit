@@ -42,7 +42,7 @@ docs/
 | --------------------- | --------- | --------- | ------------------ | ----------- |
 | `DOC-MAP.md`          | the map   | routing   | rewritten in place | contributor |
 | `docs/plan.md`        | backlog   | intent    | volatile           | owner       |
-| `docs/decisions/*.md` | decisions | rationale | immutable          | owner, contributor |
+| `docs/decisions/*.md` | decisions | rationale | amendable          | owner, contributor |
 
 ## Lifecycle
 
@@ -323,8 +323,12 @@ sed -i.bak 's/| intent    | volatile /| later     | volatile /' DOC-MAP.md
 expect "content outside the closed set fails" 1 "docs/plan.md has content 'later'" map
 
 fixture
-sed -i.bak 's/| intent    | volatile           | owner /| rationale | immutable | contributor, owner /' DOC-MAP.md
-expect "artefacts sharing all properties warn, in any role order" 0 	"WARN [map] docs/plan.md, docs/decisions/*.md share [rationale | immutable | contributor, owner]" map
+sed -i.bak 's/| volatile           | owner /| immutable | owner /' DOC-MAP.md
+expect "mutability outside the closed set fails" 1 "docs/plan.md has mutability 'immutable'" map
+
+fixture
+sed -i.bak 's/| intent    | volatile           | owner /| rationale | amendable | contributor, owner /' DOC-MAP.md
+expect "artefacts sharing all properties warn, in any role order" 0 	"WARN [map] docs/plan.md, docs/decisions/*.md share [rationale | amendable | contributor, owner]" map
 
 fixture
 echo x >docs/testing.md

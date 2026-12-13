@@ -13,6 +13,11 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   citations of a changed record's old choice (research note 0011). A repository takes it by adopting
   this release.
 
+### Removed
+
+- The `immutable` mutability, which no artefact used: every document stays correctable, and Git's
+  history keeps what it said (ADR-0019). `doc-kit-check` fails a map row that still uses it.
+
 ### Fixed
 
 - The `doc-kit-check` hook runs under pre-commit on Windows, where it stopped with "Executable
