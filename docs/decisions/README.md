@@ -26,6 +26,6 @@ Index of decision records. Only **accepted** records bind.
 
 ## Non-binding
 
-| Record | Status | Date | Question |
-| ------ | ------ | ---- | -------- |
-| _none_ | -      | -    | -        |
+| Record                                                                       | Status     | Date       | Question                                                   |
+| ---------------------------------------------------------------------------- | ---------- | ---------- | ---------------------------------------------------------- |
+| [ADR-0020](0020-what-an-adopter-does-where-the-map-properties-do-not-fit.md) | `proposed` | 2026-12-13 | What an adopter does where the map's properties do not fit |
