@@ -10,10 +10,11 @@ questions say what would settle each.
 ## Finding
 
 No framework read here types documentation by the kind of fact it holds and how that fact ages.
-Those that type it at all type it by its purpose for the reader. The map's `Content` column, with
-`Mutability` beside it, has no direct precedent. Information Mapping is the nearest: it divides
-material into units that each have one purpose and gives each unit a type. None of the six types
-reported for it is bound to time, so it has nothing like the kit's `history` or `intent`.
+Those that type it at all type it by its purpose for the reader, or by its subject. The map's
+`Content` column, with `Mutability` beside it, has no direct precedent. Information Mapping is the
+nearest: it divides material into units that each have one purpose and gives each unit a type. None
+of the six types reported for it is bound to time, so it has nothing like the kit's `history` or
+`intent`.
 
 ### Diátaxis
 
@@ -116,6 +117,33 @@ writes for machine readers: it recommends descriptive headings, short sections, 
 
 None of these accounts discusses documentation that changes over time beyond a changelog.
 
+### Atlassian's guides
+
+Atlassian's undated guides to documentation are written for teams of human readers and promote
+Confluence. They type documentation by subject - project, how-to, technical - or, for a product, by
+reader: user, technical, process and reference documentation. Neither typing separates facts by how
+they age. Four points bear on the kit:
+
+- **Where a fact goes.** The single-source-of-truth guide blames duplicated and out-of-date
+  documents on teams that "haven't set a clear definition of what information to store where", and
+  says to audit for duplicate or conflicting information and consolidate it. That is the job of the
+  map, done once per repository rather than by audit. Its single source is a place; the kit's is one
+  home per fact.
+- **What is worth writing.** How-to documentation covers "anything that your team members do
+  repeatedly", and an SOP starts from "a repeatable, high-impact process". The process guide says to
+  "Weed out extraneous information", and the SOP guide names as a common mistake "too much
+  background and not enough instructions". These agree with the how-to template and with cutting
+  hardest the text an agent acts on.
+- **Testing a document.** "A strong test is to ask someone to complete the process using only the
+  SOP", preferably someone new to it. The kit's agent evaluations apply the same test, with agent
+  sessions as the readers.
+- **Keeping it current.** Every guide gives each document an owner and a scheduled review, and the
+  product guide says to "Periodically archive outdated information". The kit has no review cycle:
+  rules applied at each change keep documents current, a statement no longer true is deleted, and
+  the archive holds only material kept without being migrated. The design-document guide puts
+  "design decisions and trade-offs" inside the design document, where the kit gives each choice a
+  record.
+
 ## Evidence
 
 - [Diátaxis][diataxis]: the [home page][diataxis], [foundations][foundations], [compass][compass],
@@ -137,6 +165,10 @@ None of these accounts discusses documentation that changes over time beyond a c
   survey that pointed to the sources above.
 - [GitBook, "How to structure technical documentation: information architecture best
   practices"][gitbook]: secondary, and a vendor's guide.
+- Atlassian's guides to [documentation standards][atl-standards], [standard operating
+  procedures][atl-sop], [process documentation][atl-process], [a single source of truth][atl-ssot],
+  [product documentation][atl-product] and [software design documents][atl-design], read directly on
+  2026-12-13: a vendor's guides, undated.
 
 Where the sources disagree on how many types there are - Diátaxis four, Information Mapping six,
 DITA unbounded - the disagreement is about what each types: reader needs, units of information, and
@@ -187,3 +219,14 @@ The belief that Divio called how-to guides "problem-oriented" and Diátaxis chan
 [johnson]: https://idratherbewriting.com/blog/what-is-diataxis-documentation-framework
 [arrants]: https://stevearrants.substack.com/p/documentation-frameworks-a-field
 [gitbook]: https://gitbook.com/docs/guides/docs-best-practices/documentation-structure-tips
+[atl-standards]: https://www.atlassian.com/work-management/knowledge-sharing/documentation/standards
+[atl-sop]:
+  https://www.atlassian.com/work-management/knowledge-sharing/documentation/standard-operating-procedures
+[atl-process]:
+  https://www.atlassian.com/work-management/knowledge-sharing/documentation/process-documentation
+[atl-ssot]:
+  https://www.atlassian.com/work-management/knowledge-sharing/documentation/building-a-single-source-of-truth-ssot-for-your-team
+[atl-product]:
+  https://www.atlassian.com/work-management/knowledge-sharing/documentation/product-documentation
+[atl-design]:
+  https://www.atlassian.com/work-management/knowledge-sharing/documentation/software-design-document
