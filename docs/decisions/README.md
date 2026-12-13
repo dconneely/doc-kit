@@ -22,9 +22,10 @@ Index of decision records. Only **accepted** records bind.
 | [ADR-0016](0016-how-much-this-repositorys-routing-table-says.md)                | 2026-11-21 | David Conneely | How much this repository's routing table says                      | `sh tools/doc-kit-check.sh map` passes, and the routing table has the template's columns.                                                  |
 | [ADR-0017](0017-how-an-adopter-takes-a-later-release.md)                        | 2026-12-02 | David Conneely | How an adopter takes a later release                               | `review`: `ADOPTING.md` has no update procedure, and a re-adoption amends the repository's one adoption record rather than adding another. |
 | [ADR-0018](0018-whether-the-eval-guide-relies-on-skills-kept-elsewhere.md)      | 2026-12-06 | David Conneely | Whether the eval guide relies on skills kept elsewhere             | -                                                                                                                                          |
+| [ADR-0019](0019-whether-any-artefact-is-immutable.md)                           | 2026-12-13 | David Conneely | Whether any artefact is immutable                                  | `tools/doc-kit-check.sh map` fails a row whose mutability is `immutable`, as `tests/doc-kit-check.test.sh` checks.                         |
 
 ## Non-binding
 
-| Record                                                | Status     | Date       | Question                          |
-| ----------------------------------------------------- | ---------- | ---------- | --------------------------------- |
-| [ADR-0019](0019-whether-any-artefact-is-immutable.md) | `proposed` | 2026-12-13 | Whether any artefact is immutable |
+| Record | Status | Date | Question |
+| ------ | ------ | ---- | -------- |
+| _none_ | -      | -    | -        |

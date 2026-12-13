@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-13
-decision-makers:
+decision-makers: David Conneely
 ---
 
 # 19. Whether any artefact is immutable
