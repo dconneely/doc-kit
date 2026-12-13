@@ -18,6 +18,25 @@ The reasoning behind each of `ADOPTING.md`'s four numbered consequences:
    usually makes them a section or a tag rather than a file. The structure works because it is small
    enough to hold in your head.
 
+Neither guide is copied into the adopting repository. `ADOPTING.md` is spent once the structure
+exists, and the customised map carries the rules needed afterwards. This file answers questions that
+recur, but a copy would go stale the moment the kit changes, and its links into the kit's own
+decision records would not resolve.
+
+The plan comes first because it is the one artefact that can be written knowing nothing about the
+repository, and an adoption on any repository old enough to need it gets interrupted. It also has
+the structure doing real work from the first hour, and puts an honest entry in the first file.
+
+The kit ships text and no installer, `.gitattributes` or `AGENTS.md` file (ADR-0005). A repository
+probably has its own `.gitattributes` and `AGENTS.md` already, and a file that collides has to be
+merged rather than copied; a documentation kit has no business holding opinions about the rest of a
+repository's configuration. Verifying the structure by hand is fully conformant.
+
+The `AGENTS.md` stanza is short because it competes with the code for an agent's context, and its
+value is being at the path an agent already reads, not restating the map. Trimming it, cut derivable
+content first, then reword what is left tighter, never the reverse: a shorter missing warning is
+still missing.
+
 ## What the rules prevent
 
 Each rule in the map, and in each artefact's own preamble or template, guards against one of these.

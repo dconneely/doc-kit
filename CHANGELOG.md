@@ -12,6 +12,9 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
   a change makes untrue in the same commit. Without the line, agents cited records by path and left
   citations of a changed record's old choice (research note 0011). A repository takes it by adopting
   this release.
+- `ADOPTING.md` Step 2 says to delete the template map's monorepo paragraph unless the repository is
+  a monorepo. The procedure's reasoning moves to `ADOPTING-NOTES.md`, and the disposition table is
+  kept only in the migration worksheet.
 
 ### Removed
 

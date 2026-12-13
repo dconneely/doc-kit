@@ -48,17 +48,6 @@ logs can be rescored. Score the saved logs by hand where research note 0005 has 
 on some models' logs and measure its agreement on the others', and use it to pick out the logs to
 read. Reading them stays: it is how a fault in the kit itself is found.
 
-## Trim `ADOPTING.md` to the procedure
-
-**Type:** docs - **Importance:** low - **Effort:** medium
-
-Every adopting agent reads `ADOPTING.md` end to end, and text an agent acts on is cut hardest, yet
-it still carries reasoning that `ADOPTING-NOTES.md` exists to hold - why to adopt at all, why the
-kit has no installer - and Step 4b repeats the disposition table that the worksheet template also
-holds. The template map's monorepo paragraph is read by every session in every adopted repository,
-and Step 2 never says to delete it. Move the reasoning to the notes, state the table once, and have
-Step 2 drop what a repository does not use.
-
 ## Rewrite research note 0003 as its current answer
 
 **Type:** docs - **Importance:** low - **Effort:** medium

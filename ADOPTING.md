@@ -5,12 +5,7 @@ repository's documentation map, and for creating the set of documents that map t
 
 The contents of `templates/` are copied into the target repository. This file and
 [`ADOPTING-NOTES.md`](ADOPTING-NOTES.md) stay with the kit - you read them here, and what lands in
-your repository is the templates, customised.
-
-Neither guide is copied, deliberately. This one is spent once the structure exists, and the map you
-customise carries the rules you need afterwards. The notes answer questions that do recur, but
-copying them would add a long file that goes stale the moment the kit changes, and their links into
-the kit's own decision records would not resolve in your repository. Come back here instead.
+your repository is the templates, customised. Come back here rather than copying either.
 
 **Done means:** every artefact named in that repository's map exists, every documentation file in
 that repository appears in its map, and each fact in them sits in exactly one place.
@@ -58,12 +53,8 @@ its decisions, or in its plan if it has one.
 about the repository yet, and the adoption work itself is its first content: one entry per artefact
 to create, one per document to migrate, ranked. Steps 1-4 then consume and delete those entries in
 the ordinary way. Write it at `docs/plan/README.md`. If the repository already has a plan that is
-not a doc-kit plan, rename it first (`docs/old-plan.md`, say) and migrate it in Step 4.
-
-This is not ceremony. It is what makes adoption survive being interrupted, which - on any repository
-old enough to need it - it will be. It also means the structure is doing real work from the first
-hour rather than after the migration completes, and it puts the first honest entry in the first
-file, which is worth more than a tidy empty one.
+not a doc-kit plan, rename it first (`docs/old-plan.md`, say) and migrate it in Step 4. The plan is
+what lets the adoption survive being interrupted.
 
 Adopting into an existing codebase, expect Step 1 to add entries to this plan rather than replace
 it. Nothing here has to be right first time; the plan is the volatile artefact by design.
@@ -117,6 +108,7 @@ Work top to bottom. Every edit is a deletion or a substitution; nothing needs to
 | Filenames                              | Keep them. Substitute only where this repository already has an established equivalent, and never `ROADMAP.md`                                                                                                                                                                                                                                                               |
 | "Where does it go?" table              | Delete rows for artefacts this repo does not have                                                                                                                                                                                                                                                                                                                            |
 | Layout block                           | Delete unused lines; replace with **real paths**. In a multi-module repository, ask whether `docs/` should be repo-wide or move under each module before assuming either - see `ADOPTING-NOTES.md`. Nesting a directory (e.g. `docs/spec/`)? The line introducing it must be bare - nothing else on it - or the checker reads it as one leaf artefact instead of a container |
+| Monorepo paragraph, after the layout   | Delete it unless the repository is a monorepo                                                                                                                                                                                                                                                                                                                                |
 | Specification line                     | State whether it is one file or an index, and name its machine-readable members if any                                                                                                                                                                                                                                                                                       |
 | Artefacts table                        | Delete unused rows                                                                                                                                                                                                                                                                                                                                                           |
 | Property values table                  | **Keep verbatim.** The closed sets used in the artefacts table and Step 4a                                                                                                                                                                                                                                                                                                   |
@@ -186,8 +178,8 @@ you want it.
 ```
 
 Copy everything by hand, or fetch the subtree if you would rather - `npx degit`, a sparse checkout,
-or clone-and-copy all work. The kit ships no installer, because it ships text: hand-copying is the
-supported path and running anything is optional (ADR-0005).
+or clone-and-copy all work. Hand-copying is the supported path, and running anything is optional
+(ADR-0005).
 
 **What you copy is yours.** No copied file carries a version stamp, and there is no migration
 tooling and no obligation to follow this repository (ADR-0010). The content diverges within the
@@ -209,10 +201,8 @@ artefact you kept:
 - **Replace the placeholder content or delete it.** The templates carry an example entry rather than
   instructions; a `README.md` with unfilled headings is worse than a short one.
 
-The templates deliberately contain no advice about the kit - that is this file's job, and it is not
-copied into your repository. The exceptions are the `0000-template.md` files, which stay as
-templates to copy from and keep a short comment for that reason, and the adoption record, whose
-comment is deleted once it is filled in.
+The `0000-template.md` files keep their short comment, since they stay as templates to copy from.
+Delete the adoption record's comment once it is filled in.
 
 For an empty repository this step is quick and you are finished. For an existing codebase, the
 material for those first entries is already scattered through it - that is Step 4.
@@ -226,10 +216,7 @@ third_party/** linguist-vendored
 
 Git's Markdown diff driver puts the enclosing heading in the hunk header, which is worth having once
 a meaningful share of review is prose. `linguist-vendored` marks third-party source you have copied
-in - use your real path - so its Markdown is not documentation the map has to name. The kit does not
-ship a `.gitattributes` - your repository probably already has one, and a documentation kit has no
-business holding opinions about your batch files. Nor does it require you to run anything: verifying
-this structure by hand is fully conformant. See ADR-0005.
+in - use your real path - so its Markdown is not documentation the map has to name.
 
 ### If coding agents work in this repository
 
@@ -289,15 +276,6 @@ Before you edit:
 - Adding a document means updating `DOC-MAP.md` in the same commit.
 ```
 
-Deliberately short: it competes with your code for the agent's context, and its value is being at
-the path an agent already reads, not in restating the map.
-
-The same logic outlives the stanza - cut derivable content first, then reword what's left tighter,
-never the reverse. A shorter missing warning is still missing.
-
-The kit ships this as text rather than a file for the reason in ADR-0005: your repository probably
-already has an `AGENTS.md`, and a file that collides has to be merged rather than copied.
-
 ## Step 4 - Migrate what already exists
 
 Only relevant when adopting into an existing codebase - and on any repository old enough to need
@@ -313,39 +291,14 @@ read access to the kit's path: a session rooted in one repository may be unable 
 
 ### 4a - Build the inventory
 
-List every documentation file before touching any of them, in a worksheet:
-`docs/plan/adopt-doc-kit.md`. This is the one case where a plan note earns its place below the usual
-threshold, because migration is exactly the work that spans weeks and gets interrupted.
-
-| File                   | Content   | Destination      | Disposition | Status |
-| ---------------------- | --------- | ---------------- | ----------- | ------ |
-| `docs/design-notes.md` | mixed     | spec + changelog | split       |        |
-| `docs/old-api.md`      | behaviour | -                | archive     | done   |
-
-**Content** is the dominant kind of fact, from the map's `Property values` table, or **mixed**.
-Mixed is not a failure to classify; it is the finding, and it always means _split_, even when every
-part lands in a document that already exists. **Absorb** is for a file of one kind.
-
-Cast wider than the repository. Wikis, Confluence spaces, shared drives, issue-tracker descriptions
-and drafts on the owner's machine hold documentation too, and they are where the undatable material
-concentrates. Ask the owner for them, and list them with their location in place of a path.
-
-The worksheet mixes content itself - a survey of what is, plus what you intend to do about it -
-which is precisely why it is a plan note and disposable. It is a worksheet, not a record, and it
-gets emptied into its proper homes before it is deleted.
+List every documentation file before touching any of them, and the documentation held outside the
+repository, in the worksheet `docs/plan/adopt-doc-kit.md` from Step 3. Its inventory section says
+how to classify each one. A plan note earns its place here below the usual threshold, because
+migration is the work that spans weeks and gets interrupted.
 
 ### 4b - Assign a disposition
 
-Six, and every file gets exactly one:
-
-| Disposition | When                                                        | What it means                                                                            |
-| ----------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **move**    | one kind of content, wrong place                            | relocate as-is. Use `git mv` so history and blame survive                                |
-| **split**   | mixed content                                               | divide by content and file each part. The most common outcome, and the highest-value one |
-| **absorb**  | one kind of content, belonging inside something that exists | merge the content in, delete the original                                                |
-| **archive** | undatable, or fits nothing and not worth rewriting now      | to `docs/archive/` with a provenance header, never into the specification                |
-| **delete**  | superseded, duplicated, or wrong with nothing worth keeping | git still has it                                                                         |
-| **leave**   | already correct where it is                                 | still has to appear in the map                                                           |
+Give every file exactly one of the six dispositions in the worksheet's table.
 
 **Archive is not a synonym for "not sure yet"** - it is a positive decision not to migrate, for a
 stated reason, and promoting an undatable claim into the specification is worse than leaving it in
