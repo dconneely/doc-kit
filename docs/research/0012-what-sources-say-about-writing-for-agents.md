@@ -34,9 +34,9 @@ The two it does not state:
   files, scripts, the directory layout, `--help` output - as a source of truth, and a document that
   restates it as "a cache ... earning its load only when the lookup is expensive. Cache what the
   agent cannot find by looking: the unwritten convention, the reason behind a choice, the gotcha no
-  config confesses." This sharpens ADR-0021's "read more than once": a fact worth writing is one an
-  agent needs repeatedly and cannot derive. The kit's quirks, decision records and research notes
-  hold exactly those kinds of fact.
+  config confesses." ADR-0021 adds it to "read more than once": a fact worth writing is one an agent
+  needs repeatedly and cannot derive. The kit's quirks, decision records and research notes hold
+  exactly those kinds of fact.
 - **Test a line by deleting it.** Pocock's **no-op test**: delete the line and see whether the
   agent's behaviour changes, settling disagreement "by running the document, not by debate".
   Research note 0011 applied that test to two stanza lines; the kit has no general rule that text an
@@ -85,8 +85,6 @@ source.
 
 - Whether a positively phrased stanza rule is followed more reliably than its prohibition. An eval
   pair like research note 0011's, one arm per phrasing, would settle it for the models tried.
-- Whether "cannot find by looking" belongs in the template map's test for adding a document beside
-  "read more than once" (ADR-0021).
 
 [pocock-skill]:
   https://github.com/mattpocock/skills/blob/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents/SKILL.md

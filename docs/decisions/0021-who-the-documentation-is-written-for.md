@@ -26,9 +26,9 @@ is argued afresh.
 
 - Write for people first, as the frameworks do, and let agents read what people read.
 - Write for both equally, with no primary reader.
-- Write for agents first: they are the primary readers of most documentation, a document is written
-  only if it will be read more than once, and documentation is divided so that a session loads as
-  little as its task needs.
+- Write for agents first: they are the primary readers of most documentation, a fact is written down
+  only if it will be read more than once and cannot be found by looking, and documentation is
+  divided so that a session loads as little as its task needs.
 
 ## Decision Outcome
 
@@ -37,9 +37,12 @@ task needs a fact rather than once, and what they load has a cost in every sessi
 
 Three consequences for the kit's rules:
 
-- **A document is written only if it will be read more than once.** One that nobody reads serves no
-  purpose, and an agent that finds it must still decide whether to trust it. This is the first
-  question when adding a document, before the duplicate-property test.
+- **A fact is written down only if it will be read more than once and an agent cannot find it by
+  looking.** A document nobody reads serves no purpose, and an agent that finds it must still decide
+  whether to trust it. A fact the code, configuration, scripts or directory layout already show is a
+  copy that goes stale; what is worth writing is the unwritten convention, the reason behind a
+  choice, and the hazard nothing else reveals (research note 0012). This is the first question when
+  adding a document, before the duplicate-property test.
 - **Documentation is divided to save context and distraction.** What every session loads is kept
   smallest; what a task reads is kept to the facts that task needs, so an agent can stop reading
   early; what is rarely read may be longer.
@@ -55,7 +58,8 @@ known to need it.
 
 - Good, because a choice between a shorter and a fuller document has a stated tie-breaker: the cost
   to the agent sessions that load it.
-- Good, because documentation nobody will read again is not written, and the test says why.
+- Good, because documentation nobody will read again, or that restates what an agent can look up, is
+  not written, and the test says why.
 - Bad, because text written for agents can read as terse to a person meeting it for the first time;
   `README.md` and the specification, which people read, still have to serve them.
 - Neutral: the frameworks in research note 0008 remain useful for how a single document is written,
@@ -63,5 +67,6 @@ known to need it.
 
 ## Confirmation
 
-The template map's test for adding a document asks first whether it will be read more than once, and
-`tests/doc-kit-word-budget.sh` bounds the text every agent session loads.
+The template map's test for adding a document asks first whether it will be read more than once and
+whether an agent could find it by looking, and `tests/doc-kit-word-budget.sh` bounds the text every
+agent session loads.
