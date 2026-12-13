@@ -118,14 +118,20 @@ its map. The artefacts table's columns are `Artefact`, `Purpose`, `Content`, `Mu
 
 The roles are defined in ADR-0002: the owner decides; a contributor changes the repository; a
 consumer builds on what it publishes; an end-user uses the running product; an operator deploys and
-runs it. A role covers human and agent readers both, and one read by only one kind says so after the
-role - `contributor (agents)` or `contributor (humans)`. Roles are separated by commas, in any
-order.
+runs it. A role covers human and agent readers both, and one written for only one kind says so after
+the role - `contributor (agents)` or `contributor (humans)`; it does not limit who may read the file
+(ADR-0021). Roles are separated by commas, in any order.
 
 Two artefacts sharing all three are usually one artefact: merge them, or make one a section of the
-other. A shared triple is a prompt to check, not a failure. The parts of one container, its entry
-point included, may share one (§2.6). Free-text properties defeat that test - near-duplicates escape
-on phrasing rather than substance - which is why all three are closed sets.
+other. A shared triple is a prompt to check, not a failure: two artefacts holding different facts of
+one kind, such as two directories' `README.md` files, pass the check and keep the warning
+(ADR-0020). The parts of one container, its entry point included, may share one (§2.6). Free-text
+properties defeat that test - near-duplicates escape on phrasing rather than substance - which is
+why all three are closed sets.
+
+A file a tool loads into every session, such as `AGENTS.md`, is exempt from the test. Its purpose in
+the map starts `**Loaded every session**.`: its cost to every session, not its content, divides it
+from the rest (ADR-0020).
 
 An **alias** is exempt: a file whose entire content points at another artefact, existing only
 because a tool looks for that filename. It appears in the map, carries the properties of what it

@@ -182,6 +182,21 @@ looks for by exact name. See `templates/DOC-MAP.md`'s "Adding a new kind of docu
 and resist the temptation to word the audience column differently just to dodge the
 duplicate-properties check - that hides the fact that the file has nothing of its own to say.
 
+If each file holds facts of its own - two directories' `README.md` files, each describing its
+directory - neither is an alias, and they are not one artefact either: they hold different facts of
+one kind. Give each its row with the true properties and leave the warning (ADR-0020). It records a
+check made, not a fault.
+
+The same warning between `AGENTS.md` and the map, or between `AGENTS.md` and a `CLAUDE.md` with
+content of its own, means a row lacks its mark. A file a tool loads into every session starts its
+purpose with `**Loaded every session**.`, which exempts it from the check (ADR-0020).
+
+### A file holds rules rather than documentation?
+
+Agent instructions the repository installs, a `CODE_OF_CONDUCT.md`, a policy: text that tells its
+reader what to do or not do takes the content value `instruction` (ADR-0020). Whether it needs a row
+at all is the map's ordinary question (`docs/spec.md` §1).
+
 ### How far do I trust each convention?
 
 Only two entries deserve the word "standard":

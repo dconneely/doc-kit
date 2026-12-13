@@ -6,12 +6,25 @@ Entries describe effects an adopter can see, not internal refactors or plan edit
 
 ## [Unreleased]
 
+### Added
+
+- The content value `instruction`, for text that tells its reader what to do, such as agent
+  instructions a repository installs or a `CODE_OF_CONDUCT.md` (ADR-0020).
+- A map row whose purpose starts `**Loaded every session**.` - a file a tool loads into every
+  session, such as `AGENTS.md` - is exempt from the duplicate-property test (ADR-0020). The template
+  map's `AGENTS.md` row carries the mark; an adopted map takes it by adopting this release.
+
 ### Changed
 
 - The `AGENTS.md` stanza asks again to cite decision records as `ADR-NNNN` and to fix every citation
   a change makes untrue in the same commit. Without the line, agents cited records by path and left
   citations of a changed record's old choice (research note 0011). A repository takes it by adopting
   this release.
+- The template map's test for adding a document asks first whether the fact will be read more than
+  once and cannot be found by looking at the code, configuration or layout (ADR-0021), and says to
+  leave a shared-triple warning between two files holding different facts of one kind (ADR-0020).
+- An audience qualifier such as `(agents)` records who a file is written for, not who may read it
+  (ADR-0021).
 - `ADOPTING.md` Step 2 says to delete the template map's monorepo paragraph unless the repository is
   a monorepo. The procedure's reasoning moves to `ADOPTING-NOTES.md`, and the disposition table is
   kept only in the migration worksheet.

@@ -17,21 +17,6 @@ quirks and no archive, so it shows an outside adopter few of the artefacts they 
 adopted state, given as `DOC_KIT_EVAL_BASE`, would also let the eval scenarios, the coding ones
 above all, run in a realistic repository rather than one holding little but the templates.
 
-## Give adopters a stock answer where the map's properties do not fit
-
-**Type:** debt - **Importance:** medium - **Effort:** medium
-
-Two gaps force an adopter to customise the map or live with a warning, against keeping the
-scaffolding stock. An `AGENTS.md` that people read as well as agents is `contributor` under
-`docs/spec.md` §2.7, which qualifies a role only when one kind of reader reads it, so it shares the
-map's content, mutability and audience, and ADR-0002 leaves that a permanent warning. And no content
-value fits a file the repository installs or ships that holds rules rather than documentation, such
-as agent instructions it installs or a `CODE_OF_CONDUCT.md`. Decide whether §2.7 qualifies by
-intended audience, whether ADR-0002 allows that shared triple, and whether the content set needs a
-value or a product row needs none; each touches the accepted ADR-0002. The same question arises for
-a repository's own artefacts that share a triple but hold different facts, such as two `README.md`
-files describing different directories: nothing tells an adopter whether to leave the warning.
-
 ## Score reports with a model grader calibrated on saved logs
 
 **Type:** debt - **Importance:** low - **Effort:** medium
@@ -47,6 +32,16 @@ scenario, in a script run over saved results, so that the stub agents still need
 logs can be rescored. Score the saved logs by hand where research note 0005 has not, tune the grader
 on some models' logs and measure its agreement on the others', and use it to pick out the logs to
 read. Reading them stays: it is how a fault in the kit itself is found.
+
+## Test whether the stanza's prohibitions work better phrased positively
+
+**Type:** debt - **Importance:** low - **Effort:** medium
+
+The `AGENTS.md` stanza states several rules as prohibitions - "**Never "fix" these.**", "Never cite
+what it holds.", "don't mark them done" - and research note 0012 cites a source holding that a
+prohibition makes the forbidden behaviour more available. Run an eval pair like research note
+0011's, one arm per phrasing, on the scenarios that exercise each rule, and keep whichever phrasing
+the models follow more reliably.
 
 ## Rewrite research note 0003 as its current answer
 

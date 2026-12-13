@@ -235,8 +235,8 @@ starts in or above it. A `CLAUDE.md` that only imports `AGENTS.md` (`@AGENTS.md`
 redundant, and one that only refers to it without importing it keeps the stanza out of every Claude
 Code session: either way, ask the owner, then delete it. A `CLAUDE.md` with content of its own
 stays - ask how the owner wants it reconciled with `AGENTS.md`, rather than assuming either is a
-stale duplicate. If both stay, each gets its own row in the map, and `CLAUDE.md` gains an
-`@AGENTS.md` line so that Claude Code loads both.
+stale duplicate. If both stay, each gets its own row in the map, marked `**Loaded every session**`,
+and `CLAUDE.md` gains an `@AGENTS.md` line so that Claude Code loads both.
 
 The same rule extends to any other per-tool instruction file the repository might already have -
 `.github/copilot-instructions.md`, `.github/instructions/*.instructions.md`, or similar. Check for

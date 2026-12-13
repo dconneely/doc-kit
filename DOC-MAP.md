@@ -78,7 +78,7 @@ end. The checker, `tools/doc-kit-check.sh`, enforces it but is not part of it.
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------ | ---------------------------- |
 | `DOC-MAP.md`                | This map: what each document is for, and where a fact belongs. **No standard**; nearest practice is a `docs/README.md` index, with [Diátaxis](https://diataxis.fr) supplying the rationale for splitting docs at all                                    | routing     | rewritten in place | contributor                  |
 | `README.md`                 | Orient a newcomer fast. Loose convention; [Standard Readme](https://github.com/RichardLitt/standard-readme) is the nearest written spec                                                                                                                 | orientation | rewritten in place | owner, contributor, consumer |
-| `AGENTS.md`                 | Routes a coding agent to this map, and names the hazards specific to working here. Routes rather than restates. Convention: [agents.md](https://agents.md)                                                                                              | routing     | rewritten in place | contributor (agents)         |
+| `AGENTS.md`                 | **Loaded every session**. Routes a coding agent to this map, and names the hazards specific to working here. Convention: [agents.md](https://agents.md)                                                                                                 | routing     | rewritten in place | contributor (agents)         |
 | `docs/spec.md`              | What a conformant repository looks like - the contract a checker checks against. **No standard for the file.** Uses [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) keywords for requirement strength                                                | behaviour   | rewritten in place | consumer, contributor        |
 | `ADOPTING.md`               | **Product. Source of truth, not description** - the procedure half of what the kit ships. A how-to in [Diátaxis](https://diataxis.fr) terms                                                                                                             | procedure   | rewritten in place | consumer                     |
 | `ADOPTING-NOTES.md`         | **Product.** The reasoning behind the procedure - judgement calls, how far to trust each convention cited, what the rules prevent                                                                                                                       | rationale   | rewritten in place | consumer                     |
@@ -171,9 +171,12 @@ Absent on purpose, so that adding any of them later is a decision rather than a 
 
 ## Adding a new kind of document
 
-Before adding one, check it has a **distinct content, mutability and audience** from everything in
-the artefacts table. If it shares all three with an existing document, it is a section or a tag
-within that document (ADR-0002). Most proposed additions fail this test - which is the point.
+Write a fact down only if it will be read more than once and cannot be found by looking at the code,
+configuration or layout (ADR-0021). Then check the document has a **distinct content, mutability and
+audience** from everything in the artefacts table. If it shares all three with an existing document,
+it is a section or a tag within that document (ADR-0002). Most proposed additions fail this test -
+which is the point. Two exceptions, each marked in its purpose cell: an `**Alias**`, and a file a
+tool loads into every session, `**Loaded every session**` (ADR-0020).
 
 If it passes, add it to the layout, artefacts and lifecycle tables in the same commit. A map that
 omits an artefact is worse than no map, because it is believed.

@@ -338,6 +338,19 @@ after '^[|] `DOC-MAP.md` +[|] start' '| `docs/testing.md` | start | never |'
 refute "artefacts differing only in content do not warn" "WARN [map]" map
 
 fixture
+sed -i.bak 's/| intent    | volatile /| instruction | volatile /' DOC-MAP.md
+expect "content instruction passes" 0 "doc-kit: checks passed (map)" map
+
+fixture
+echo x >AGENTS.md
+after '^DOC-MAP.md ' 'AGENTS.md      agents'
+after '^[|] `DOC-MAP.md` ' '| `AGENTS.md` | **Loaded every session**. agents | routing | rewritten in place | contributor |'
+after '^[|] `DOC-MAP.md` +[|] start' '| `AGENTS.md` | start | never |'
+refute "a file loaded every session does not warn" "WARN [map]" map
+sed -i.bak 's/\*\*Loaded every session\*\*\. //' DOC-MAP.md
+expect "the same file unmarked warns" 0 "WARN [map] DOC-MAP.md, AGENTS.md share [routing | rewritten in place | contributor]" map
+
+fixture
 mkdir -p docs/spec
 echo x >docs/quirks.md
 echo x >docs/spec/README.md

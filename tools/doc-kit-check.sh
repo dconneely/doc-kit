@@ -257,7 +257,7 @@ check_map() {
 	# prints a tab-separated line per finding: a kind, the artefact, and the value.
 	hits=$(section "$MAP" '## Artefacts' | grep '^| `' | grep -v '\*\*Alias\*\*' | awk -F' *[|] *' '
 		BEGIN {
-			split("routing orientation behaviour deviation rationale intent history finding vocabulary procedure coverage index source template", t, " ")
+			split("routing orientation behaviour deviation rationale intent history finding vocabulary procedure coverage index source template instruction", t, " ")
 			for (i in t) contents[t[i]] = 1
 			n = split("rewritten in place|amendable|append-only|volatile|disposable|generated", m, "|")
 			for (i = 1; i <= n; i++) muts[m[i]] = 1
@@ -293,8 +293,8 @@ check_map() {
 				}
 			}
 			# §2.8 - Product and template artefacts are exempt from instance duplicate-property
-			# checks.
-			if ($3 ~ /^\*\*(Product|Template)/) next
+			# checks, as is a file a tool loads into every session (§2.7).
+			if ($3 ~ /^\*\*(Product|Template|Loaded every session)/) next
 
 			aud = ""
 			for (i = 1; i <= k; i++) aud = aud (i > 1 ? ", " : "") items[i]
