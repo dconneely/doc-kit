@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-13
-decision-makers:
+decision-makers: David Conneely
 ---
 
 # 21. Who the documentation is written for
@@ -32,8 +32,8 @@ is argued afresh.
 
 ## Decision Outcome
 
-Proposed: **write for agents first**, because they do most of the reading, they read every time a
-task needs a fact rather than once, and what they load has a cost in every session.
+Chosen option: **write for agents first**, because they do most of the reading, they read every time
+a task needs a fact rather than once, and what they load has a cost in every session.
 
 Three consequences for the kit's rules:
 

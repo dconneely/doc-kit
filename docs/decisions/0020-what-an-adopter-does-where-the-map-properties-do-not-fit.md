@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-12-13
-decision-makers:
+decision-makers: David Conneely
 ---
 
 # 20. What an adopter does where the map's properties do not fit
@@ -58,7 +58,7 @@ For two artefacts holding different facts:
 
 ## Decision Outcome
 
-Proposed: **J**, **D** and **G**.
+Chosen options: **J**, **D** and **G**.
 
 - **J**, because what divides such a file from the map is its cost to every session, which a tool
   fixes along with its path, not the kind of fact it holds; an alias is exempt for the same reason.
