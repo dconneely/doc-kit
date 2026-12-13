@@ -37,6 +37,20 @@ Sections: Title, Context, Decision, Status, Consequences. Statuses: **proposed**
 **deprecated**, **superseded** - written lowercase in the original. ADR-0007 adopted MADR's
 lowercase spelling on MADR's authority; it matches Nygard too.
 
+### Whether an accepted record may change - the kit departs from most sources
+
+Nygard, Fowler and AWS keep an accepted record unchanged and supersede it. Fowler (2026): "Once an
+ADR is accepted, it should never be reopened or changed - instead it should be superseded." AWS's
+prescriptive guidance: "When the team accepts an ADR, it becomes immutable." Joel Parker Henderson's
+collection lists "Immutable" among a good record's characteristics, then reports the opposite in
+practice: "In theory, immutability is ideal. In practice, mutability has worked better for our
+teams." His teams insert new information into the record with a date stamp. ADR-0007 sides with
+Henderson's practice but keeps no date stamps or revision notes in the record, because Git holds
+what it said when; ADR-0019 extends that to every artefact.
+
+Fowler also calls brevity "the most important thing to bear in mind": "typically a single page. If
+there's supporting material, link to it."
+
 ### adr-tools - accurate
 
 Its template heading is `# NUMBER. TITLE`, confirming ADR-0007's basis for keeping numbered
@@ -127,6 +141,9 @@ none.
 - [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - [Nygard, _Documenting Architecture Decisions_, 2011][nygard]
 - [`adr-tools` template][adrtools]
+- [Fowler, _Architecture Decision Record_, 2026-03-24][fowler], [AWS Prescriptive Guidance, _ADR
+  process_][aws-adr] and [Henderson's `architecture-decision-record` README][jph], read directly on
+  2026-12-13; found through Jeff Bailey's [_What are ADRs?_][bailey-adr], a secondary survey
 - [agents.md](https://agents.md)
 - [github/spec-kit](https://github.com/github/spec-kit), and its [`spec-driven.md`][sdd] for the
   file tree - both read directly
@@ -139,6 +156,11 @@ none.
 [nygard]: https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 [adrtools]:
   https://raw.githubusercontent.com/npryce/adr-tools/b3279baf9be2207d1a4f4bbd608fd0b591c72aee/src/template.md
+[fowler]: https://martinfowler.com/bliki/ArchitectureDecisionRecord.html
+[aws-adr]:
+  https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html
+[jph]: https://github.com/joelparkerhenderson/architecture-decision-record
+[bailey-adr]: https://jeffbailey.us/blog/2026/12/04/what-are-adrs/
 
 ## Dead ends
 

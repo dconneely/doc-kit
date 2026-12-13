@@ -115,6 +115,14 @@ cross-reference rather than explain a concept on several pages. It is the one so
 writes for machine readers: it recommends descriptive headings, short sections, consistent terms, an
 `llms.txt` and a Markdown copy of each page.
 
+Jeff Bailey's _Fundamentals of technical writing_ (2025) follows Diátaxis and advises: "Technical
+writers often try to write for everyone, but it's better to focus on one primary audience and target
+them directly", as ADR-0021 proposes with agents as that audience. It also says to "omit details
+that are prone to change, such as version numbers, file paths, or configurations", which the kit
+cannot follow: the map's job is to name real paths. His _A list of writing frameworks_ is a useful
+index of further sources, though most of the frameworks it lists are for essays, persuasion and
+teaching rather than documentation.
+
 None of these accounts discusses documentation that changes over time beyond a changelog.
 
 ### Atlassian's guides
@@ -197,6 +205,8 @@ answering its title's question on its own, suits a reader that extracts one pass
   survey that pointed to the sources above.
 - [GitBook, "How to structure technical documentation: information architecture best
   practices"][gitbook]: secondary, and a vendor's guide.
+- Jeff Bailey, ["Fundamentals of technical writing"][bailey-tw], 2025-10-12, and ["A list of writing
+  frameworks"][bailey-list], updated 2026-09-25: secondary.
 - Atlassian's guides to [documentation standards][atl-standards], [standard operating
   procedures][atl-sop], [process documentation][atl-process], [a single source of truth][atl-ssot],
   [product documentation][atl-product] and [software design documents][atl-design], read directly on
@@ -267,4 +277,6 @@ The belief that Divio called how-to guides "problem-oriented" and Diátaxis chan
 [atl-design]:
   https://www.atlassian.com/work-management/knowledge-sharing/documentation/software-design-document
 [govuk]: https://www.gov.uk/guidance/guide-to-governance-and-management-frameworks
+[bailey-tw]: https://jeffbailey.us/blog/2025/10/12/fundamentals-of-technical-writing/
+[bailey-list]: https://jeffbailey.us/blog/2026/01/27/a-list-of-writing-frameworks/
 [docent]: https://trydocent.ai/blog/documentation-templates-12-ready-to-use-frameworks
