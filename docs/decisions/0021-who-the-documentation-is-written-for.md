@@ -13,7 +13,9 @@ Atlassian's guides - write for human readers, and divide documentation by what a
 it (research note 0008). In a repository that adopts the kit, most reading is done by coding agents.
 Each session starts with no memory of the last, reads what it needs to do its task, and pays for
 everything it loads in context, which it then cannot spend on the code. People mostly read the
-`README.md`, sometimes the specification, and contribute to the plan.
+`README.md`, sometimes the specification, and contribute to the plan. Sources on writing for agents
+call the cost of always-loaded text "context load", and move what only some tasks need behind a
+pointer (research note 0012).
 
 The kit already acts on this in places: repeated agent sessions are the signal to adopt
 (`ADOPTING.md` Step 0), the `AGENTS.md` stanza and the template map have word budgets, and text an
