@@ -85,7 +85,8 @@ minimal template already carries every clause.
 
 [full]: https://raw.githubusercontent.com/adr/madr/main/template/adr-template.md
 [minimal]: https://raw.githubusercontent.com/adr/madr/main/template/adr-template-minimal.md
-[ystmt]: https://github.com/adr/adr.github.io/blob/main/_posts/2024-10-25-adr-templates.md
+[ystmt]:
+  https://github.com/adr/adr.github.io/blob/a6019645570627fa8f07519c248c5952619ef474/_posts/2024-10-25-adr-templates.md
 [madr-log]: https://github.com/adr/madr/blob/main/CHANGELOG.md
 [infoq]: https://www.infoq.com/articles/sustainable-architectural-design-decisions/
 [yadr]: https://github.com/helsing-ai/yadr
