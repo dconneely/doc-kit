@@ -97,5 +97,5 @@ jobs:
         run: prek run --all-files --show-diff-on-failure
         env:
           # Each scans only the staged diff, which is empty in CI; they run on commit locally.
-          # check-pii's patterns also come from the committer's machine.
-          SKIP: gitleaks-system,check-pii
+          # check-pii's patterns also come from the committer's machine. actionlint isn't installed here.
+          SKIP: gitleaks-system,check-pii,actionlint

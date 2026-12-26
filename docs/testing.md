@@ -112,7 +112,8 @@ They must pass in a clone of this repository and fail once a file the map names 
 CI (`.github/workflows/ci.yml`) runs the checker, its tests, the duplication advisory and the word
 budget on Linux, macOS and Windows, this repository's hooks on Linux, and the published hooks under
 `prek` and `pre-commit` on Linux and Windows, on every push to `main` and every pull request.
-`gitleaks` is skipped there: it scans only the staged diff, which CI does not have.
+`gitleaks` is skipped there: it scans only the staged diff, which CI does not have. `actionlint` is
+skipped too, because CI does not install it.
 
 The tests exist because this checker's characteristic failure is silence: a check that matches
 nothing reports conformance.
