@@ -52,8 +52,13 @@ repos:
   # (the hook skips the current one itself), decision records under their old path, links to the
   # owner's repositories, and a test's made-up address. check-pii-files and check-pii-history run by
   # hand: `prek run --stage manual check-pii-files --all-files`, and the same for check-pii-history.
+  #
+  # check-links runs lychee on demand only (`prek run --stage manual check-links --all-files`): a
+  # hook that blocks a commit because someone else's server is down gets bypassed. CI runs the same
+  # check nightly. It asks with GET, since rfc-editor.org answers HEAD with 500. Needs lychee on
+  # PATH.
   - repo: https://github.com/dconneely/hooks
-    rev: e2b1dd1b9b6b72a44f9aecd3b9dc2afeca0e886f # frozen: v0.4.1
+    rev: 7c97245ef1fae31fc626ab0c69d1c0caaeb9a5c9 # frozen: v0.6.0
     hooks:
       - id: lint-commit-msg
       - id: format-markdown
@@ -80,24 +85,13 @@ repos:
         id: check-pii-files
       - <<: *check-pii
         id: check-pii-history
+      - id: check-links
 
   # Python rather than Docker, for the same reason as gitleaks.
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.11.0.1
     hooks:
       - id: shellcheck
-
-  # Link rot, on demand only (`prek run --hook-stage manual lychee-system`): a hook that blocks a
-  # commit because someone else's server is down gets bypassed. CI runs the same command nightly.
-  #
-  # --method get: rfc-editor.org answers HEAD with 500. `lychee-system` needs lychee on PATH; the
-  # auto-installing hook mangles Windows paths. Tags are `lychee-vX.Y.Z`, not `vX.Y.Z`.
-  - repo: https://github.com/lycheeverse/lychee
-    rev: lychee-v0.24.2
-    hooks:
-      - id: lychee-system
-        stages: [manual]
-        args: [--no-progress, --method, get, --max-concurrency, "4"]
 
   # The hooks .pre-commit-hooks.yaml publishes, run locally so each change is checked by the version
   # it makes. Keep them identical to the manifest. `pygrep` fails when a file MATCHES the Python

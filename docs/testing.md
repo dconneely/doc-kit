@@ -194,7 +194,7 @@ sh tests/doc-kit-eval.test.sh          # the eval scenarios, against stub agents
 sh tests/doc-kit-hooks.test.sh prek    # the published hooks at HEAD; or pre-commit
 sh tests/doc-kit-eval.sh               # agent evals, by hand; see docs/howto/run-the-agent-evals.md
 prek run --all-files                   # hygiene, line length, drift guards
-prek run --hook-stage manual lychee-system --all-files
+prek run --stage manual check-links --all-files
 ```
 
 Nothing here is required. `docs/spec.md` §6 makes a repository that holds these properties without
