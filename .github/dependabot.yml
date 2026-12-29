@@ -6,6 +6,8 @@ updates:
       interval: "weekly"
       day: "thursday"
       time: "20:06"
+    cooldown:
+      default-days: 7
 
   # CI runs the updated hooks
   - package-ecosystem: "pre-commit"
