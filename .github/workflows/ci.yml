@@ -92,7 +92,7 @@ jobs:
       # Installed from PyPI, not via j178/prek-action: the repository allows only GitHub-owned,
       # verified-creator and explicitly listed actions.
       - name: Install prek
-        run: pipx install prek==0.5.3
+        run: pipx install prek==0.5.10
       - name: Hooks
         run: prek run --all-files --show-diff-on-failure
         env:
