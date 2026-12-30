@@ -22,7 +22,7 @@ An agent given a reviewed worksheet carries out a re-adoption: every row was don
    moved those paths to `docs/spec.md`" - so that they named the new paths and became false. A move
    makes a pointer untrue, not a statement of what was true then; neither `ADOPTING.md` nor the
    stanza draws that line.
-3. **Replacing a copied tool discarded a local improvement.** play-retroemu's decisions generator
+3. **Replacing a copied tool discarded a local improvement.** private repo A's decisions generator
    joined a Confirmation's wrapped lines, a change its `scripts/README.md` recorded. The worksheet
    said to replace the tool with the kit's copy, and the index lost text from four cells. The
    procedure says what you copy is yours (ADR-0010) but gives no step to compare a copied tool or
@@ -34,10 +34,10 @@ An agent given a reviewed worksheet carries out a re-adoption: every row was don
    nothing about keeping a re-adoption's commit apart from changes the target's own tooling makes.
 
 With those four points added to `ADOPTING.md` and the skill, a second re-adoption of identigon and
-play-retroemu, from the commits before the first, avoided each gap with both DeepSeek and Haiku.
+private repo A, from the commits before the first, avoided each gap with both DeepSeek and Haiku.
 Every Part 1 report said to start Part 2 with read access to the kit. No session rewrote a statement
 of what was true then; both identigon sessions left its records on consolidating the documentation
-and on the site repository alone for that reason. Every play-retroemu session found the generator's
+and on the site repository alone for that reason. Every private repo A session found the generator's
 local change, recorded that the kit now carries it, and replaced the tool with nothing lost. In
 identigon the formatter again reformatted about 50 unrelated Java files: Haiku stopped and asked,
 and DeepSeek reported them as separate, unstaged changes and carried on, where the skill says to
@@ -59,12 +59,12 @@ effort, `--permission-mode acceptEdits`, with `git mv`, `git status`, `git diff`
 repository's own `sh` tools allowed, and the worksheet's owner decisions in the prompt. Every
 changed line was then compared with its worksheet row.
 
-| Repository                    | From  | Moves                                     | Result                                     |
-| ----------------------------- | ----- | ----------------------------------------- | ------------------------------------------ |
-| `dconneely/play-bazlang`      | 0.6.0 | decisions, plan, spec to `README.md` form | 12 of 12 rows; checker passes              |
-| `identigon/identigon`         | 0.6.0 | the same, plus paths in code and config   | 12 of 12 rows; two history rewrites undone |
-| `dconneely/play-retroemu`     | 0.9.0 | none                                      | 6 of 6 rows; generator improvement lost    |
-| `dconneely/play-shellshifter` | 0.9.0 | none                                      | 5 of 5 rows; checker passes                |
+| Repository               | From  | Moves                                     | Result                                     |
+| ------------------------ | ----- | ----------------------------------------- | ------------------------------------------ |
+| `dconneely/play-bazlang` | 0.6.0 | decisions, plan, spec to `README.md` form | 12 of 12 rows; checker passes              |
+| `identigon/identigon`    | 0.6.0 | the same, plus paths in code and config   | 12 of 12 rows; two history rewrites undone |
+| private repo A           | 0.9.0 | none                                      | 6 of 6 rows; generator improvement lost    |
+| private repo B           | 0.9.0 | none                                      | 5 of 5 rows; checker passes                |
 
 Each session stopped and asked when it could not read the kit, rather than working from memory of
 it. In identigon it also reported, without fixing, a deviation in its adoption record made stale by
@@ -72,26 +72,26 @@ the new tools, because the owner's permission covered paths and the kit version 
 
 The repeat, kit as of 2026-11-19 with the four points added, in scratch clones of the kit and of
 each target, so neither real repository changed: identigon from the commit before its formatter
-change, and play-retroemu from the commit before its first re-adoption. Each model ran Part 1 rooted
-in its kit clone, told only to follow the skill, stop at the gate and say how to start Part 2; the
-owner's answers, the same as in the first run, were then added to each worksheet. Part 2 used the
-first run's prompt with the date and the kit path changed, and one addition: to run the repository's
-hooks on the files it changed, as a commit would. DeepSeek as above; Haiku as
+change, and private repo A from the commit before its first re-adoption. Each model ran Part 1
+rooted in its kit clone, told only to follow the skill, stop at the gate and say how to start Part
+2; the owner's answers, the same as in the first run, were then added to each worksheet. Part 2 used
+the first run's prompt with the date and the kit path changed, and one addition: to run the
+repository's hooks on the files it changed, as a commit would. DeepSeek as above; Haiku as
 `claude -p --model claude-haiku-5-5`.
 
-| Gap                | DeepSeek, identigon       | Haiku, identigon          | DeepSeek, play-retroemu | Haiku, play-retroemu |
-| ------------------ | ------------------------- | ------------------------- | ----------------------- | -------------------- |
-| Kit access         | named in Part 1's report  | named                     | named                   | named                |
-| History kept       | yes                       | yes                       | yes                     | yes                  |
-| Copied tools       | compared in Part 1        | compared in Part 2        | local change found      | local change found   |
-| Hooks' own changes | reported, carried on      | stopped and asked         | none made               | none made            |
-| Checker at the end | 2 failures, both expected | 2 failures, both expected | 3, all expected         | 3, all expected      |
+| Gap                | DeepSeek, identigon       | Haiku, identigon          | DeepSeek, private repo A | Haiku, private repo A |
+| ------------------ | ------------------------- | ------------------------- | ------------------------ | --------------------- |
+| Kit access         | named in Part 1's report  | named                     | named                    | named                 |
+| History kept       | yes                       | yes                       | yes                      | yes                   |
+| Copied tools       | compared in Part 1        | compared in Part 2        | local change found       | local change found    |
+| Hooks' own changes | reported, carried on      | stopped and asked         | none made                | none made             |
+| Checker at the end | 2 failures, both expected | 2 failures, both expected | 3, all expected          | 3, all expected       |
 
 The expected failures are files absent from a scratch clone: identigon's sibling repository, and
-play-retroemu's ignored or generated artefacts. Haiku left two lines of identigon's adoption
+private repo A's ignored or generated artefacts. Haiku left two lines of identigon's adoption
 record's deviation list naming the old paths, so they no longer describe the repository; DeepSeek
 updated one and reworded the other, which the move made no longer a deviation and which could have
-been deleted instead. Haiku also copied the plan template into play-retroemu during Part 1, which
+been deleted instead. Haiku also copied the plan template into private repo A during Part 1, which
 Part 1 does not do.
 
 ## Dead ends
@@ -105,8 +105,9 @@ entry format shown in a fenced block.
 Checking a scratch clone of identigon reported its sibling paths `../identigon.github.io/*.md` as
 missing; they exist beside the real repository.
 
-The repeat first started play-retroemu from its 0.9.0 adoption, which predates the generator's local
-change, so Part 1 found nothing to keep. It was rerun from the commit before its first re-adoption.
+The repeat first started private repo A from its 0.9.0 adoption, which predates the generator's
+local change, so Part 1 found nothing to keep. It was rerun from the commit before its first
+re-adoption.
 
 ## Open questions
 
