@@ -93,7 +93,7 @@ Two questions decide most of the rest:
 - **Is the specification one file or a tree?** One file until it stops being comfortable to read end
   to end. Once it's a tree, members go under `docs/spec/` and `docs/spec.md` moves to
   `docs/spec/README.md` as their index - full shape, the routing-table point, and the layout-block
-  gotcha are all in `ADOPTING-NOTES.md`.
+  pitfall are all in `ADOPTING-NOTES.md`.
 - **Does the specification include machine-readable members** - schemas, interface definitions kept
   as files in the repository? If so, they are specification, not a separate category, and the
   link-never-restate rule applies. One generated at run time is not a member; the specification
